@@ -59,7 +59,39 @@ section{margin-bottom:30px}
 .gold{background:var(--sea);color:#fff;border-radius:16px;padding:18px 16px 16px}
 .gold h2{color:#fff;font-size:30px;margin:0}
 .gold .gsub{color:#cfe4e9;margin:4px 0 12px;font-size:15px}
-.rules{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rules{display:grid;gap:6px}
+.rules details{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px}
+.rules summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px;font-weight:600;font-size:16px;line-height:1.3;min-height:48px}
+.rules summary::-webkit-details-marker{display:none}
+.rules summary::after{content:"+";margin-left:auto;font-size:20px;color:#bcd9e0;flex:none}
+.rules details[open] summary::after{content:"–"}
+.rules details p{margin:0;padding:0 12px 12px 48px;color:#d6eaef;font-size:15px}
+.ri{flex:none;width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font:800 17px/1 "Barlow Condensed",sans-serif}
+.gtap{margin:10px 0 0;font-size:13px;color:#bcd9e0}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.kms{font-size:14px;color:var(--mut);white-space:nowrap}
+.accs{display:grid;gap:8px}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 0;min-height:56px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary>span{flex:1}
+.acc summary b{display:block;font:800 22px/1.1 "Barlow Condensed",sans-serif}
+.acc summary small{color:var(--mut);font-size:14px}
+.acc summary::after{content:"›";font-size:26px;color:var(--mut);transition:transform .2s}
+.acc[open] summary::after{transform:rotate(90deg)}
+.acc[open]{padding-bottom:14px}
+.feel summary{list-style:none;cursor:pointer;font-weight:600;padding:12px 14px;display:flex;justify-content:space-between}
+.feel summary::-webkit-details-marker{display:none}
+.feel summary::after{content:"+";color:var(--mut)}
+.feel[open] summary::after{content:"–"}
+.feel{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.feel p{margin:0;padding:0 14px 12px}
+details.form{padding:0;border-width:2px}
+details.form>summary{list-style:none;cursor:pointer;background:var(--coral);color:#fff;border-radius:11px;padding:14px;font-weight:600;font-size:17px;text-align:center;min-height:52px}
+details.form>summary::-webkit-details-marker{display:none}
+details.form[open]>summary{border-radius:11px 11px 0 0}
+details.form .in{padding:4px 16px 16px}
+
 .rules li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:16px;border-radius:12px;padding:12px 14px 12px 50px;position:relative}
 .rules li::before{content:attr(data-i);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--coral);color:#fff;font:800 16px/24px "Barlow Condensed",sans-serif;text-align:center}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -138,34 +170,29 @@ td small{color:var(--mut);font-size:13px}
 
 <main>
   <section class="first">
-    <div class="alert">
-      <p><b>Los días de la semana no son fijos.</b> Abajo tienes una propuesta, pero puedes mover cualquier entreno o el CrossFit según tu turno de trabajo.</p>
-      <p style="margin:0"><b>Muevas lo que muevas, respeta siempre las 4 reglas de oro.</b></p>
-    </div>
     <div class="gold">
       <h2>Las 4 reglas de oro</h2>
-      <p class="gsub">Son lo más importante del plan. Cúmplelas siempre.</p>
-      <ol class="rules">
-        <li data-i="1">Nunca el <b>umbral y la tirada larga</b> en días seguidos.</li>
-        <li data-i="2">Nada de <b>CrossFit fuerte</b> la víspera del umbral y, si puedes, tampoco la víspera de la tirada.</li>
-        <li data-i="3">Los <b>rodajes suaves, suaves de verdad</b>: en asfalto el impacto es mayor, así que ahí no se aprieta nunca.</li>
-        <li data-i="4">Si estás <b>muy cansada</b> por el trabajo o por dormir poco, cambia el umbral por un rodaje suave.</li>
-      </ol>
+      <p class="gsub">Los días no son fijos: muévelos según tu turno de trabajo, pero cumple siempre esto.</p>
+      <div class="rules">
+        <details><summary><span class="ri">1</span>Umbral y tirada, nunca en días seguidos</summary><p>Son los dos entrenos más exigentes de la semana. Entre uno y otro, al menos un día de rodaje, CrossFit suave o descanso.</p></details>
+        <details><summary><span class="ri">2</span>Sin CrossFit fuerte la víspera del umbral</summary><p>Y si puedes, tampoco la víspera de la tirada. Para que llegues con las piernas frescas a lo importante.</p></details>
+        <details><summary><span class="ri">3</span>Rodajes suaves, suaves de verdad</summary><p>En asfalto el impacto es mayor, así que en los rodajes no se aprieta nunca. Si dudas, más despacio.</p></details>
+        <details><summary><span class="ri">4</span>Muy cansada, umbral por rodaje suave</summary><p>Si el trabajo o dormir poco te han dejado sin fuerzas, cambia el umbral por un rodaje suave. Mejor eso que hacerlo mal.</p></details>
+      </div>
+      <p class="gtap">Toca una regla para ver por qué.</p>
     </div>
   </section>
 
   <section>
-    <h2>Tu semana</h2>
-    <p class="lead" id="wkintro"></p>
+    <div class="sechead"><h2>Tu semana</h2><span class="kms" id="wkkm"></span></div>
     <div class="days" id="days7"></div>
-    <div class="prog"><div class="bar"><i id="progbar" style="width:0"></i></div><span id="progtxt">0 de 4 entrenos hechos</span></div>
-    <p class="note" style="margin-top:6px">Toca un entreno para ver el detalle y marcarlo como hecho. Si lo mueves de día, no pasa nada: cumple las 4 reglas de oro.</p>
+    <div class="prog"><div class="bar"><i id="progbar" style="width:0"></i></div><span id="progtxt">0 de 4 hechos</span></div>
   </section>
 
-  <section>
-    <h2>Tus ritmos</h2>
-    <div class="box">
-      <table><thead><tr><th>Zona</th><th class="r">Ritmo/km</th></tr></thead><tbody>
+  <section class="accs">
+    <details class="acc">
+      <summary><span><b>Tus ritmos</b><small>Suave 5:40–6:10 · Umbral 4:52–4:58</small></span></summary>
+      <table><tbody>
         <tr><td>Suave<br><small>La base. Poder hablar.</small></td><td class="r">5:40–6:10</td></tr>
         <tr><td>Umbral<br><small>Exigente pero controlado.</small></td><td class="r">4:52–4:58</td></tr>
         <tr><td>Ritmo 10K<br><small>Series de 1000–2000 m.</small></td><td class="r">4:40–4:45</td></tr>
@@ -173,24 +200,19 @@ td small{color:var(--mut);font-size:13px}
         <tr><td>Series cortas<br><small>400–600 m.</small></td><td class="r">4:05–4:15</td></tr>
       </tbody></table>
       <p class="note" style="margin:8px 0 0">En el monte manda la sensación, no el ritmo.</p>
-    </div>
-  </section>
+    </details>
 
-  <section>
-    <h2>Objetivo en Ulia</h2>
-    <p class="lead">10K de Ulia, Donostia · domingo 14 de febrero de 2027</p>
-    <div class="box">
+    <details class="acc">
+      <summary><span><b>Objetivo en Ulia</b><small>14 de febrero · bajar de 46 minutos</small></span></summary>
       <div class="goals">
         <div class="goal"><div class="num">47:00</div><div>4:42/km<br>Un día normal</div></div>
         <div class="goal main"><div class="num">45:59</div><div>4:36/km<br>El objetivo</div></div>
         <div class="goal"><div class="num">44:59</div><div>4:30/km<br>Día redondo</div></div>
       </div>
-    </div>
-  </section>
+    </details>
 
-  <section>
-    <h2>Las 10 semanas</h2>
-    <div class="box">
+    <details class="acc">
+      <summary><span><b>Las 10 semanas</b><small id="phase-now">Dónde estás y lo que viene</small></span></summary>
       <div class="weeks" id="weeks"></div>
       <div class="legend"><span><i style="background:#9cc3cd"></i>Base</span><span><i style="background:#4f93a5"></i>Específico 10K</span><span><i style="background:#ffb4a3"></i>Afinar</span><span><i style="background:var(--coral)"></i>Carrera</span></div>
       <ol class="phases">
@@ -201,7 +223,7 @@ td small{color:var(--mut);font-size:13px}
         <li>Semana 9: menos volumen, misma intensidad.</li>
         <li>Semana 10: dos toques a ritmo y a correr.</li>
       </ol>
-    </div>
+    </details>
   </section>
 
   <p class="note">Plan de Iker · actualizado el 5 de diciembre de 2026</p>
@@ -217,7 +239,7 @@ td small{color:var(--mut);font-size:13px}
   // ===== Datos de la semana: cada semana se cambia solo esto =====
   const WEEK = {
     n:1, label:'Semana 1 · 7 al 13 de diciembre',
-    intro:'Semana de arranque: primer umbral y una tirada de monte para mantener lo que ya tienes. Unos 40–42 km.',
+    km:'~40–42 km',
     days:[
       {d:'Lunes', w:'CrossFit'},
       {d:'Martes', id:'w1-umbral', w:'Umbral', x:"3 × 10' a 4:52–4:58",
@@ -258,7 +280,8 @@ td small{color:var(--mut);font-size:13px}
   $('days').textContent=left>0?left:(left===0?'HOY':'✓');
   const cur=Math.floor((today-new Date(2026,11,7))/864e5/7)+1;
   $('wkname').textContent=WEEK.label;
-  $('wkintro').textContent=WEEK.intro;
+  $('wkkm').textContent=WEEK.km;
+  $('phase-now').textContent=cur>=1&&cur<=10?'Estás en la semana '+cur+' de 10':'Empiezas el lunes 7 de diciembre';
 
   const render=()=>{
     $('days7').innerHTML=WEEK.days.map(d=>d.id
@@ -292,13 +315,13 @@ td small{color:var(--mut);font-size:13px}
     const s=WEEK.days.find(x=>x.id===id);if(!s)return;open=s;
     const n=notes[s.id]||(notes[s.id]={dia:s.d,mol:'no'});
     $('sh-title').textContent=s.w;
-    $('sh-when').textContent='Propuesto para el '+s.d.toLowerCase()+' · '+s.move;
+    $('sh-when').textContent='Propuesto: '+s.d.toLowerCase()+'. '+s.move;
     $('sh-body').innerHTML=
       '<div class="facts"><div><strong>'+esc(s.time)+'</strong>duración</div><div><strong>'+esc(s.km)+'</strong>distancia</div><div class="wide"><strong>'+esc(s.where)+'</strong>terreno</div></div>'+
       '<ol class="steps">'+s.steps.map(st=>'<li'+(st[2]?' class="main"':'')+'><b>'+esc(st[0])+'</b>'+esc(st[1])+'</li>').join('')+'</ol>'+
-      '<div class="box"><b>Cómo debe sentirse</b><p style="margin:4px 0 0">'+esc(s.feel)+'</p></div>'+
-      (s.alt?'<div class="box"><b>Alternativa</b><p style="margin:4px 0 0">'+esc(s.alt)+'</p></div>':'')+
-      '<div class="form"><h3>¿Cómo ha ido?</h3><p class="note" style="margin:2px 0 12px">Rellénalo al terminar y compártelo con Iker.</p>'+
+      '<details class="feel"><summary>Cómo debe sentirse</summary><p>'+esc(s.feel)+'</p></details>'+
+      (s.alt?'<details class="feel"><summary>Alternativa</summary><p>'+esc(s.alt)+'</p></details>':'')+
+      '<details class="form"'+(done[s.id]?' open':'')+'><summary>He terminado: ¿cómo ha ido?</summary><div class="in">'+
         '<label for="f-dia">Día que lo has hecho</label><select id="f-dia">'+DAYS.map(d=>'<option'+(d===n.dia?' selected':'')+'>'+d+'</option>').join('')+'</select>'+
         '<label>Sensaciones <span class="note">(1 muy fácil · 10 a tope)</span></label><div class="sens" id="f-sens">'+[1,2,3,4,5,6,7,8,9,10].map(v=>'<button type="button" data-v="'+v+'"'+(String(n.sens)===String(v)?' class="on"':'')+'>'+v+'</button>').join('')+'</div>'+
         '<label>Capturas del Garmin</label><label class="pick" for="f-pics">📷 Añadir capturas</label><input id="f-pics" type="file" accept="image/*" multiple hidden><div class="thumbs" id="f-thumbs"></div>'+
@@ -306,10 +329,9 @@ td small{color:var(--mut);font-size:13px}
         '<input id="f-molt" type="text" placeholder="¿Dónde y cómo?" value="'+esc(n.molt||'')+'"'+(n.mol==='si'?'':' hidden')+'>'+
         '<label for="f-com">Comentarios</label><textarea id="f-com" rows="2" placeholder="Cómo te has encontrado, si has cambiado algo…">'+esc(n.com||'')+'</textarea>'+
         '<p class="warn" id="f-warn" hidden>Marca al menos las sensaciones antes de compartir.</p>'+
-      '</div>'+
       '<div class="acts"><button class="donebtn'+(done[s.id]?' is':'')+'" id="donebtn">'+(done[s.id]?'✓ Hecho':'Marcar como hecho')+'</button>'+
       '<button class="wabtn" id="wabtn" type="button">'+WA+'Compartir con el señor Iker</button></div>'+
-      '<p class="note" id="f-how" style="text-align:center;margin-top:10px">Elige WhatsApp y el chat de Iker: le llega tu resumen con las capturas.</p>';
+      '<p class="note" id="f-how" style="text-align:center;margin-top:10px"></p></div></details>';
     $('sheet').classList.add('on');$('sheet').scrollTop=0;
     const upd=()=>saveNotes();
     let pics=[];

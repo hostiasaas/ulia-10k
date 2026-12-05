@@ -257,7 +257,7 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     $('sh-title').textContent=s.l+' · '+s.name;
     $('sh-when').textContent=s.when;
     $('sh-body').innerHTML=
-      '<div class="facts"><div><strong>'+esc(s.time)+'</strong>duración</div><div><strong>'+esc(s.km)+'</strong>distancia</div><div><strong style="white-space:normal;font-size:17px">'+esc(s.where)+'</strong>terreno</div></div>'+
+      '<div class="facts"><div><strong>'+esc(s.time)+'</strong>duración</div><div><strong>'+esc(s.km)+'</strong>distancia</div><div style="grid-column:1/-1"><strong style="white-space:normal;font-size:19px">'+esc(s.where)+'</strong>terreno</div></div>'+
       '<ol class="steps">'+s.steps.map(st=>'<li'+(st[2]?' class="main"':'')+'><b>'+esc(st[0])+'</b>'+esc(st[1])+'</li>').join('')+'</ol>'+
       '<div class="box"><b>Cómo debe sentirse</b><p style="margin:4px 0 0">'+esc(s.feel)+'</p></div>'+
       (s.alt?'<div class="box"><b>Alternativa</b><p style="margin:4px 0 0">'+esc(s.alt)+'</p></div>':'')+

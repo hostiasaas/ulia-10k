@@ -1,0 +1,17 @@
+{
+  "name": "Plan Ulia 10K",
+  "short_name": "Ulia 10K",
+  "description": "Plan de entrenamiento de Ainhoa para el 10K de Ulia",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e4a5c",
+  "theme_color": "#0e4a5c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -13,161 +13,156 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: app de bolsillo para mirar antes de salir a correr
-   IDEA el dorsal y la hoja de ruta hasta Donostia, partidos en pestañas como una app de entreno
-   PICTURE en Inicio, el dorsal con la cuenta atrás y las 4 sesiones como tarjetas grandes que se abren
+/* VOICE everyday: el plan de la semana, para mirar en el móvil antes de salir a correr
+   IDEA una hoja de semana de entrenador: los siete días en orden, y se toca un día para ver el entreno entero
+   PICTURE la semana día a día como lista grande, con los días de entreno destacados y su detalle a un toque
    COLOUR mar Cantábrico profundo, blanco, coral de dorsal para lo importante, arena suave
-   TYPE Barlow Condensed (números) + Inter
-   LAYOUT cabecera compacta, contenido en una columna de 560px máx, barra de pestañas fija abajo */
+   TYPE Barlow Condensed (días y números) + Inter
+   LAYOUT una sola columna que se lee de arriba abajo: semana, reglas, ritmos, objetivo, las 10 semanas */
 :root{color-scheme:light dark;--bg:light-dark(#f6f8f8,#081c24);--ink:light-dark(#0b2630,#e8f1f3);--mut:light-dark(#4d6670,#9db3ba);--sea:#0e4a5c;--coral:#ff5b3a;--sand:light-dark(#f1ece2,#11303b);--line:light-dark(#dde5e7,#1f4552);--card:light-dark(#ffffff,#0d2731);--ok:#1f9d6b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%}
+html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;margin:0}
-h1{font-size:30px;line-height:1.05;font-weight:800}
+h1{font-size:32px;line-height:1.05;font-weight:800}
 h2{font-size:28px;line-height:1.05;font-weight:800;margin-bottom:6px}
-h3{font-size:23px;line-height:1.1;font-weight:600}
 p{margin:0 0 10px}
-.top{background:var(--sea);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.top small{display:block;color:#bcd9e0;font-size:14px}
+.top{background:var(--sea);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px 18px}
+.top .row{max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top small{display:block;color:#bcd9e0;font-size:15px;margin-top:4px}
 .chip{background:#fff;color:var(--sea);border-radius:10px;padding:6px 12px;text-align:center;flex:none}
-.chip b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif;color:var(--coral)}
+.chip b{display:block;font:800 32px/1 "Barlow Condensed",sans-serif;color:var(--coral)}
 .chip span{font-size:12px;font-weight:600}
-main{max-width:560px;margin:0 auto;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 96px)}
-.view{display:none}.view.on{display:block}
-.lead{color:var(--mut);margin-bottom:16px}
-.cards{display:grid;gap:12px}
-.card{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:44px}
-.card:active{transform:scale(.99)}
-.card:focus-visible,.tab:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.badge{width:52px;height:52px;border-radius:12px;background:var(--sand);display:grid;place-items:center;font:800 26px/1 "Barlow Condensed",sans-serif;color:var(--coral)}
-.card.done .badge{background:var(--ok);color:#fff}
-.card .t{font-weight:600;font-size:17px;line-height:1.25}
-.card .s{color:var(--mut);font-size:14px;line-height:1.35}
-.card .go{color:var(--mut);font-size:22px}
-.prog{display:flex;align-items:center;gap:10px;margin:18px 0 6px;font-size:14px;color:var(--mut)}
+main{max-width:560px;margin:0 auto;padding:20px 16px calc(env(safe-area-inset-bottom,0px) + 32px)}
+section{margin-bottom:30px}
+.lead{color:var(--mut);margin-bottom:14px}
+.days{display:grid;gap:8px}
+.day{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%;text-align:left;font:inherit;color:inherit}
+.day .d{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.day .w{font-weight:600;font-size:17px;line-height:1.25}
+.day .x{color:var(--mut);font-size:14px;line-height:1.35}
+.day.rest{background:transparent;border:1px dashed var(--line);display:flex;gap:8px;align-items:baseline;padding:10px 12px}
+.day.rest .d{margin:0;min-width:5.5em}
+.day.run{cursor:pointer;border-color:color-mix(in srgb,var(--coral) 45%,var(--line))}
+.day.run .d{color:var(--coral)}
+.day.run .go{color:var(--coral);font-size:14px;font-weight:600;white-space:nowrap}
+.day.done{border-color:var(--ok)}
+.day.done .d,.day.done .go{color:var(--ok)}
+.day:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--mut)}
 .prog .bar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .prog .bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
-.pace{white-space:nowrap;font-weight:600;background:var(--sand);border-radius:4px;padding:0 5px}
-.days{display:grid;gap:8px}
-.day{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.day .d{font:800 24px/1 "Barlow Condensed",sans-serif;color:var(--mut);text-align:center}
-.day.key{border-color:var(--coral)}
-.day.key .d{color:var(--coral)}
-.day .w{font-weight:600}
-.day .x{font-size:14px;color:var(--mut)}
-.rules{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.rules li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 52px;position:relative}
-.rules li::before{content:attr(data-i);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;font:800 17px/26px "Barlow Condensed",sans-serif;text-align:center}
-.weeks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;align-items:end;height:110px;margin-top:10px}
+.hint{background:var(--sand);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rules li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 50px;position:relative}
+.rules li::before{content:attr(data-i);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--coral);color:#fff;font:800 16px/24px "Barlow Condensed",sans-serif;text-align:center}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+td small{color:var(--mut);font-size:13px}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.goal{border-top:4px solid var(--line);padding-top:8px}
+.goal.main{border-color:var(--coral)}
+.goal .num{font-size:30px;font-weight:800;line-height:1}
+.goal div{font-size:13px;color:var(--mut)}
+.weeks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;align-items:end;height:100px}
 .wk{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
 .wk .b{border-radius:4px 4px 2px 2px;background:#9cc3cd}
 .wk.b2 .b{background:#4f93a5}.wk.b3 .b{background:#ffb4a3}.wk.b4 .b{background:var(--coral)}
 .wk.now .b{outline:3px solid var(--ink);outline-offset:1px}
 .wk span{font:600 13px/1 "Barlow Condensed",sans-serif;margin-top:5px;color:var(--mut)}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 12px;font-size:13px;color:var(--mut)}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-td,th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:13px;color:var(--mut);font-weight:600}
-td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.goal{border-top:4px solid var(--line);padding-top:8px}
-.goal.main{border-color:var(--coral)}
-.goal .num{font-size:30px;font-weight:800;line-height:1}
-.goal div{font-size:13px;color:var(--mut)}
 .phases{margin:0;padding-left:18px}.phases li{margin-bottom:6px}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-.tab{background:none;border:0;font:500 12px/1.2 Inter,sans-serif;color:var(--mut);padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;min-height:56px}
-.tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tab.on{color:var(--coral)}
-.sheet{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;transform:translateY(100%);transition:transform .28s ease;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
-.sheet.on{transform:none}
+.note{font-size:13px;color:var(--mut)}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;transform:translateY(100%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
+.sheet.on{transform:none;visibility:visible;transition:transform .28s ease}
 .sheet .hd{background:var(--sea);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 18px}
+.sheet .hd>div{max-width:560px;margin:0 auto}
 .back{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:600 15px Inter,sans-serif;padding:10px 14px;cursor:pointer;min-height:44px;margin-bottom:10px}
 .sheet .hd small{color:#bcd9e0;font-size:14px}
 .sheet .bd{max-width:560px;margin:0 auto;padding:16px}
-.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;color:var(--mut)}
+.facts strong{display:block;font:800 22px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.facts .wide{grid-column:1/-1}
+.steps{display:grid;gap:8px;margin:0 0 12px;padding:0;list-style:none}
 .steps li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:12px 14px}
 .steps li.main{border-left-color:var(--coral)}
 .steps b{display:block;font-size:13px;color:var(--mut);font-weight:600}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:8px;margin:14px 0}
-.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;color:var(--mut)}
-.facts strong{display:block;font:800 22px/1.1 "Barlow Condensed",sans-serif;color:var(--ink);white-space:nowrap}
-.donebtn{width:100%;margin-top:16px;border:0;border-radius:12px;background:var(--coral);color:#fff;font:600 17px Inter,sans-serif;padding:14px;cursor:pointer;min-height:50px}
+.sheet .box{margin-bottom:10px}
+.donebtn{width:100%;margin-top:6px;border:0;border-radius:12px;background:var(--coral);color:#fff;font:600 17px Inter,sans-serif;padding:14px;cursor:pointer;min-height:50px}
 .donebtn.is{background:var(--ok)}
-.note{font-size:13px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){.sheet,.prog .bar i{transition:none}}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <div><h1>Hola, Ainhoa</h1><small id="wkname">Semana 1 · base y umbral</small></div>
-  <div class="chip"><b id="days">71</b><span>días a Ulia</span></div>
+  <div class="row">
+    <div><h1>Ainhoa, rumbo a Ulia</h1><small id="wkname">Semana 1 · 7 al 13 de diciembre</small></div>
+    <div class="chip"><b id="days">71</b><span>días</span></div>
+  </div>
 </header>
 
 <main>
-  <section class="view on" id="v-inicio">
-    <h2 id="wktitle">Esta semana</h2>
+  <section>
+    <h2>Tu semana</h2>
     <p class="lead" id="wkintro"></p>
-    <div class="cards" id="cards"></div>
-    <div class="prog"><div class="bar"><i id="progbar" style="width:0"></i></div><span id="progtxt">0 de 4 hechas</span></div>
-    <p class="note">Toca una sesión para ver el detalle y márcala como hecha.</p>
-  </section>
-
-  <section class="view" id="v-semana">
-    <h2>La semana, día a día</h2>
-    <p class="lead">Una forma de colocarla. Cámbiala según tus turnos: lo único fijo es la tirada el fin de semana.</p>
+    <div class="hint"><b>Es orientativa.</b> Si tu turno no encaja, mueve los días siguiendo las reglas de abajo. Lo único fijo: la tirada larga, el fin de semana.</div>
     <div class="days" id="days7"></div>
-    <div class="box"><b>Volumen de la semana</b><p style="margin:4px 0 0" id="vol"></p></div>
+    <div class="prog"><div class="bar"><i id="progbar" style="width:0"></i></div><span id="progtxt">0 de 4 entrenos hechos</span></div>
+    <p class="note" style="margin-top:6px">Toca un entreno para ver el detalle y marcarlo como hecho.</p>
   </section>
 
-  <section class="view" id="v-reglas">
-    <h2>Cómo encajarlo</h2>
-    <p class="lead">Cinco reglas para colocar las sesiones con los turnos y el CrossFit.</p>
+  <section>
+    <h2>Reglas para encajarlo</h2>
     <ol class="rules">
       <li data-i="1">La <b>tirada larga</b>, siempre el fin de semana.</li>
       <li data-i="2">Nunca el <b>umbral y la tirada</b> en días seguidos.</li>
       <li data-i="3">Nada de <b>CrossFit fuerte</b> la víspera del umbral y, si puedes, tampoco la víspera de la tirada.</li>
       <li data-i="4">Los <b>rodajes suaves</b>, por tierra o pista forestal siempre que puedas. El asfalto, sobre todo para el umbral y las series.</li>
-      <li data-i="5">Si estás <b>muy cansada</b> por turnos o sueño, cambia el umbral por un rodaje suave. Y si una semana no te dan los días para las cuatro, avisa y la reajustamos.</li>
+      <li data-i="5">Si estás <b>muy cansada</b> por turnos o sueño, cambia el umbral por un rodaje suave.</li>
+      <li data-i="6">Si una semana no te dan los días para todo, <b>avisa</b> y la reajustamos. Y cualquier molestia, por pequeña que sea, también.</li>
     </ol>
-    <div class="box"><b>Cualquier molestia</b>, por pequeña que sea: avisa enseguida. Se ajusta antes de que vaya a más.</div>
   </section>
 
-  <section class="view" id="v-plan">
-    <h2>Rumbo a Ulia</h2>
-    <p class="lead">10K de Ulia, Donostia · domingo 14 de febrero de 2027</p>
-    <div class="box" style="margin-top:0">
-      <b>Las 10 semanas</b>
-      <div class="weeks" id="weeks"></div>
-      <div class="legend"><span><i style="background:#9cc3cd"></i>Base</span><span><i style="background:#4f93a5"></i>Específico 10K</span><span><i style="background:#ffb4a3"></i>Afinar</span><span><i style="background:var(--coral)"></i>Carrera</span></div>
-    </div>
+  <section>
+    <h2>Tus ritmos</h2>
     <div class="box">
-      <b>Objetivo</b>
+      <table><thead><tr><th>Zona</th><th class="r">Ritmo/km</th></tr></thead><tbody>
+        <tr><td>Suave<br><small>La base. Poder hablar.</small></td><td class="r">5:40–6:10</td></tr>
+        <tr><td>Umbral<br><small>Exigente pero controlado.</small></td><td class="r">4:52–4:58</td></tr>
+        <tr><td>Ritmo 10K<br><small>Series de 1000–2000 m.</small></td><td class="r">4:40–4:45</td></tr>
+        <tr><td>Series medias<br><small>800–1000 m.</small></td><td class="r">4:25–4:30</td></tr>
+        <tr><td>Series cortas<br><small>400–600 m.</small></td><td class="r">4:05–4:15</td></tr>
+      </tbody></table>
+      <p class="note" style="margin:8px 0 0">En el monte manda la sensación, no el ritmo.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Objetivo en Ulia</h2>
+    <p class="lead">10K de Ulia, Donostia · domingo 14 de febrero de 2027</p>
+    <div class="box">
       <div class="goals">
-        <div class="goal"><div class="num">47:00</div><div>4:42/km · día normal</div></div>
-        <div class="goal main"><div class="num">45:59</div><div>4:36/km · el objetivo</div></div>
-        <div class="goal"><div class="num">44:59</div><div>4:30/km · día redondo</div></div>
+        <div class="goal"><div class="num">47:00</div><div>4:42/km<br>Un día normal</div></div>
+        <div class="goal main"><div class="num">45:59</div><div>4:36/km<br>El objetivo</div></div>
+        <div class="goal"><div class="num">44:59</div><div>4:30/km<br>Día redondo</div></div>
       </div>
     </div>
+  </section>
+
+  <section>
+    <h2>Las 10 semanas</h2>
     <div class="box">
-      <b>Tus ritmos</b>
-      <table style="margin-top:6px"><thead><tr><th>Zona</th><th class="r">Ritmo/km</th></tr></thead><tbody>
-        <tr><td>Suave</td><td class="r">5:40–6:10</td></tr>
-        <tr><td>Umbral</td><td class="r">4:52–4:58</td></tr>
-        <tr><td>Ritmo 10K</td><td class="r">4:40–4:45</td></tr>
-        <tr><td>Series medias (800–1000 m)</td><td class="r">4:25–4:30</td></tr>
-        <tr><td>Series cortas (400–600 m)</td><td class="r">4:05–4:15</td></tr>
-      </tbody></table>
-      <p class="note" style="margin-top:8px">En el monte manda la sensación, no el ritmo.</p>
-    </div>
-    <div class="box">
-      <b>Lo que viene</b>
-      <ol class="phases" style="margin-top:6px">
+      <div class="weeks" id="weeks"></div>
+      <div class="legend"><span><i style="background:#9cc3cd"></i>Base</span><span><i style="background:#4f93a5"></i>Específico 10K</span><span><i style="background:#ffb4a3"></i>Afinar</span><span><i style="background:var(--coral)"></i>Carrera</span></div>
+      <ol class="phases">
         <li>Semanas 1–3: base, umbral y velocidad corta.</li>
         <li>Semana 4 (Navidad): más suave y flexible.</li>
         <li>Semana 5: test de 5K para reajustar ritmos.</li>
@@ -176,111 +171,95 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
         <li>Semana 10: dos toques a ritmo y a correr.</li>
       </ol>
     </div>
-    <p class="note" style="margin-top:14px">Plan de Iker · actualizado el 5 de diciembre de 2026</p>
   </section>
+
+  <p class="note">Plan de Iker · actualizado el 5 de diciembre de 2026</p>
 </main>
 
-<nav class="tabs" aria-label="Secciones">
-  <button class="tab on" data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
-  <button class="tab" data-v="semana"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Semana</button>
-  <button class="tab" data-v="reglas"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>Reglas</button>
-  <button class="tab" data-v="plan"><svg viewBox="0 0 24 24"><path d="M4 21V4M4 4h12l-2 4 2 4H4"/></svg>Plan</button>
-</nav>
-
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title">
-  <div class="hd"><button class="back" id="back">‹ Volver</button><h2 id="sh-title" style="color:#fff"></h2><small id="sh-when"></small></div>
+  <div class="hd"><div><button class="back" id="back">‹ Volver a la semana</button><h2 id="sh-title" style="color:#fff"></h2><small id="sh-when"></small></div></div>
   <div class="bd" id="sh-body"></div>
 </div>
 
 <script>
 {
-  // ===== Datos: cada semana se actualiza solo esto =====
+  // ===== Datos de la semana: cada semana se cambia solo esto =====
   const WEEK = {
-    n: 1, title: 'Semana 1 · 7 al 13 de diciembre', phase: 'base y umbral',
-    intro: 'Semana de arranque: primer umbral y una tirada de monte para mantener lo que ya tienes.',
-    vol: 'Unos 40–42 km: unos 28–30 en llano y 11–13 de monte con 500–700 m de desnivel positivo.',
-    sessions: [
-      {id:'w1a', l:'A', name:'Umbral', short:"3 × 10' a 4:52–4:58", when:'Entre semana, mejor de martes a jueves', km:'~11 km', time:"~65'", where:'Llano, puede ser asfalto',
-       steps:[["Calentamiento","15' suave a 5:40–6:10/km"],["Parte principal","3 × 10' a 4:52–4:58/km, recuperando 2' trotando",1],["Vuelta a la calma","10' suave"]],
-       feel:'Exigente pero controlado, como un 7 sobre 10. Tienes que acabar sintiendo que podrías hacer una serie más.', alt:''},
-      {id:'w1b', l:'B', name:'Rodaje suave', short:"50–55' suaves", when:'Entre semana, donde encaje', km:'~9 km', time:"50–55'", where:'Tierra o pista forestal',
-       steps:[["Todo seguido","50–55' a 5:40–6:10/km",1]],
-       feel:'Ritmo de poder hablar. Si te cuesta, más despacio.', alt:"O bien 1h–1h15 de bici suave."},
-      {id:'w1c', l:'C', name:'Rodaje + progresivos', short:"45' + 6 × 100 m", when:'Entre semana, donde encaje', km:'~8 km', time:"~55'", where:'Tierra; los progresivos en un tramo llano',
-       steps:[["Rodaje","45' suaves a 5:40–6:10/km"],["Progresivos","6 × 100 m: de suave a rápido pero relajada, vuelta andando",1]],
-       feel:'Los progresivos no son series: suelta las piernas y cuida la técnica.', alt:'Mejor correr; bici si hace falta.'},
-      {id:'w1d', l:'D', name:'Tirada larga de monte', short:"1h15–1h30 con 500–700 m D+", when:'Sábado o domingo', km:'~11–13 km', time:'1h15–1h30', where:'Monte',
-       steps:[["Subidas","Como salgan, andando si hace falta"],["Todo el recorrido","1h15–1h30 suave con 500–700 m de desnivel",1],["Bajadas","Sueltas pero sin ir a tope"]],
-       feel:'Suave de principio a fin. No es una carrera.', alt:''}
-    ],
+    n:1, label:'Semana 1 · 7 al 13 de diciembre',
+    intro:'Semana de arranque: primer umbral y una tirada de monte para mantener lo que ya tienes. Unos 40–42 km.',
     days:[
-      ['L','CrossFit','',0],['M','Umbral','Sesión A',1],['X','Rodaje suave','Sesión B',0],['J','CrossFit','',0],
-      ['V','Rodaje + progresivos','Sesión C',0],['S','Tirada larga','Sesión D',1],['D','Descanso o bici suave','',0]
+      {d:'Lunes', w:'CrossFit'},
+      {d:'Martes', id:'w1-umbral', w:'Umbral', x:"3 × 10' a 4:52–4:58",
+        km:'~11 km', time:"~65'", where:'Llano, puede ser asfalto',
+        steps:[["Calentamiento","15' suave a 5:40–6:10/km"],["Parte principal","3 × 10' a 4:52–4:58/km, recuperando 2' trotando",1],["Vuelta a la calma","10' suave"]],
+        feel:'Exigente pero controlado, como un 7 sobre 10. Tienes que acabar sintiendo que podrías hacer una serie más.',
+        move:'Mejor entre martes y jueves. Nunca el día antes de la tirada ni después de un CrossFit fuerte.'},
+      {d:'Miércoles', id:'w1-rodaje', w:'Rodaje suave', x:"50–55' suaves",
+        km:'~9 km', time:"50–55'", where:'Tierra o pista forestal',
+        steps:[["Todo seguido","50–55' a 5:40–6:10/km",1]],
+        feel:'Ritmo de poder hablar. Si te cuesta, más despacio.', alt:'Si te apetece más, 1h–1h15 de bici suave.',
+        move:'Va bien el día después del umbral, para soltar piernas.'},
+      {d:'Jueves', w:'CrossFit'},
+      {d:'Viernes', id:'w1-prog', w:'Rodaje + progresivos', x:"45' + 6 × 100 m",
+        km:'~8 km', time:"~55'", where:'Tierra; los progresivos en un tramo llano',
+        steps:[["Rodaje","45' suaves a 5:40–6:10/km"],["Progresivos","6 × 100 m: de suave a rápido pero relajada, vuelta andando",1]],
+        feel:'Los progresivos no son series: suelta las piernas y cuida la técnica.', alt:'Mejor correr; bici si hace falta.',
+        move:'Cualquier día entre semana que te encaje.'},
+      {d:'Sábado', id:'w1-tirada', w:'Tirada larga de monte', x:"1h15–1h30 con 500–700 m de desnivel",
+        km:'~11–13 km', time:'1h15–1h30', where:'Monte',
+        steps:[["Todo el recorrido","1h15–1h30 suave con 500–700 m de desnivel",1],["Subidas","Como salgan, andando si hace falta"],["Bajadas","Sueltas pero sin ir a tope"]],
+        feel:'Suave de principio a fin. No es una carrera.',
+        move:'Sábado o domingo, el que mejor te venga.'},
+      {d:'Domingo', w:'Descanso o bici suave'}
     ]
   };
   const LADDER=[100,108,115,88,110,118,125,112,85,55],PH=[1,1,1,1,2,2,2,2,3,4];
 
-  // ===== Estado local: sesiones hechas (solo en este móvil) =====
   let done={};
   try{done=JSON.parse(localStorage.getItem('ulia-done')||'{}')}catch(e){}
   const save=()=>{try{localStorage.setItem('ulia-done',JSON.stringify(done))}catch(e){}};
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const $=id=>document.getElementById(id);
+  const runs=WEEK.days.filter(d=>d.id);
 
-  // cuenta atrás
   const t=new Date(),today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
   const left=Math.round((new Date(2027,1,14)-today)/864e5);
   $('days').textContent=left>0?left:(left===0?'HOY':'✓');
   const cur=Math.floor((today-new Date(2026,11,7))/864e5/7)+1;
-  $('wkname').textContent=cur<1?'Empiezas el lunes 7 de diciembre':'Semana '+WEEK.n+' · '+WEEK.phase;
-  $('wktitle').textContent=WEEK.title;
+  $('wkname').textContent=WEEK.label;
   $('wkintro').textContent=WEEK.intro;
-  $('vol').textContent=WEEK.vol;
 
-  const renderCards=()=>{
-    $('cards').innerHTML=WEEK.sessions.map(s=>'<button class="card'+(done[s.id]?' done':'')+'" data-id="'+esc(s.id)+'"><span class="badge">'+(done[s.id]?'✓':esc(s.l))+'</span><span><span class="t">'+esc(s.name)+'</span><br><span class="s">'+esc(s.short)+' · '+esc(s.when)+'</span></span><span class="go">›</span></button>').join('');
-    const n=WEEK.sessions.filter(s=>done[s.id]).length;
-    $('progbar').style.width=(n/WEEK.sessions.length*100)+'%';
-    $('progtxt').textContent=n+' de '+WEEK.sessions.length+' hechas';
+  const render=()=>{
+    $('days7').innerHTML=WEEK.days.map(d=>d.id
+      ?'<button class="day run'+(done[d.id]?' done':'')+'" data-id="'+esc(d.id)+'"><span class="d">'+esc(d.d)+'</span><span><span class="w">'+esc(d.w)+'</span><br><span class="x">'+esc(d.x)+'</span></span><span class="go">'+(done[d.id]?'✓ Hecho':'Ver ›')+'</span></button>'
+      :'<div class="day rest"><span class="d">'+esc(d.d)+'</span><span class="w" style="font-weight:500">'+esc(d.w)+'</span></div>').join('');
+    const n=runs.filter(d=>done[d.id]).length;
+    $('progbar').style.width=(n/runs.length*100)+'%';
+    $('progtxt').textContent=n+' de '+runs.length+' entrenos hechos';
   };
-  renderCards();
-
-  $('days7').innerHTML=WEEK.days.map(d=>'<div class="day'+(d[3]?' key':'')+'"><div class="d">'+esc(d[0])+'</div><div><div class="w">'+esc(d[1])+'</div>'+(d[2]?'<div class="x">'+esc(d[2])+'</div>':'')+'</div></div>').join('');
+  render();
 
   const max=Math.max(...LADDER);
-  $('weeks').innerHTML=LADDER.map((l,i)=>'<div class="wk b'+PH[i]+(i+1===cur?' now':'')+'"><div class="b" style="height:'+Math.round(l/max*82)+'%"></div><span>S'+(i+1)+'</span></div>').join('');
+  $('weeks').innerHTML=LADDER.map((l,i)=>'<div class="wk b'+PH[i]+(i+1===cur?' now':'')+'"><div class="b" style="height:'+Math.round(l/max*80)+'%"></div><span>S'+(i+1)+'</span></div>').join('');
 
-  // detalle
   let open=null;
-  const showSheet=id=>{
-    const s=WEEK.sessions.find(x=>x.id===id);if(!s)return;open=s;
-    $('sh-title').textContent=s.l+' · '+s.name;
-    $('sh-when').textContent=s.when;
+  const show=id=>{
+    const s=WEEK.days.find(x=>x.id===id);if(!s)return;open=s;
+    $('sh-title').textContent=s.w;
+    $('sh-when').textContent='Propuesto para el '+s.d.toLowerCase()+' · '+s.move;
     $('sh-body').innerHTML=
-      '<div class="facts"><div><strong>'+esc(s.time)+'</strong>duración</div><div><strong>'+esc(s.km)+'</strong>distancia</div><div style="grid-column:1/-1"><strong style="white-space:normal;font-size:19px">'+esc(s.where)+'</strong>terreno</div></div>'+
+      '<div class="facts"><div><strong>'+esc(s.time)+'</strong>duración</div><div><strong>'+esc(s.km)+'</strong>distancia</div><div class="wide"><strong>'+esc(s.where)+'</strong>terreno</div></div>'+
       '<ol class="steps">'+s.steps.map(st=>'<li'+(st[2]?' class="main"':'')+'><b>'+esc(st[0])+'</b>'+esc(st[1])+'</li>').join('')+'</ol>'+
       '<div class="box"><b>Cómo debe sentirse</b><p style="margin:4px 0 0">'+esc(s.feel)+'</p></div>'+
       (s.alt?'<div class="box"><b>Alternativa</b><p style="margin:4px 0 0">'+esc(s.alt)+'</p></div>':'')+
-      '<button class="donebtn'+(done[s.id]?' is':'')+'" id="donebtn">'+(done[s.id]?'✓ Hecha · tocar para desmarcar':'Marcar como hecha')+'</button>';
+      '<button class="donebtn'+(done[s.id]?' is':'')+'" id="donebtn">'+(done[s.id]?'✓ Hecho · tocar para desmarcar':'Marcar como hecho')+'</button>';
     $('sheet').classList.add('on');$('sheet').scrollTop=0;
-    $('donebtn').addEventListener('click',()=>{done[s.id]=!done[s.id];save();renderCards();showSheet(s.id)});
+    $('donebtn').addEventListener('click',()=>{done[s.id]=!done[s.id];save();render();show(s.id)});
   };
-  const closeSheet=()=>{$('sheet').classList.remove('on');open=null};
-  $('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)showSheet(c.dataset.id)});
-  $('back').addEventListener('click',closeSheet);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)closeSheet()});
-
-  // pestañas
-  const VIEWS=['inicio','semana','reglas','plan'];
-  const go=v=>{
-    if(!VIEWS.includes(v))v='inicio';
-    VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
-    document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-    closeSheet();window.scrollTo(0,0);
-  };
-  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.v}));
-  window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
-  go(location.hash.slice(1));
+  const close=()=>{$('sheet').classList.remove('on');open=null};
+  $('days7').addEventListener('click',e=>{const c=e.target.closest('.day.run');if(c)show(c.dataset.id)});
+  $('back').addEventListener('click',close);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)close()});
 }
 </script>
 </body>

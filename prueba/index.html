@@ -53,6 +53,7 @@ section{margin-bottom:30px}
 .prog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--mut)}
 .prog .bar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .prog .bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.alert{background:color-mix(in srgb,var(--coral) 12%,var(--card));border:2px solid var(--coral);border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:16px}
 .hint{background:var(--sand);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:12px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .rules{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -110,25 +111,28 @@ td small{color:var(--mut);font-size:13px}
 </header>
 
 <main>
-  <section>
-    <h2>Tu semana</h2>
-    <p class="lead" id="wkintro"></p>
-    <div class="hint"><b>Es orientativa.</b> Si tu turno no encaja, mueve los días siguiendo las reglas de abajo. Lo único fijo: la tirada larga, el fin de semana.</div>
-    <div class="days" id="days7"></div>
-    <div class="prog"><div class="bar"><i id="progbar" style="width:0"></i></div><span id="progtxt">0 de 4 entrenos hechos</span></div>
-    <p class="note" style="margin-top:6px">Toca un entreno para ver el detalle y marcarlo como hecho.</p>
-  </section>
-
-  <section>
-    <h2>Reglas para encajarlo</h2>
+  <section class="first">
+    <h2>Antes de nada</h2>
+    <div class="alert">
+      <p><b>Los días de la semana no son fijos.</b> Abajo tienes una propuesta (por ejemplo, CrossFit el lunes y el jueves), pero puedes mover cualquier entreno o el CrossFit según tu turno de trabajo.</p>
+      <p style="margin:0"><b>Si cambias algo, respeta siempre estas reglas.</b> Son lo más importante del plan.</p>
+    </div>
     <ol class="rules">
       <li data-i="1">La <b>tirada larga</b>, siempre el fin de semana.</li>
       <li data-i="2">Nunca el <b>umbral y la tirada</b> en días seguidos.</li>
       <li data-i="3">Nada de <b>CrossFit fuerte</b> la víspera del umbral y, si puedes, tampoco la víspera de la tirada.</li>
-      <li data-i="4">Los <b>rodajes suaves</b>, por tierra o pista forestal siempre que puedas. El asfalto, sobre todo para el umbral y las series.</li>
-      <li data-i="5">Si estás <b>muy cansada</b> por turnos o sueño, cambia el umbral por un rodaje suave.</li>
+      <li data-i="4">Los <b>rodajes suaves, suaves de verdad</b>: en asfalto el impacto es mayor, así que ahí no se aprieta nunca. Si algún día tienes tierra o hierba a mano, mejor.</li>
+      <li data-i="5">Si estás <b>muy cansada</b> por el trabajo o por dormir poco, cambia el umbral por un rodaje suave.</li>
       <li data-i="6">Si una semana no te dan los días para todo, <b>avisa</b> y la reajustamos. Y cualquier molestia, por pequeña que sea, también.</li>
     </ol>
+  </section>
+
+  <section>
+    <h2>Tu semana</h2>
+    <p class="lead" id="wkintro"></p>
+    <div class="days" id="days7"></div>
+    <div class="prog"><div class="bar"><i id="progbar" style="width:0"></i></div><span id="progtxt">0 de 4 entrenos hechos</span></div>
+    <p class="note" style="margin-top:6px">Toca un entreno para ver el detalle y marcarlo como hecho. Si lo mueves de día, no pasa nada: sigue las reglas de arriba.</p>
   </section>
 
   <section>
@@ -193,15 +197,15 @@ td small{color:var(--mut);font-size:13px}
         km:'~11 km', time:"~65'", where:'Llano, puede ser asfalto',
         steps:[["Calentamiento","15' suave a 5:40–6:10/km"],["Parte principal","3 × 10' a 4:52–4:58/km, recuperando 2' trotando",1],["Vuelta a la calma","10' suave"]],
         feel:'Exigente pero controlado, como un 7 sobre 10. Tienes que acabar sintiendo que podrías hacer una serie más.',
-        move:'Mejor entre martes y jueves. Nunca el día antes de la tirada ni después de un CrossFit fuerte.'},
+        move:'Mejor entre martes y jueves. Nunca el día antes de la tirada ni el día después de un CrossFit fuerte.'},
       {d:'Miércoles', id:'w1-rodaje', w:'Rodaje suave', x:"50–55' suaves",
-        km:'~9 km', time:"50–55'", where:'Tierra o pista forestal',
+        km:'~9 km', time:"50–55'", where:'Asfalto, sin apretar nunca',
         steps:[["Todo seguido","50–55' a 5:40–6:10/km",1]],
         feel:'Ritmo de poder hablar. Si te cuesta, más despacio.', alt:'Si te apetece más, 1h–1h15 de bici suave.',
         move:'Va bien el día después del umbral, para soltar piernas.'},
       {d:'Jueves', w:'CrossFit'},
       {d:'Viernes', id:'w1-prog', w:'Rodaje + progresivos', x:"45' + 6 × 100 m",
-        km:'~8 km', time:"~55'", where:'Tierra; los progresivos en un tramo llano',
+        km:'~8 km', time:"~55'", where:'Asfalto; los progresivos en un tramo llano',
         steps:[["Rodaje","45' suaves a 5:40–6:10/km"],["Progresivos","6 × 100 m: de suave a rápido pero relajada, vuelta andando",1]],
         feel:'Los progresivos no son series: suelta las piernas y cuida la técnica.', alt:'Mejor correr; bici si hace falta.',
         move:'Cualquier día entre semana que te encaje.'},

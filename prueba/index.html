@@ -56,8 +56,11 @@ section{margin-bottom:30px}
 .alert{background:color-mix(in srgb,var(--coral) 12%,var(--card));border:2px solid var(--coral);border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:16px}
 .hint{background:var(--sand);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:12px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.gold{background:var(--sea);color:#fff;border-radius:16px;padding:18px 16px 16px}
+.gold h2{color:#fff;font-size:30px;margin:0}
+.gold .gsub{color:#cfe4e9;margin:4px 0 12px;font-size:15px}
 .rules{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.rules li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 50px;position:relative}
+.rules li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:16px;border-radius:12px;padding:12px 14px 12px 50px;position:relative}
 .rules li::before{content:attr(data-i);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--coral);color:#fff;font:800 16px/24px "Barlow Condensed",sans-serif;text-align:center}
 table{border-collapse:collapse;width:100%;font-size:15px}
 td,th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -118,19 +121,20 @@ td small{color:var(--mut);font-size:13px}
 
 <main>
   <section class="first">
-    <h2>Antes de nada</h2>
     <div class="alert">
-      <p><b>Los días de la semana no son fijos.</b> Abajo tienes una propuesta (por ejemplo, CrossFit el lunes y el jueves), pero puedes mover cualquier entreno o el CrossFit según tu turno de trabajo.</p>
-      <p style="margin:0"><b>Si cambias algo, respeta siempre estas reglas.</b> Son lo más importante del plan.</p>
+      <p><b>Los días de la semana no son fijos.</b> Abajo tienes una propuesta, pero puedes mover cualquier entreno o el CrossFit según tu turno de trabajo.</p>
+      <p style="margin:0"><b>Muevas lo que muevas, respeta siempre las 4 reglas de oro.</b></p>
     </div>
-    <ol class="rules">
-      <li data-i="1">La <b>tirada larga</b>, siempre el fin de semana.</li>
-      <li data-i="2">Nunca el <b>umbral y la tirada</b> en días seguidos.</li>
-      <li data-i="3">Nada de <b>CrossFit fuerte</b> la víspera del umbral y, si puedes, tampoco la víspera de la tirada.</li>
-      <li data-i="4">Los <b>rodajes suaves, suaves de verdad</b>: en asfalto el impacto es mayor, así que ahí no se aprieta nunca. Si algún día tienes tierra o hierba a mano, mejor.</li>
-      <li data-i="5">Si estás <b>muy cansada</b> por el trabajo o por dormir poco, cambia el umbral por un rodaje suave.</li>
-      <li data-i="6">Si una semana no te dan los días para todo, <b>avisa</b> y la reajustamos. Y cualquier molestia, por pequeña que sea, también.</li>
-    </ol>
+    <div class="gold">
+      <h2>Las 4 reglas de oro</h2>
+      <p class="gsub">Son lo más importante del plan. Cúmplelas siempre.</p>
+      <ol class="rules">
+        <li data-i="1">Nunca el <b>umbral y la tirada larga</b> en días seguidos.</li>
+        <li data-i="2">Nada de <b>CrossFit fuerte</b> la víspera del umbral y, si puedes, tampoco la víspera de la tirada.</li>
+        <li data-i="3">Los <b>rodajes suaves, suaves de verdad</b>: en asfalto el impacto es mayor, así que ahí no se aprieta nunca.</li>
+        <li data-i="4">Si estás <b>muy cansada</b> por el trabajo o por dormir poco, cambia el umbral por un rodaje suave.</li>
+      </ol>
+    </div>
   </section>
 
   <section>
@@ -138,7 +142,7 @@ td small{color:var(--mut);font-size:13px}
     <p class="lead" id="wkintro"></p>
     <div class="days" id="days7"></div>
     <div class="prog"><div class="bar"><i id="progbar" style="width:0"></i></div><span id="progtxt">0 de 4 entrenos hechos</span></div>
-    <p class="note" style="margin-top:6px">Toca un entreno para ver el detalle y marcarlo como hecho. Si lo mueves de día, no pasa nada: sigue las reglas de arriba.</p>
+    <p class="note" style="margin-top:6px">Toca un entreno para ver el detalle y marcarlo como hecho. Si lo mueves de día, no pasa nada: cumple las 4 reglas de oro.</p>
   </section>
 
   <section>
@@ -219,7 +223,7 @@ td small{color:var(--mut);font-size:13px}
         km:'~11–13 km', time:'1h15–1h30', where:'Monte',
         steps:[["Todo el recorrido","1h15–1h30 suave con 500–700 m de desnivel",1],["Subidas","Como salgan, andando si hace falta"],["Bajadas","Sueltas pero sin ir a tope"]],
         feel:'Suave de principio a fin. No es una carrera.',
-        move:'Sábado o domingo, el que mejor te venga.'},
+        move:'Te la propongo el fin de semana, pero si lo necesitas puedes moverla.'},
       {d:'Domingo', w:'Descanso o bici suave'}
     ]
   };

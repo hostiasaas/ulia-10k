@@ -253,19 +253,12 @@ td small{color:var(--mut);font-size:13px}
   $('weeks').innerHTML=LADDER.map((l,i)=>'<div class="wk b'+PH[i]+(i+1===cur?' now':'')+'"><div class="b" style="height:'+Math.round(l/max*80)+'%"></div><span>S'+(i+1)+'</span></div>').join('');
 
   const wa=s=>'https://wa.me/?text='+encodeURIComponent(
-    '🏃‍♀️ Entreno hecho: '+s.w+' ('+s.x+')
-'+
-    'Día: 
-'+
-    'Sensaciones (1 a 10): 
-'+
-    'Ritmos / pulso: 
-'+
-    'Molestias: 
-'+
-    'Comentarios: 
-
-'+
+    '🏃‍♀️ Entreno hecho: '+s.w+' ('+s.x+')\n'+
+    'Día: \n'+
+    'Sensaciones (1 a 10): \n'+
+    'Ritmos / pulso: \n'+
+    'Molestias: \n'+
+    'Comentarios: \n\n'+
     '📎 Te adjunto la captura del Garmin');
   let open=null;
   const show=id=>{

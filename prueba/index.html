@@ -49,6 +49,12 @@ main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 2
 .toast{background:var(--okb);color:var(--okf);border-radius:14px;padding:11px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start}
 .toast svg{flex:none;width:18px;height:18px;margin-top:1px}
 .toast[hidden]{display:none}
+.testbar{background:#fff4c2;color:#5a4500;border-radius:14px;padding:10px 14px;font-size:14px;margin-top:-6px}
+.testbar a{color:#5a4500;font-weight:700}
+.testbar[hidden]{display:none}
+.chg{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.chg svg{width:18px;height:18px}
+.row .ar.sm{font-size:13px;color:var(--mut)}
 /* tarjeta de hoy */
 .today{background:var(--ink);color:#fff;border-radius:22px;padding:20px}
 .today .lab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--or2)}
@@ -231,6 +237,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   <div class="strip" id="strip"></div>
   <div class="wkline"><span id="wkname"></span><span id="wkkm"></span></div>
 
+  <div class="testbar" id="testbar" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
   <section class="today" id="today"></section>
@@ -300,7 +307,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   <div class="pick" role="dialog" aria-modal="true" aria-labelledby="p-title">
     <div class="grab" style="width:42px"></div>
     <div class="ph">
-      <div><h2 id="p-title">¿Qué haces hoy?</h2><p>Elige y la app reorganiza el resto de tu semana.</p></div>
+      <div><h2 id="p-title">¿Qué haces hoy?</h2><p id="p-sub">Elige y la app reorganiza el resto de tu semana.</p></div>
       <button class="x" id="p-x" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div id="p-opts" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -376,7 +383,9 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   // ===== Fechas =====
   const START=new Date(WEEK.start[0],WEEK.start[1],WEEK.start[2]);
   const qd=new URLSearchParams(location.search).get('hoy');
-  const now=qd&&/^\d{4}-\d{2}-\d{2}$/.test(qd)?new Date(qd+'T12:00:00'):new Date();
+  const TEST=!!(qd&&/^\d{4}-\d{2}-\d{2}$/.test(qd));
+  const SFX=TEST?'-prueba':'';            // en modo prueba se guarda aparte: no ensucia lo de verdad
+  const now=TEST?new Date(qd+'T12:00:00'):new Date();
   const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   const ti=Math.round((today-START)/864e5);
   const before=ti<0, after=ti>6;
@@ -384,6 +393,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   const left=Math.round((new Date(2027,1,14)-today)/864e5);
   $('left').textContent=left>0?left:(left===0?'¡Hoy!':'0');
   $('hdate').textContent=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][today.getDay()]+', '+today.getDate()+' de '+MON[today.getMonth()];
+  if(TEST){$('testbar').innerHTML='<b>Modo prueba:</b> la app hace como si hoy fuera '+$('hdate').textContent.toLowerCase()+'. Lo que toques aquí no cuenta. <a href="'+location.pathname+'">Salir</a>';$('testbar').hidden=false}
   $('wkname').textContent=WEEK.label;$('wkkm').textContent=WEEK.km;
   const cur=Math.floor((today-new Date(2026,11,7))/864e5/7)+1;
   $('phase-now').textContent=cur>=1&&cur<=10?'Estás en la semana '+cur+' de 10':'Empiezas el lunes 7 de diciembre';
@@ -393,18 +403,18 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   const byId=id=>RUNS.find(r=>r.id===id);
   const BASE={};RUNS.forEach(r=>BASE[r.id]=r.day);
   const CFD=WEEK.days.map((d,i)=>d.w==='CrossFit'?i:-1).filter(i=>i>=0);
-  const KEY='ulia-w'+WEEK.n;
+  const KEY='ulia-w'+WEEK.n+SFX;
   const load=(k,def)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v||def}catch(e){return def}};
   const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-  let done=load('ulia-done',{});
-  let notes=load('ulia-notes',{});
+  let done=load('ulia-done'+SFX,{});
+  let notes=load('ulia-notes'+SFX,{});
   let st=load(KEY,null);
   if(!st||!st.pos)st={pos:Object.assign({},BASE),cf:{},free:{},mine:{}};
   st.cf=st.cf||{};st.free=st.free||{};st.mine=st.mine||{};st.bike=st.bike||{};
   // ¿Hay CrossFit ese día? (cf: lo que ella eligió hoy; free: CrossFit que se adelantó)
   const cfOn=(d,cf,free)=>cf[d]!=null?cf[d]==='cf':(CFD.indexOf(d)>=0&&free[d]==null);
   const effCF=d=>cfOn(d,st.cf,st.free);
-  const dayLabel=i=>st.cf[i]==='cf'?'CrossFit':st.cf[i]==='rest'?'Descanso o bici suave':st.free[i]!=null?'Libre (el CrossFit lo hiciste antes)':WEEK.days[i].id?'Libre':WEEK.days[i].w;
+  const dayLabel=i=>st.cf[i]==='cf'?'CrossFit':st.cf[i]==='rest'?'Descanso o bici suave':st.free[i]!=null?'Libre (CrossFit cambiado de día)':WEEK.days[i].id?'Libre':WEEK.days[i].w;
   const saveSt=()=>store(KEY,st);
 
   // ===== El organizador: coloca los entrenos que faltan cumpliendo las reglas =====
@@ -420,22 +430,34 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
         c+=Math.abs(d-p)*MOVE[r.k];
         if(isCF(d))c+=25;
       }
-      if(r.k==='q'&&isCF(d-1))c+=60;           // regla 2
-      if(r.k==='m'&&isCF(d-1))c+=10;           // regla 2 (si puede)
+      const asPlan=d===BASE[r.id]&&CFD.indexOf(d-1)>=0;   // así lo puso Iker: se respeta
+      if(r.k==='q'&&isCF(d-1)&&!asPlan)c+=60;  // regla 2
+      if(r.k==='m'&&isCF(d-1)&&!asPlan)c+=10;  // regla 2 (si puede)
       if(r.k==='m'&&d<5)c+=8;                  // tirada mejor en finde
     });
     const q=RUNS.find(r=>r.k==='q'),m=RUNS.find(r=>r.k==='m');
     if(q&&m&&a[q.id]!=null&&a[m.id]!=null&&Math.abs(a[q.id]-a[m.id])===1)c+=200; // regla 1
     return c;
   };
-  const solve=(pos,cf,free,pick)=>{
+  // D = el día que se cambia (hoy por defecto, o un día que viene)
+  const solve=(pos,cf,free,pick,D)=>{
+    if(D==null)D=T;
     const np={},occ={},cfn=Object.assign({},cf),frn=Object.assign({},free);
-    const release=()=>Object.keys(frn).forEach(k=>{if(frn[k]===T)delete frn[k]});
+    const release=()=>{
+      Object.keys(frn).forEach(k=>{if(frn[k]===D&&+k!==D)delete frn[k]});
+      if(frn[D]!=null){const t=frn[D];if(t!==D&&cfn[t]==='cf')delete cfn[t];delete frn[D]}
+    };
     RUNS.forEach(r=>{if(done[r.id]&&pos[r.id]!=null){np[r.id]=pos[r.id];occ[pos[r.id]]=r.id}});
-    if(pick==='cf'){release();cfn[T]='cf';occ[T]='cf';if(CFD.indexOf(T)<0){for(let d=T+1;d<7;d++){if(CFD.indexOf(d)>=0&&frn[d]==null&&cfn[d]==null){frn[d]=T;break}}}}
-    else if(pick==='rest'){release();cfn[T]='rest';occ[T]='rest'}
-    else if(pick){release();delete cfn[T];if(occ[T]==null){np[pick]=T;occ[T]=pick}}
-    else if(cfn[T]==null){RUNS.forEach(r=>{if(!done[r.id]&&pos[r.id]===T&&occ[T]==null){np[r.id]=T;occ[T]=r.id}})}
+    if(pick==='cf'){release();cfn[D]='cf';occ[D]='cf';
+      if(CFD.indexOf(D)<0){const c=[];for(let d=T+1;d<7;d++)if(d!==D&&CFD.indexOf(d)>=0&&frn[d]==null&&cfn[d]==null)c.push(d);
+        c.sort((a,b)=>(a<D)-(b<D)||Math.abs(a-D)-Math.abs(b-D));if(c.length)frn[c[0]]=D}}
+    else if(pick==='rest'){release();cfn[D]='rest';occ[D]='rest'}
+    else if(pick){release();delete cfn[D];
+      // Si corre en un día de CrossFit, el CrossFit se cambia al día que deja libre ese entreno
+      if(CFD.indexOf(D)>=0){const o=pos[pick];
+        if(o!=null&&o>T&&o!==D&&!done[pick]&&cfn[o]==null&&CFD.indexOf(o)<0&&occ[o]==null){frn[D]=o;cfn[o]='cf';occ[o]='cf'}else frn[D]=D}
+      if(occ[D]==null){np[pick]=D;occ[D]=pick}}
+    if((!pick||D!==T)&&cfn[T]==null){RUNS.forEach(r=>{if(!done[r.id]&&r.id!==pick&&pos[r.id]===T&&occ[T]==null){np[r.id]=T;occ[T]=r.id}})}
     const un=RUNS.filter(r=>!(r.id in np));
     const open7=[];for(let d=T+1;d<7;d++)if(occ[d]==null)open7.push(d);
     let best=Object.assign({},np),bc=Infinity;const a=Object.assign({},np);
@@ -459,7 +481,8 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     });
     return out;
   };
-  const cfTxt=res=>Object.keys(res.free).filter(k=>st.free[k]==null).map(k=>'El CrossFit del '+DAYS[+k].toLowerCase()+' pasa a hoy');
+  const cfTxt=res=>Object.keys(res.free).filter(k=>st.free[k]!==res.free[k]).map(k=>{const t=res.free[k];
+    return t===+k?'El '+DAYS[t].toLowerCase()+' no haces CrossFit':'El CrossFit del '+DAYS[+k].toLowerCase()+(t===ti?' pasa a hoy':' pasa al '+DAYS[t].toLowerCase())});
   const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
   const joinTxt=a=>a.length<2?(a[0]||''):a[0]+(a.length>2?', ':'')+a.slice(1,-1).map(lc).join(', ')+' y '+lc(a[a.length-1]);
 
@@ -494,7 +517,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
       else dot='<span class="dot t-r"></span>';
       const lab=DAYS[i]+': '+(r?V(r).w+(done[r.id]?', hecho':''):dayLabel(i));
       return r?'<button class="sd'+cls+'" data-id="'+r.id+'" aria-label="'+esc(lab)+'"><span>'+DL[i]+'</span>'+dot+'</button>'
-              :'<div class="sd'+cls+'" aria-label="'+esc(lab)+'"><span>'+DL[i]+'</span>'+dot+'</div>';
+              :'<button class="sd'+cls+'" data-day="'+i+'" aria-label="'+esc(lab)+'"><span>'+DL[i]+'</span>'+dot+'</button>';
     }).join('');
 
     // tarjeta de hoy
@@ -502,7 +525,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     const r=after?null:todayRun();
     const nx=after?null:nextRun();
     const nextTxt=nx?'<p class="next">Próximo: <b>'+esc(V(nx).w)+'</b>, el '+DAYS[st.pos[nx.id]].toLowerCase()+'</p>':'';
-    const lab0=before?'Lunes, primer día':(DAYS[T]||'')+' · propuesta para hoy';
+    const lab0=before?'Lunes, primer día':'Hoy, '+(DAYS[T]||'').toLowerCase();
     if(before){
       const f=RUNS.slice().sort((a,b)=>st.pos[a.id]-st.pos[b.id])[0];
       el.innerHTML='<div class="lab"><span>Empiezas el lunes</span><small>'+(-ti===1?'mañana':'en '+(-ti)+' días')+'</small></div>'+
@@ -537,7 +560,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
       const r=at(i);
       const tags=(i===ti?'<span class="tg hy">hoy</span>':'')+(r&&done[r.id]?'<span class="tg ok">hecho</span>':'')+(r&&!done[r.id]&&moved(r)?'<span class="tg mv">movido</span>':'')+(r&&!done[r.id]&&effCF(i)?'<span class="tg mv">+ CrossFit</span>':'');
       if(r)return '<button class="row" data-id="'+r.id+'"><span class="dn">'+DAYS[i]+'</span><span class="nm">'+esc(V(r).w)+tags+'</span><span class="du">'+esc(V(r).dur)+'</span><span class="ar">›</span></button>';
-      return '<div class="row off"><span class="dn">'+DAYS[i]+'</span><span class="nm">'+esc(dayLabel(i))+tags+'</span></div>';
+      return '<button class="row off" data-day="'+i+'"><span class="dn">'+DAYS[i]+'</span><span class="nm">'+esc(dayLabel(i))+tags+'</span><span class="ar sm">cambiar</span></button>';
     }).join('');
     const dropped=RUNS.filter(r=>st.pos[r.id]==null);
     $('list').innerHTML=rows+(dropped.length?'<div class="drop">No entra esta semana: '+dropped.map(r=>esc(r.w)).join(', ')+'</div>':'');
@@ -560,41 +583,47 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   showToast(firstMsg);
 
   // ===== Elegir otro entreno para hoy =====
-  let choice=null;
-  const hint=(o)=>{
-    const prevDay=T-1;
-    const runAt=d=>RUNS.find(r=>done[r.id]&&st.pos[r.id]===d);
-    if(o==='rest')return['',"Hoy no corres. Si te apetece, 45'–1h de bici muy suave"];
+  let choice=null,PD=T;                      // PD = día que se está cambiando
+  const isPast=D=>D<ti;
+  const hint=(o,D)=>{
+    const hoy=D===ti, ayer=hoy?'ayer':'el día antes';
+    if(isPast(D)){if(o==='bike')return['','En vez del rodaje suave'];if(o==='cf'||o==='rest')return['',''];return['',byId(o).x]}
+    if(o==='rest')return['',(hoy?'Hoy no corres':'Ese día no corres')+". Si te apetece, 45'–1h de bici muy suave"];
     if(o==='bike')return['good','En vez del rodaje suave · sin impacto'];
-    if(o==='cf'){if(CFD.indexOf(T)<0){for(let d=T+1;d<7;d++)if(CFD.indexOf(d)>=0&&st.free[d]==null)return['','El CrossFit del '+DAYS[d].toLowerCase()+' pasa a hoy']}return['','Hoy no corres']}
+    if(o==='cf'){if(CFD.indexOf(D)<0){for(let d=T+1;d<7;d++)if(d!==D&&CFD.indexOf(d)>=0&&st.free[d]==null)return['','El CrossFit del '+DAYS[d].toLowerCase()+(hoy?' pasa a hoy':' pasa a ese día')]}return['',hoy?'Hoy no corres':'Ese día no corres']}
     const r=byId(o);
-    const y=runAt(prevDay);
+    const y=at(D-1);
     if(r.k==='q'){
-      if(y&&y.k==='m')return['bad','Regla 1: ayer hiciste la tirada'];
-      if(prevDay>=0&&effCF(prevDay))return['bad','Regla 2: si ayer hiciste CrossFit fuerte, mejor otro'];
+      if(y&&y.k==='m'&&y.id!==o)return['bad','Regla 1: '+ayer+' toca la tirada'];
+      if(D-1>=0&&effCF(D-1))return['bad','Regla 2: si '+ayer+' haces CrossFit fuerte, mejor otro'];
       return['',r.x];
     }
     if(r.k==='m'){
-      if(y&&y.k==='q')return['bad','Regla 1: ayer hiciste el umbral'];
+      if(y&&y.k==='q'&&y.id!==o)return['bad','Regla 1: '+ayer+' toca el umbral'];
       return['',r.x];
     }
-    if(r.k==='e')return['good','Buena opción si hoy estás cansada'];
+    if(r.k==='e')return['good',hoy?'Buena opción si hoy estás cansada':'Buena opción si ese día vas cansada'];
     return['',r.x];
   };
-  const curPick=()=>{if(st.cf[T]!=null)return st.cf[T];const r=at(T);if(r)return done[r.id]?null:(st.bike[r.id]&&r.bike?'bike':r.id);return CFD.indexOf(T)>=0?'cf':(WEEK.days[T]&&!WEEK.days[T].id?'rest':null)};
+  const curPick=D=>{if(st.cf[D]!=null)return st.cf[D];const r=at(D);if(r)return done[r.id]?null:(st.bike[r.id]&&r.bike?'bike':r.id);return CFD.indexOf(D)>=0&&st.free[D]==null?'cf':(WEEK.days[D]&&!WEEK.days[D].id?'rest':null)};
   const ONAME={cf:'CrossFit',rest:'Descanso o bici suave',bike:'Bici suave'};
   const pid=c=>c==='bike'?BIKE.id:c;
-  const openPick=()=>{
-    choice=null;
-    const cp=curPick();
+  const openPick=D=>{
+    if(D==null)D=T;
+    if(D>6)return;
+    choice=null;PD=D;
+    const dn=DAYS[D].toLowerCase();
+    $('p-title').textContent=D===ti?'¿Qué haces hoy?':isPast(D)?'¿Qué hiciste el '+dn+'?':'¿Qué harás el '+dn+'?';
+    $('p-sub').textContent=isPast(D)?'Apúntalo y la app recoloca lo que falta de la semana.':'Elige y la app reorganiza el resto de tu semana.';
+    const cp=curPick(D);
     const opts=[];RUNS.forEach(r=>{if(done[r.id])return;opts.push(r.id);if(r.bike)opts.push('bike')});opts.push('cf','rest');
     $('p-opts').innerHTML=opts.map(o=>{
       const r=ONAME[o]?null:byId(o);
-      const h=hint(o);
+      const h=hint(o,D);
       const ic=r?'<span class="ic t-'+r.k+'">'+ICON[r.k]+'</span>':o==='bike'?'<span class="ic t-e">'+ICON.b+'</span>':(o==='cf'?'<span class="ic t-cf">CF</span>':'<span class="ic t-r"></span>');
       const name=r?r.w:ONAME[o];
-      const sub=o===cp?'Lo que tienes ahora':h[1];
-      return '<button class="opt'+(o===cp?' cur':'')+'" data-o="'+o+'"'+(o===cp?' aria-disabled="true"':'')+'>'+ic+'<span class="tx"><b>'+esc(name)+'</b><span class="'+(o===cp?'':h[0])+'">'+esc(sub)+'</span></span><span class="rd">'+CHECK+'</span></button>';
+      const sub=o===cp?(isPast(D)?'Lo que tenías':'Lo que tienes ahora'):h[1];
+      return '<button class="opt'+(o===cp?' cur':'')+'" data-o="'+o+'"'+(o===cp?' aria-disabled="true"':'')+'>'+ic+'<span class="tx"><b>'+esc(name)+'</b>'+(sub?'<span class="'+(o===cp?'':h[0])+'">'+esc(sub)+'</span>':'')+'</span><span class="rd">'+CHECK+'</span></button>';
     }).join('');
     $('p-conseq').hidden=true;
     $('p-go').disabled=true;$('p-go').textContent='Elige una opción';
@@ -606,24 +635,48 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     const b=e.target.closest('.opt');if(!b||b.classList.contains('cur'))return;
     choice=b.dataset.o;
     [...$('p-opts').children].forEach(x=>x.classList.toggle('sel',x===b));
-    const res=solve(st.pos,st.cf,st.free,pid(choice));
-    const ch=cfTxt(res).concat(diff(st.pos,res.pos,pid(choice)));
+    const res=apply(choice,PD,true);
+    const ch=res.ch;
     $('p-conseq').innerHTML=SWAP+'<span>'+esc(ch.length?joinTxt(ch)+(ch.some(t=>t.indexOf('no entra')<0)?', cumpliendo las reglas.':'.'):'El resto de la semana no cambia.')+'</span>';
     $('p-conseq').hidden=false;
     $('p-go').disabled=false;
-    $('p-go').textContent='Cambiar a '+(choice==='cf'?'CrossFit':choice==='rest'?'descanso':choice==='bike'?'bici suave':byId(choice).w.toLowerCase());
+    const nm=choice==='cf'?'CrossFit':choice==='rest'?'descanso':choice==='bike'?'bici suave':byId(choice).w.toLowerCase();
+    $('p-go').textContent=(isPast(PD)?'Apuntar ':'Cambiar a ')+nm;
   });
   $('p-go').addEventListener('click',()=>{
     if(!choice)return;
-    const res=solve(st.pos,st.cf,st.free,pid(choice));
-    const ch=cfTxt(res).concat(diff(st.pos,res.pos,pid(choice)));
-    st.pos=res.pos;st.cf=res.cf;st.free=res.free;
-    if(BIKE&&!done[BIKE.id]){if(choice==='bike')st.bike[BIKE.id]=true;else delete st.bike[BIKE.id]}
-    st.mine[T]=true;saveSt();
+    const res=apply(choice,PD,false);
     closePick();render();
-    showToast('Hecho. '+(ch.length?joinTxt(ch)+'.':'El resto de la semana no cambia.'));
+    showToast(res.msg);
     window.scrollTo({top:0,behavior:'smooth'});
   });
+  // Aplica (o simula, si dry) lo elegido para el día D
+  function apply(c,D,dry){
+    const old=st.pos, id=pid(c);
+    let res,lead='';
+    if(isPast(D)){
+      // Día que ya pasó: se apunta lo que hizo
+      const cf=Object.assign({},st.cf),p=Object.assign({},st.pos),dn=Object.assign({},done),fr=Object.assign({},st.free);
+      if(c==='cf'||c==='rest'){cf[D]=c;RUNS.forEach(r=>{if(!done[r.id]&&p[r.id]===D)p[r.id]=null})}
+      else{RUNS.forEach(r=>{if(r.id!==id&&!done[r.id]&&p[r.id]===D)p[r.id]=null});p[id]=D;dn[id]=true;delete cf[D];if(CFD.indexOf(D)>=0)fr[D]=D;lead=(c==='bike'?'Bici suave':byId(id).w)+' apuntado el '+DAYS[D].toLowerCase()+'.'}
+      const keep=done;done=dn;res=solve(p,cf,fr,null);done=keep;
+      const ch=diff(old,res.pos,id);
+      if(dry)return {ch:ch.length?ch:[]};
+      done=dn;store('ulia-done'+SFX,done);
+      if(c!=='cf'&&c!=='rest'){const n=notes[id]||(notes[id]={mol:'no'});n.dia=DAYS[D];store('ulia-notes'+SFX,notes)}
+      st.pos=res.pos;st.cf=res.cf;st.free=res.free;
+      if(BIKE&&id===BIKE.id){if(c==='bike')st.bike[BIKE.id]=true;else delete st.bike[BIKE.id]}
+      saveSt();
+      return {msg:(lead||'Apuntado.')+(ch.length?' '+joinTxt(ch)+'.':'')};
+    }
+    res=solve(st.pos,st.cf,st.free,id,D);
+    const ch=cfTxt(res,D).concat(diff(old,res.pos,id));
+    if(dry)return {ch:ch};
+    st.pos=res.pos;st.cf=res.cf;st.free=res.free;
+    if(BIKE&&!done[BIKE.id]){if(c==='bike')st.bike[BIKE.id]=true;else if(id===BIKE.id||st.pos[BIKE.id]!==D)delete st.bike[BIKE.id]}
+    st.mine[D]=true;saveSt();
+    return {msg:'Hecho. '+(ch.length?joinTxt(ch)+'.':'El resto de la semana no cambia.')};
+  }
   $('p-reset').addEventListener('click',()=>{
     const p=Object.assign({},BASE);RUNS.forEach(r=>{if(done[r.id])p[r.id]=st.pos[r.id]});
     const old=st.pos;
@@ -658,6 +711,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
       '<div><h3>Así es el entreno</h3><div class="sbar">'+s.bar.map(b=>'<i class="s-'+b[1]+'" style="flex:'+b[0]+'"></i>').join('')+'</div><div><span>0\'</span><span>'+esc(s.time)+'</span></div></div>'+
       '<div class="stp">'+s.steps.map(x=>'<div><span class="c c-'+x[3]+'"></span><span class="tx"><b>'+esc(x[0])+'</b><br><span>'+esc(x[1])+'</span></span><span class="mn">'+esc(x[2])+'</span></div>').join('')+'</div>'+
       '<div class="eff"><div><b>Esfuerzo</b><span class="o">'+s.eff+'/10</span></div><div class="m"><i style="width:'+(s.eff*10)+'%"></i></div><p>'+esc(s.feel)+'</p></div>'+
+      (d!=null?'<button class="chg" data-chday="'+d+'">'+SWAP+(isPast(d)?'El '+DAYS[d].toLowerCase()+' hice otra cosa':'Cambiar lo del '+DAYS[d].toLowerCase())+'</button>':'')+
       '<details class="mini"><summary>Dónde y cuándo</summary><p>'+esc(s.terr)+'. '+esc(s.move)+'</p></details>'+
       (s.alt?'<div class="bk">'+(s.altT?ICON.e:ICON.b)+'<span><b>'+esc(s.altT||'¿Prefieres bici?')+'</b><br>'+esc(s.alt)+'</span></div>':'')+
       '<details class="form"'+(done[s.id]?' open':'')+'><summary>He terminado: ¿cómo ha ido?</summary><div class="in">'+
@@ -672,7 +726,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
         '<button class="wabtn" id="wabtn" type="button">'+WA+'Compartir con el señor Iker</button></div>'+
         '<p class="note" id="f-how" style="text-align:center;margin-top:10px"></p></div></details>';
     $('sheet').classList.add('on');$('sheet').scrollTop=0;
-    const upd=()=>store('ulia-notes',notes);
+    const upd=()=>store('ulia-notes'+SFX,notes);
     let pics=[];
     const drawPics=()=>{
       $('f-thumbs').innerHTML=pics.map((f,i)=>'<div class="th"><img alt="Captura '+(i+1)+'" src="'+URL.createObjectURL(f)+'"><button type="button" data-i="'+i+'" aria-label="Quitar captura">×</button></div>').join('');
@@ -688,7 +742,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     $('f-mol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;n.mol=b.dataset.v;[...$('f-mol').children].forEach(x=>x.classList.toggle('on',x===b));$('f-molt').hidden=n.mol!=='si';upd()});
     // Al marcar como hecho, el entreno se queda en el día que lo hizo y el resto se recoloca
     const setDone=v=>{
-      done[s.id]=v;store('ulia-done',done);
+      done[s.id]=v;store('ulia-done'+SFX,done);
       let ch=[];
       if(v){
         const di=DAYS.indexOf(n.dia);
@@ -725,7 +779,9 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
 
   document.addEventListener('click',e=>{
     const o=e.target.closest('[data-open]');if(o){show(o.dataset.open);return}
-    if(e.target.closest('[data-choose]')){openPick();return}
+    if(e.target.closest('[data-choose]')){openPick(T);return}
+    const cd=e.target.closest('[data-chday]');if(cd){close();openPick(+cd.dataset.chday);return}
+    const dd=e.target.closest('[data-day]');if(dd){openPick(+dd.dataset.day);return}
     const r=e.target.closest('.row[data-id],.sd[data-id]');if(r)show(r.dataset.id);
   });
   $('back').addEventListener('click',close);

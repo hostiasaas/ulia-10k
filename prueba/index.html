@@ -152,6 +152,8 @@ td small{color:var(--mut);font-size:13px}
 .eff .m i{display:block;height:100%;background:var(--or);border-radius:4px}
 .eff p{margin:0;font-size:14px;color:var(--mut)}
 .mini{background:var(--card);border-radius:16px}
+.bk{display:flex;gap:12px;align-items:flex-start;background:var(--eb);color:var(--okf);border-radius:16px;padding:13px 14px;font-size:15px}
+.bk svg{flex:none;width:26px;height:26px;color:var(--ef)}
 .mini summary{list-style:none;cursor:pointer;font-weight:600;padding:13px 14px;display:flex;justify-content:space-between}
 .mini summary::-webkit-details-marker{display:none}
 .mini summary::after{content:"+";color:var(--mut)}
@@ -320,19 +322,23 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
         bar:[[15,'e'],[10,'q'],[2,'e'],[10,'q'],[2,'e'],[10,'q'],[10,'e']],
         steps:[['Calentamiento','Suave a 5:40–6:10/km',"15'",'e'],["3 series de 10'","A 4:52–4:58/km · 2' trotando entre ellas","34'",'q'],['Vuelta a la calma','Suave',"10'",'e']],
         eff:7, feel:'Exigente pero controlado: acaba sintiendo que podrías hacer una serie más.',
+        altT:'¿Muy cansada?', alt:'Cámbialo por rodaje suave o bici suave (regla 4). Desde "Hoy prefiero otro".',
         move:'Mejor entre martes y jueves. Nunca el día antes de la tirada ni el día después de un CrossFit fuerte.'},
       {id:'w1-rodaje', k:'e', w:'Rodaje suave', art:'El rodaje suave', x:"50–55' a 5:40–6:10", dur:"50–55'",
         km:'~9 km', time:"50–55'", where:'Asfalto', terr:'Asfalto, sin apretar nunca',
         bar:[[52,'e']],
         steps:[['Todo seguido','A 5:40–6:10/km, a ritmo de poder hablar',"50–55'",'e']],
-        eff:3, feel:'Ritmo de poder hablar. Si te cuesta, más despacio.', alt:'Si te apetece más, 1h–1h15 de bici suave.',
+        eff:3, feel:'Ritmo de poder hablar. Si te cuesta, más despacio.', alt:'Puedes hacerlo en bici: 1h–1h15 suave. Elige "Hoy prefiero otro" y luego "Bici suave".',
+        bike:{w:'Bici suave', art:'La bici suave', x:"1h–1h15 en bici, suave", dur:'1h–1h15', time:'1h–1h15', km:'Bici', where:'Sin impacto', terr:'Bici, por llano o con poca cuesta',
+          bar:[[65,'e']], steps:[['Todo seguido','Pedaleo suave, a ritmo de poder hablar','1h–1h15','e']], eff:3,
+          feel:'Suave de principio a fin. Sumas lo mismo que con el rodaje, sin el impacto del asfalto.', alt:null, ic:'b'},
         move:'Va bien el día después del umbral, para soltar piernas.'},
       {w:'CrossFit'},
       {id:'w1-prog', k:'p', w:'Rodaje + progresivos', art:'El rodaje con progresivos', x:"45' + 6 × 100 m", dur:"~55'",
         km:'~8 km', time:"~55'", where:'Asfalto', terr:'Asfalto; los progresivos en un tramo llano',
         bar:[[45,'e'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w']],
         steps:[['Rodaje','Suave a 5:40–6:10/km',"45'",'e'],['6 progresivos de 100 m','De suave a rápido pero relajada · vuelta andando',"~8'",'q']],
-        eff:4, feel:'Los progresivos no son series: suelta las piernas y cuida la técnica.', alt:'Mejor correr; bici si hace falta.',
+        eff:4, feel:'Los progresivos no son series: suelta las piernas y cuida la técnica.', alt:"Mejor correr, pero si un día no puedes, 45'–1h de bici suave.",
         move:'Cualquier día entre semana que te encaje.'},
       {id:'w1-tirada', k:'m', w:'Tirada de monte', art:'La tirada', x:'1h15–1h30 · 500–700 m de desnivel', dur:'1h15–1h30',
         km:'~11–13 km', time:'1h15–1h30', where:'Monte', terr:'Monte',
@@ -348,7 +354,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     ['Umbral y tirada, nunca seguidos','Son los dos entrenos más exigentes de la semana. Entre uno y otro, al menos un día de rodaje, CrossFit suave o descanso.'],
     ['Sin CrossFit fuerte la víspera del umbral','Y si puedes, tampoco la víspera de la tirada. Para que llegues con las piernas frescas a lo importante.'],
     ['Rodajes suaves, suaves de verdad','En asfalto el impacto es mayor, así que en los rodajes no se aprieta nunca. Si dudas, más despacio.'],
-    ['Muy cansada: umbral por rodaje suave','Si el trabajo o dormir poco te han dejado sin fuerzas, cambia el umbral por un rodaje suave. Mejor eso que hacerlo mal.']
+    ['Muy cansada: umbral por rodaje suave','Si el trabajo o dormir poco te han dejado sin fuerzas, cambia el umbral por un rodaje suave o por bici suave. Mejor eso que hacerlo mal.']
   ];
 
   const $=id=>document.getElementById(id);
@@ -362,6 +368,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-5 4 3 7-8"/></svg>',
     m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg>'
   };
+  ICON.b='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17l4-8h6l3 8M9.5 9l3 8 3-8M13 6h3"/></svg>';
   const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
   const SWAP='<svg viewBox="0 0 24 24" fill="none" stroke="#ff6a2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
   const WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
@@ -393,11 +400,11 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   let notes=load('ulia-notes',{});
   let st=load(KEY,null);
   if(!st||!st.pos)st={pos:Object.assign({},BASE),cf:{},free:{},mine:{}};
-  st.cf=st.cf||{};st.free=st.free||{};st.mine=st.mine||{};
+  st.cf=st.cf||{};st.free=st.free||{};st.mine=st.mine||{};st.bike=st.bike||{};
   // ¿Hay CrossFit ese día? (cf: lo que ella eligió hoy; free: CrossFit que se adelantó)
   const cfOn=(d,cf,free)=>cf[d]!=null?cf[d]==='cf':(CFD.indexOf(d)>=0&&free[d]==null);
   const effCF=d=>cfOn(d,st.cf,st.free);
-  const dayLabel=i=>st.cf[i]==='cf'?'CrossFit':st.cf[i]==='rest'?'Descanso':st.free[i]!=null?'Libre (el CrossFit lo hiciste antes)':WEEK.days[i].id?'Libre':WEEK.days[i].w;
+  const dayLabel=i=>st.cf[i]==='cf'?'CrossFit':st.cf[i]==='rest'?'Descanso o bici suave':st.free[i]!=null?'Libre (el CrossFit lo hiciste antes)':WEEK.days[i].id?'Libre':WEEK.days[i].w;
   const saveSt=()=>store(KEY,st);
 
   // ===== El organizador: coloca los entrenos que faltan cumpliendo las reglas =====
@@ -470,6 +477,9 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   const todayRun=()=>{if(st.cf[T]!=null)return null;return at(T)||null};
   const nextRun=()=>{for(let d=T+1;d<7;d++){const r=at(d);if(r&&!done[r.id])return r}return null};
   const moved=r=>st.pos[r.id]!==BASE[r.id];
+  // Si ese rodaje lo hace en bici, se muestra la versión bici
+  const V=r=>r&&r.bike&&st.bike[r.id]?Object.assign({},r,r.bike):r;
+  const BIKE=RUNS.find(r=>r.bike);
 
   // ===== Pintar =====
   const showToast=t=>{const el=$('toast');if(!t){el.hidden=true;return}el.innerHTML=CHECK.replace('<svg ','<svg ')+'<span>'+esc(t)+'</span>';el.hidden=false};
@@ -479,10 +489,10 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
       const r=at(i);
       const cls=(i===ti?' now':'')+(i<ti?' past':'')+(r&&done[r.id]?' isdone':'');
       let dot;
-      if(r)dot='<span class="dot t-'+r.k+'">'+ICON[r.k]+(done[r.id]?'<span class="ck">'+CHECK+'</span>':'')+'</span>';
+      if(r)dot='<span class="dot t-'+r.k+'">'+ICON[V(r).ic||r.k]+(done[r.id]?'<span class="ck">'+CHECK+'</span>':'')+'</span>';
       else if(effCF(i))dot='<span class="dot t-cf">CF</span>';
       else dot='<span class="dot t-r"></span>';
-      const lab=DAYS[i]+': '+(r?r.w+(done[r.id]?', hecho':''):dayLabel(i));
+      const lab=DAYS[i]+': '+(r?V(r).w+(done[r.id]?', hecho':''):dayLabel(i));
       return r?'<button class="sd'+cls+'" data-id="'+r.id+'" aria-label="'+esc(lab)+'"><span>'+DL[i]+'</span>'+dot+'</button>'
               :'<div class="sd'+cls+'" aria-label="'+esc(lab)+'"><span>'+DL[i]+'</span>'+dot+'</div>';
     }).join('');
@@ -491,20 +501,21 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     const el=$('today');el.className='today';
     const r=after?null:todayRun();
     const nx=after?null:nextRun();
-    const nextTxt=nx?'<p class="next">Próximo: <b>'+esc(nx.w)+'</b>, el '+DAYS[st.pos[nx.id]].toLowerCase()+'</p>':'';
+    const nextTxt=nx?'<p class="next">Próximo: <b>'+esc(V(nx).w)+'</b>, el '+DAYS[st.pos[nx.id]].toLowerCase()+'</p>':'';
     const lab0=before?'Lunes, primer día':'Propuesta para hoy';
     if(after){
       el.innerHTML='<div class="lab">Semana terminada</div><div class="big">¡Buen trabajo!</div><div class="sub">En cuanto Iker prepare la semana que viene, aparecerá aquí.</div>';
     }else if(r&&done[r.id]){
       el.classList.add('isdone');
-      el.innerHTML='<div class="lab"><span>Hecho hoy</span><small>¡bien!</small></div><div class="big">'+esc(r.w)+'</div><div class="sub">'+esc(r.x)+'</div>'+
+      el.innerHTML='<div class="lab"><span>Hecho hoy</span><small>¡bien!</small></div><div class="big">'+esc(V(r).w)+'</div><div class="sub">'+esc(V(r).x)+'</div>'+
         '<div class="two" style="grid-template-columns:1fr"><button class="bmain" style="background:var(--ok)" data-open="'+r.id+'">Ver y compartir con Iker</button></div>'+nextTxt;
     }else if(r){
       const mine=st.mine[T];
       if(mine)el.classList.add('mine');
       el.innerHTML='<div class="lab"><span>'+(mine?'Hoy haces':lab0)+'</span><small>'+(mine?'elegido por ti':'puedes cambiarla')+'</small></div>'+
-        '<div class="big">'+esc(r.w)+'</div><div class="sub">'+esc(r.x)+'</div>'+
-        '<div class="chips"><span>'+esc(r.time)+'</span><span>'+esc(r.km)+'</span><span>'+esc(r.where)+'</span></div>'+
+        '<div class="big">'+esc(V(r).w)+'</div><div class="sub">'+esc(V(r).x)+'</div>'+
+        '<div class="chips"><span>'+esc(V(r).time)+'</span><span>'+esc(V(r).km)+'</span><span>'+esc(V(r).where)+'</span></div>'+
+        (r.bike&&!st.bike[r.id]?'<p class="next" style="margin:12px 0 0">¿Hoy mejor bici? También vale: toca <b>Hoy prefiero otro</b>.</p>':'')+
         '<div class="two"><button class="bmain" data-open="'+r.id+'">Ver el entreno</button><button class="bghost" data-choose>'+(mine?'Cambiar otra vez':'Hoy prefiero otro')+'</button></div>';
     }else{
       const mine=st.cf[T]!=null;
@@ -517,8 +528,8 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     // lista de la semana
     const rows=WEEK.days.map((d,i)=>{
       const r=at(i);
-      const tags=(i===ti?'<span class="tg hy">hoy</span>':'')+(r&&done[r.id]?'<span class="tg ok">hecho</span>':'')+(r&&!done[r.id]&&moved(r)?'<span class="tg mv">movido</span>':'');
-      if(r)return '<button class="row" data-id="'+r.id+'"><span class="dn">'+DAYS[i]+'</span><span class="nm">'+esc(r.w)+tags+'</span><span class="du">'+esc(r.dur)+'</span><span class="ar">›</span></button>';
+      const tags=(i===ti?'<span class="tg hy">hoy</span>':'')+(r&&done[r.id]?'<span class="tg ok">hecho</span>':'')+(r&&!done[r.id]&&moved(r)?'<span class="tg mv">movido</span>':'')+(r&&!done[r.id]&&effCF(i)?'<span class="tg mv">+ CrossFit</span>':'');
+      if(r)return '<button class="row" data-id="'+r.id+'"><span class="dn">'+DAYS[i]+'</span><span class="nm">'+esc(V(r).w)+tags+'</span><span class="du">'+esc(V(r).dur)+'</span><span class="ar">›</span></button>';
       return '<div class="row off"><span class="dn">'+DAYS[i]+'</span><span class="nm">'+esc(dayLabel(i))+tags+'</span></div>';
     }).join('');
     const dropped=RUNS.filter(r=>st.pos[r.id]==null);
@@ -546,7 +557,8 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   const hint=(o)=>{
     const prevDay=T-1;
     const runAt=d=>RUNS.find(r=>done[r.id]&&st.pos[r.id]===d);
-    if(o==='rest')return['','Hoy no corres'];
+    if(o==='rest')return['',"Hoy no corres. Si te apetece, 45'–1h de bici muy suave"];
+    if(o==='bike')return['good','En vez del rodaje suave · sin impacto'];
     if(o==='cf'){if(CFD.indexOf(T)<0){for(let d=T+1;d<7;d++)if(CFD.indexOf(d)>=0&&st.free[d]==null)return['','El CrossFit del '+DAYS[d].toLowerCase()+' pasa a hoy']}return['','Hoy no corres']}
     const r=byId(o);
     const y=runAt(prevDay);
@@ -562,16 +574,17 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     if(r.k==='e')return['good','Buena opción si hoy estás cansada'];
     return['',r.x];
   };
-  const curPick=()=>{if(st.cf[T]!=null)return st.cf[T];const r=at(T);if(r)return done[r.id]?null:r.id;return CFD.indexOf(T)>=0?'cf':(WEEK.days[T]&&!WEEK.days[T].id?'rest':null)};
-  const ONAME={cf:'CrossFit',rest:'Descanso'};
+  const curPick=()=>{if(st.cf[T]!=null)return st.cf[T];const r=at(T);if(r)return done[r.id]?null:(st.bike[r.id]&&r.bike?'bike':r.id);return CFD.indexOf(T)>=0?'cf':(WEEK.days[T]&&!WEEK.days[T].id?'rest':null)};
+  const ONAME={cf:'CrossFit',rest:'Descanso o bici suave',bike:'Bici suave'};
+  const pid=c=>c==='bike'?BIKE.id:c;
   const openPick=()=>{
     choice=null;
     const cp=curPick();
-    const opts=RUNS.filter(r=>!done[r.id]).map(r=>r.id).concat(['cf','rest']);
+    const opts=[];RUNS.forEach(r=>{if(done[r.id])return;opts.push(r.id);if(r.bike)opts.push('bike')});opts.push('cf','rest');
     $('p-opts').innerHTML=opts.map(o=>{
       const r=ONAME[o]?null:byId(o);
       const h=hint(o);
-      const ic=r?'<span class="ic t-'+r.k+'">'+ICON[r.k]+'</span>':(o==='cf'?'<span class="ic t-cf">CF</span>':'<span class="ic t-r"></span>');
+      const ic=r?'<span class="ic t-'+r.k+'">'+ICON[r.k]+'</span>':o==='bike'?'<span class="ic t-e">'+ICON.b+'</span>':(o==='cf'?'<span class="ic t-cf">CF</span>':'<span class="ic t-r"></span>');
       const name=r?r.w:ONAME[o];
       const sub=o===cp?'Lo que tienes ahora':h[1];
       return '<button class="opt'+(o===cp?' cur':'')+'" data-o="'+o+'"'+(o===cp?' aria-disabled="true"':'')+'>'+ic+'<span class="tx"><b>'+esc(name)+'</b><span class="'+(o===cp?'':h[0])+'">'+esc(sub)+'</span></span><span class="rd">'+CHECK+'</span></button>';
@@ -586,18 +599,19 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     const b=e.target.closest('.opt');if(!b||b.classList.contains('cur'))return;
     choice=b.dataset.o;
     [...$('p-opts').children].forEach(x=>x.classList.toggle('sel',x===b));
-    const res=solve(st.pos,st.cf,st.free,choice);
-    const ch=cfTxt(res).concat(diff(st.pos,res.pos,choice));
+    const res=solve(st.pos,st.cf,st.free,pid(choice));
+    const ch=cfTxt(res).concat(diff(st.pos,res.pos,pid(choice)));
     $('p-conseq').innerHTML=SWAP+'<span>'+esc(ch.length?joinTxt(ch)+(ch.some(t=>t.indexOf('no entra')<0)?', cumpliendo las reglas.':'.'):'El resto de la semana no cambia.')+'</span>';
     $('p-conseq').hidden=false;
     $('p-go').disabled=false;
-    $('p-go').textContent='Cambiar a '+(choice==='cf'?'CrossFit':choice==='rest'?'descanso':byId(choice).w.toLowerCase());
+    $('p-go').textContent='Cambiar a '+(choice==='cf'?'CrossFit':choice==='rest'?'descanso':choice==='bike'?'bici suave':byId(choice).w.toLowerCase());
   });
   $('p-go').addEventListener('click',()=>{
     if(!choice)return;
-    const res=solve(st.pos,st.cf,st.free,choice);
-    const ch=cfTxt(res).concat(diff(st.pos,res.pos,choice));
+    const res=solve(st.pos,st.cf,st.free,pid(choice));
+    const ch=cfTxt(res).concat(diff(st.pos,res.pos,pid(choice)));
     st.pos=res.pos;st.cf=res.cf;st.free=res.free;
+    if(BIKE&&!done[BIKE.id]){if(choice==='bike')st.bike[BIKE.id]=true;else delete st.bike[BIKE.id]}
     st.mine[T]=true;saveSt();
     closePick();render();
     showToast('Hecho. '+(ch.length?joinTxt(ch)+'.':'El resto de la semana no cambia.'));
@@ -607,7 +621,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     const p=Object.assign({},BASE);RUNS.forEach(r=>{if(done[r.id])p[r.id]=st.pos[r.id]});
     const old=st.pos;
     const res=solve(p,{},{},null);
-    st.pos=res.pos;st.cf={};st.free={};st.mine={};saveSt();
+    st.pos=res.pos;st.cf={};st.free={};st.mine={};RUNS.forEach(r=>{if(!done[r.id])delete st.bike[r.id]});saveSt();
     closePick();render();
     const ch=diff(old,st.pos);
     showToast('Vuelves al plan de Iker.'+(ch.length?' '+joinTxt(ch)+'.':''));
@@ -626,11 +640,11 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   };
   let open=null;
   const show=id=>{
-    const s=byId(id);if(!s)return;open=s;
+    const s=V(byId(id));if(!s)return;open=s;
     const d=st.pos[s.id];
     const n=notes[s.id]||(notes[s.id]={mol:'no'});
     if(!n.dia)n.dia=DAYS[d!=null&&d<=T?d:Math.min(Math.max(T,0),6)];
-    $('d-when').textContent=(d==null?'No entra esta semana':DAYS[d]+(d===ti?' · hoy':''))+(done[s.id]?' · hecho':(moved(s)&&d!=null?' · movido':''));
+    $('d-when').textContent=(d==null?'No entra esta semana':DAYS[d]+(d===ti?' · hoy':''))+(s.ic==='b'?' · en vez del rodaje':'')+(d!=null&&!done[s.id]&&effCF(d)?' · ese día también hay CrossFit: que sea suave':'')+(done[s.id]?' · hecho':(moved(s)&&d!=null?' · movido':''));
     $('d-title').textContent=s.w;
     $('d-chips').innerHTML='<span>'+esc(s.time)+'</span><span>'+esc(s.km)+'</span><span>'+esc(s.where)+'</span>';
     $('d-body').innerHTML=
@@ -638,7 +652,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
       '<div class="stp">'+s.steps.map(x=>'<div><span class="c c-'+x[3]+'"></span><span class="tx"><b>'+esc(x[0])+'</b><br><span>'+esc(x[1])+'</span></span><span class="mn">'+esc(x[2])+'</span></div>').join('')+'</div>'+
       '<div class="eff"><div><b>Esfuerzo</b><span class="o">'+s.eff+'/10</span></div><div class="m"><i style="width:'+(s.eff*10)+'%"></i></div><p>'+esc(s.feel)+'</p></div>'+
       '<details class="mini"><summary>Dónde y cuándo</summary><p>'+esc(s.terr)+'. '+esc(s.move)+'</p></details>'+
-      (s.alt?'<details class="mini"><summary>Alternativa</summary><p>'+esc(s.alt)+'</p></details>':'')+
+      (s.alt?'<div class="bk">'+(s.altT?ICON.e:ICON.b)+'<span><b>'+esc(s.altT||'¿Prefieres bici?')+'</b><br>'+esc(s.alt)+'</span></div>':'')+
       '<details class="form"'+(done[s.id]?' open':'')+'><summary>He terminado: ¿cómo ha ido?</summary><div class="in">'+
         '<label for="f-dia">Día que lo has hecho</label><select id="f-dia">'+DAYS.map(x=>'<option'+(x===n.dia?' selected':'')+'>'+x+'</option>').join('')+'</select>'+
         '<label>Sensaciones <span class="note">(1 muy fácil · 10 a tope)</span></label><div class="sens" id="f-sens">'+[1,2,3,4,5,6,7,8,9,10].map(v=>'<button type="button" data-v="'+v+'"'+(String(n.sens)===String(v)?' class="on"':'')+'>'+v+'</button>').join('')+'</div>'+

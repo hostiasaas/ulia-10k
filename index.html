@@ -5,252 +5,790 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>10K</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0e4a5c">
+<meta name="theme-color" content="#f3f5f6">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="10K">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: un plan de entreno que se consulta desde el móvil antes de salir a correr
-   IDEA un dorsal de carrera y la hoja de ruta de 10 semanas hasta la línea de meta en Donostia
-   PICTURE dorsal grande con la cuenta atrás + escalera de 10 semanas coloreada por bloques
-   COLOUR mar Cantábrico profundo como campo, blanco, coral de dorsal para lo que importa, arena suave
-   TYPE Barlow Condensed (números de dorsal) + Inter
-   LAYOUT banda de mar: título y dorsal; debajo la escalera; luego la semana actual, ritmos y objetivos. Móvil: todo apilado */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081c24);--ink:light-dark(#0b2630,#e8f1f3);--mut:light-dark(#4d6670,#9db3ba);--sea:light-dark(#0e4a5c,#0b3341);--sea2:light-dark(#1b6b80,#145063);--coral:#ff5b3a;--sand:light-dark(#f4efe6,#11303b);--line:light-dark(#d9e2e5,#1f4552);--card:light-dark(#ffffff,#0d2731)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+/* VOICE everyday: lo que toca hoy, para mirar en el móvil antes de salir a correr
+   IDEA "propuesta para hoy": una tarjeta grande con el entreno del día, que se puede cambiar y la semana se recoloca sola
+   COLOUR tinta #13232b, fondo gris claro, naranja para la calidad, verde suave para lo suave, azul para el monte
+   TYPE Outfit (títulos y números) + Inter */
+:root{--bg:#f3f5f6;--ink:#13232b;--mut:#55656d;--line:#e3e8ea;--card:#fff;--or:#ff6a2b;--or2:#ff8a57;--warm:#a14a12;
+  --eb:#cfe9dc;--ef:#1d6a49;--mb:#d8e4f5;--mf:#2a4f86;--cf:#e3e8ea;--ok:#2fae74;--okb:#e6f4ec;--okf:#1d4d36}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em}
-h1{font-size:clamp(38px,6vw,56px);line-height:1.02;margin:0 0 12px;font-weight:800}
-h2{font-size:clamp(28px,4vw,36px);line-height:1.05;margin:0 0 8px;font-weight:800}
-h3{font-size:24px;line-height:1.1;margin:0;font-weight:600}
-p{margin:0 0 12px}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-.hero{background:var(--sea);color:#fff;padding-top:max(clamp(28px,4vw,56px),calc(env(safe-area-inset-top,0px) + 20px))}
-.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-footer{padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.lead{font-size:17px;color:#d6eaef;max-width:34em}
-.facts{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px}
-.facts div{font-size:14px;color:#bcd9e0}
-.facts b{display:block;font:600 24px/1.1 "Barlow Condensed",sans-serif;color:#fff}
-.bib{background:#fff;color:#0b2630;border-radius:14px;padding:20px 22px 18px;position:relative;box-shadow:0 2px 0 #0a3443,0 14px 0 -6px #0a3a4a;transform:rotate(-1.5deg)}
-.bib::before,.bib::after{content:"";position:absolute;top:12px;width:12px;height:12px;border-radius:50%;background:var(--sea)}
-.bib::before{left:12px}.bib::after{right:12px}
-.bib .top{display:flex;justify-content:space-between;font:600 15px/1 "Barlow Condensed",sans-serif;padding:0 18px;color:#0e4a5c}
-.bib .big{font:800 clamp(80px,13vw,128px)/.9 "Barlow Condensed",sans-serif;text-align:center;color:var(--coral);margin:14px 0 2px;font-variant-numeric:tabular-nums}
-.bib .sub{text-align:center;font-weight:600;font-size:15px}
-.bib .strip{margin-top:14px;background:#0e4a5c;color:#fff;border-radius:6px;text-align:center;font:600 18px/1 "Barlow Condensed",sans-serif;padding:9px}
-.ladder{background:var(--sea2);color:#fff;padding-top:22px;padding-bottom:26px}
-.ladder .lab{font-size:14px;color:#d6eaef;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
-.weeks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end;height:130px}
-.wk{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.bar{border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.35)}
-.wk.b2 .bar{background:rgba(255,255,255,.6)}.wk.b3 .bar{background:#ffd2c7}.wk.race .bar{background:var(--coral)}
-.wk.now .bar{outline:3px solid #fff;outline-offset:2px}
-.wk span{font:600 14px/1 "Barlow Condensed",sans-serif;margin-top:6px;white-space:nowrap}
-.wk small{font-size:12px;color:#cfe4e9;white-space:nowrap}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:#e2f0f3}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.sec{border-bottom:1px solid var(--line)}
-.weekhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:20px}
-.weekhead p{color:var(--mut);margin:0;max-width:40em}
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.ses{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}
-.ses .n{grid-row:span 3;font:800 46px/.9 "Barlow Condensed",sans-serif;color:var(--coral)}
-.ses .tag{font-size:13px;color:var(--mut);font-weight:500}
-.ses p{margin:4px 0 0}
-.pri{display:inline-block;background:var(--coral);color:#fff;font-weight:600;border-radius:4px;padding:0 6px;margin-right:6px;white-space:nowrap}
-.menunote{color:var(--mut);font-size:15px;margin:-8px 0 14px}
-.ses .alt{font-size:14px;color:var(--mut);grid-column:2}
-.pace{white-space:nowrap;font-weight:600;color:var(--ink);background:var(--sand);border-radius:4px;padding:0 5px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px}
-ul.rules{margin:0;padding-left:20px}
-ul.rules li{margin-bottom:8px}
-.scroll{overflow-x:auto}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.o{font-family:Outfit,system-ui,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 20px) 16px calc(env(safe-area-inset-bottom,0px) + 32px);display:flex;flex-direction:column;gap:18px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hd small{display:block;font-size:14px;color:var(--mut)}
+.hd h1{font-weight:800;font-size:30px;line-height:1.1}
+.pill{background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap;flex:none}
+.pill b{color:var(--or2);font:800 16px Outfit,sans-serif}
+/* tira de 7 días */
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.sd{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0}
+.sd>span:first-child{font-size:12px;color:var(--mut)}
+.sd.now>span:first-child{color:var(--ink);font-weight:700}
+.dot{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600}
+.dot svg{width:16px;height:16px}
+.t-q{background:var(--or);color:#fff}.t-e,.t-p{background:var(--eb);color:var(--ef)}.t-m{background:var(--mb);color:var(--mf)}
+.t-cf{background:var(--cf)}.t-r{border:1.5px dashed #b8c3c8}
+.sd.now .dot{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.dot .ck{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.dot .ck svg{width:10px;height:10px}
+.sd.past:not(.isdone) .dot{opacity:.45}
+.wkline{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:-8px}
+/* aviso */
+.toast{background:var(--okb);color:var(--okf);border-radius:14px;padding:11px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.toast svg{flex:none;width:18px;height:18px;margin-top:1px}
+.toast[hidden]{display:none}
+.testbar{background:#fff4c2;color:#5a4500;border-radius:14px;padding:10px 14px;font-size:14px;margin-top:-6px}
+.testbar a{color:#5a4500;font-weight:700}
+.testbar[hidden]{display:none}
+.chg{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.chg svg{width:18px;height:18px}
+.row .ar.sm{font-size:13px;color:var(--mut)}
+/* tarjeta de hoy */
+.today{background:var(--ink);color:#fff;border-radius:22px;padding:20px}
+.today .lab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--or2)}
+.today .lab small{font-size:12px;color:#9fb0b8;font-weight:500}
+.today .big{font:800 42px/1 Outfit,sans-serif;margin-top:6px}
+.today .sub{font-size:17px;margin-top:8px}
+.chips{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.chips span{background:rgba(255,255,255,.12);border-radius:999px;padding:5px 11px;font-size:13px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+.bmain,.bghost{border-radius:14px;text-align:center;padding:14px 6px;font-weight:600;font-size:15px;min-height:50px}
+.bmain{background:var(--or);color:#fff;border:0}
+.bghost{background:none;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.today.mine .lab{color:#8fd3b0}.today.mine .bmain{background:var(--ok)}
+.today.isdone .lab{color:#8fd3b0}
+.next{margin-top:14px;font-size:14px;color:#c4d0d5}
+.next b{color:#fff}
+/* reglas */
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.sh h2{font-weight:700;font-size:20px}
+.sh span{font-size:13px;color:var(--mut)}
+.rules{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.rules::-webkit-scrollbar{display:none}
+.rule{flex:none;width:156px;background:var(--card);border:2px solid transparent;border-radius:16px;padding:12px;text-align:left;scroll-snap-align:start}
+.rule b{display:block;font:800 26px/1 Outfit,sans-serif;color:var(--or)}
+.rule span{display:block;font-size:14px;font-weight:600;margin-top:6px;line-height:1.3}
+.rule.on{border-color:var(--ink)}
+.why{background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:8px}
+.why[hidden]{display:none}
+.rnote{font-size:13px;color:var(--mut);margin:8px 0 0}
+/* semana */
+.list{background:var(--card);border-radius:18px;padding:4px 14px}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border:0;border-bottom:1px solid #e8ecee;background:none;text-align:left}
+.row:last-child{border-bottom:0}
+.row .dn{width:76px;flex:none;font-weight:600;font-size:14px}
+.row .nm{flex:1;font-size:15px}
+.row .du{color:var(--mut);font-size:14px;white-space:nowrap}
+.row.off .nm{color:var(--mut)}
+.row .tg{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.tg.mv{background:#fde9dc;color:var(--warm)}.tg.hy{background:var(--ink);color:#fff}.tg.ok{background:var(--okb);color:var(--okf)}
+.row .ar{color:#9aa7ad;font-size:20px;line-height:1}
+.drop{font-size:14px;color:var(--warm);padding:10px 0 12px}
+.prog{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--mut)}
+.prog .bar{flex:1;height:8px;border-radius:4px;background:#dfe5e7;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+/* desplegables */
+.accs{display:grid;gap:8px}
+.acc{background:var(--card);border-radius:16px;padding:0 14px}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 0;min-height:56px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary>span{flex:1}
+.acc summary b{display:block;font:700 18px/1.2 Outfit,sans-serif}
+.acc summary small{color:var(--mut);font-size:14px}
+.acc summary::after{content:"›";font-size:26px;color:var(--mut);transition:transform .2s}
+.acc[open] summary::after{transform:rotate(90deg)}
+.acc[open]{padding-bottom:14px}
 table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;color:var(--mut);font-size:13px}
-td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.typ td{text-align:center;font-size:14px}.typ th{text-align:center}
-.typ td.k{background:color-mix(in srgb,var(--coral) 16%,transparent);font-weight:600}
-.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
-.goal{border-top:4px solid var(--line);padding-top:12px}
-.goal.main{border-color:var(--coral)}
-.goal .num{font-size:clamp(40px,6vw,54px);font-weight:800;line-height:1}
-.goal .pp{font-weight:600}
-.goal p{color:var(--mut);font-size:15px;margin-top:6px}
-.note{font-size:14px;color:var(--mut)}
-.later{background:var(--sand)}
-.later ol{margin:0;padding-left:20px;columns:2;column-gap:40px}
-.later li{margin-bottom:8px;break-inside:avoid}
-footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mut)}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.bib{max-width:420px;width:100%;justify-self:center}}
-@media(max-width:700px){.menu,.two{grid-template-columns:minmax(0,1fr)}.goals{grid-template-columns:minmax(0,1fr)}.later ol{columns:1}.wk small{display:none}.weeks{height:110px;gap:4px}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+td{padding:9px 4px;border-bottom:1px solid #e8ecee;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+td small{color:var(--mut);font-size:13px}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.goal{border-top:4px solid var(--line);padding-top:8px}
+.goal.main{border-color:var(--or)}
+.goal .o{font-size:28px;font-weight:800;line-height:1}
+.goal div{font-size:13px;color:var(--mut)}
+.weeks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;align-items:end;height:100px}
+.wk{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.wk .b{border-radius:4px 4px 2px 2px;background:#c9d6db}
+.wk.b2 .b{background:#7d97a2}.wk.b3 .b{background:#ffc2a6}.wk.b4 .b{background:var(--or)}
+.wk.now .b{outline:3px solid var(--ink);outline-offset:1px}
+.wk span{font:600 12px/1 Outfit,sans-serif;margin-top:5px;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 12px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.phases{margin:0;padding-left:18px;font-size:15px}.phases li{margin-bottom:6px}
+.note{font-size:13px;color:var(--mut);margin:0}
+/* detalle */
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;transform:translateY(100%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s}
+.sheet.on{transform:none;visibility:visible;transition:transform .28s ease}
+.dh{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) 18px 22px;border-radius:0 0 26px 26px}
+.dh>div,.db{max-width:520px;margin:0 auto}
+.back{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);border:0;color:#fff}
+.dh .when{font-size:14px;color:var(--or2);font-weight:600;margin-top:12px}
+.dh h2{font-weight:800;font-size:40px;line-height:1;margin-top:2px}
+.db{padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 28px);display:flex;flex-direction:column;gap:16px}
+.db h3{font-weight:700;font-size:20px;margin-bottom:10px}
+.sbar{display:flex;height:34px;border-radius:10px;overflow:hidden;gap:2px}
+.sbar i{display:block}
+.s-e{background:var(--eb)}.s-q{background:var(--or)}.s-m{background:#a9c3e6}.s-w{background:#eef1f2}
+.sbar+div{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:4px}
+.stp{background:var(--card);border-radius:18px;padding:4px 14px}
+.stp>div{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #e8ecee}
+.stp>div:last-child{border-bottom:0}
+.stp .c{width:12px;height:12px;border-radius:50%;flex:none}
+.c-e{background:#9ccfb6}.c-q{background:var(--or)}.c-m{background:#7ea6dc}
+.stp .tx{flex:1}.stp .tx span{font-size:14px;color:var(--mut)}
+.stp .mn{font:700 17px Outfit,sans-serif;white-space:nowrap}
+.eff{background:var(--card);border-radius:18px;padding:14px}
+.eff>div:first-child{display:flex;justify-content:space-between;align-items:baseline}
+.eff .o{font-weight:800;font-size:20px;color:var(--or)}
+.eff .m{height:8px;background:#e8ecee;border-radius:4px;margin:8px 0}
+.eff .m i{display:block;height:100%;background:var(--or);border-radius:4px}
+.eff p{margin:0;font-size:14px;color:var(--mut)}
+.mini{background:var(--card);border-radius:16px}
+.bk{display:flex;gap:12px;align-items:flex-start;background:var(--eb);color:var(--okf);border-radius:16px;padding:13px 14px;font-size:15px}
+.bk svg{flex:none;width:26px;height:26px;color:var(--ef)}
+.mini summary{list-style:none;cursor:pointer;font-weight:600;padding:13px 14px;display:flex;justify-content:space-between}
+.mini summary::-webkit-details-marker{display:none}
+.mini summary::after{content:"+";color:var(--mut)}
+.mini[open] summary::after{content:"–"}
+.mini p{margin:0;padding:0 14px 13px;font-size:15px;color:var(--mut)}
+details.form{background:var(--card);border-radius:18px;border:2px solid var(--ink)}
+details.form>summary{list-style:none;cursor:pointer;background:var(--ink);color:#fff;border-radius:15px;padding:15px;font-weight:600;font-size:16px;text-align:center}
+details.form>summary::-webkit-details-marker{display:none}
+details.form[open]>summary{border-radius:15px 15px 0 0}
+.in{padding:4px 14px 16px}
+.in label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.in select,.in textarea,.in input[type=text]{width:100%;font:16px/1.4 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.in input[hidden]{display:none}
+.in textarea{resize:vertical}
+#f-molt{margin-top:8px}
+.sens{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sens button,.yn button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;font-weight:600;font-size:17px}
+.sens button.on,.yn button.on{background:var(--or);border-color:var(--or);color:#fff}
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pk{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:50px;border:2px dashed #c6d0d4;border-radius:12px;background:var(--bg);cursor:pointer;margin:0!important}
+.pk svg{width:20px;height:20px}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.thumbs:empty{display:none}
+.th{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:18px;line-height:1}
+.warn{color:var(--warm);font-weight:600;margin:10px 0 0;font-size:15px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.donebtn,.wabtn{display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;font-weight:600;font-size:15px;padding:12px 8px;min-height:54px;line-height:1.2}
+.donebtn{background:#e8ecee}
+.donebtn.is{background:var(--ok);color:#fff}
+.wabtn{background:#25d366}
+.wabtn svg{width:20px;height:20px;flex:none;fill:currentColor}
+/* elegir */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(19,35,43,.55);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.ov.on{opacity:1;visibility:visible;transition:opacity .2s}
+.pick{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow-y:auto;background:#fff;border-radius:28px 28px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 20px);display:flex;flex-direction:column;gap:10px;transform:translateY(30px);transition:transform .2s}
+.ov.on .pick{transform:none}
+.pick>*{max-width:520px;width:100%;margin-left:auto;margin-right:auto}
+.grab{width:42px;height:5px;border-radius:3px;background:#d5dcdf}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ph h2{font-weight:800;font-size:28px;line-height:1.1}
+.ph p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.x{flex:none;width:44px;height:44px;border-radius:50%;background:#f3f5f6;border:0;display:grid;place-items:center}
+.opt{display:flex;align-items:center;gap:12px;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;text-align:left}
+.opt .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:12px;font-weight:700}
+.opt .ic svg{width:19px;height:19px}
+.opt .tx{flex:1;line-height:1.3}
+.opt .tx span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.opt .tx span.good{color:var(--ef);font-weight:600}
+.opt .tx span.bad{color:var(--warm);font-weight:600}
+.opt .rd{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #c6d0d4;display:grid;place-items:center}
+.opt .rd svg{width:13px;height:13px;display:none}
+.opt.sel{border:2px solid var(--ink);background:#f7f9fa}
+.opt.sel .rd{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt.sel .rd svg{display:block}
+.opt.cur{opacity:.55;cursor:default}
+.conseq{background:#f3f5f6;border-radius:14px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:center}
+.conseq svg{flex:none;width:20px;height:20px}
+.conseq[hidden]{display:none}
+.go{background:var(--ink);color:#fff;border:0;border-radius:16px;padding:16px;font-weight:600;font-size:16px}
+.go:disabled{background:#c6d0d4}
+.reset{background:none;border:0;color:var(--mut);font-size:14px;text-decoration:underline;padding:6px}
+@media(prefers-reduced-motion:reduce){.sheet,.ov,.pick,.prog .bar i{transition:none}}
 </style>
 </head>
 <body>
 
-<header class="band hero">
-  <div class="wrap">
-    <div>
-      <h1>Ainhoa, rumbo al 10K de Ulia</h1>
-      <p class="lead">Diez semanas para llegar a Donostia en tu mejor forma. Cada semana tienes cuatro sesiones: tres entre semana, que colocas según tus turnos, y la tirada larga el fin de semana.</p>
-      <div class="facts">
-        <div><b>14 feb 2027</b>10K de Ulia, Donostia</div>
-        <div><b>10 semanas</b>desde el lunes 7 de diciembre</div>
-        <div><b>4 + 2</b>días de carrera o bici + CrossFit</div>
-      </div>
-    </div>
-    <div class="bib" aria-label="Cuenta atrás">
-      <div class="top"><span>ULIA 10K</span><span>DONOSTIA</span></div>
-      <div class="big num" id="days">71</div>
-      <div class="sub" id="dayslab">días para la carrera</div>
-      <div class="strip" id="weeknow">Semana 1 · base y umbral</div>
-    </div>
-  </div>
-</header>
+<main>
+  <header class="hd">
+    <div><small id="hdate"></small><h1>Hola, Ainhoa</h1></div>
+    <div class="pill"><b id="left">71</b> días a Ulia</div>
+  </header>
 
-<section class="band ladder" aria-label="Las 10 semanas">
-  <div class="wrap">
-    <div class="lab"><span>Carga orientativa de cada semana</span><span>Se ajusta según cómo vayas</span></div>
-    <div class="weeks" id="weeks"></div>
-    <div class="legend">
-      <span><i style="background:rgba(255,255,255,.35)"></i>Base y umbral</span>
-      <span><i style="background:rgba(255,255,255,.6)"></i>Específico 10K</span>
-      <span><i style="background:#ffd2c7"></i>Afinar</span>
-      <span><i style="background:var(--coral)"></i>Carrera</span>
-    </div>
-  </div>
-</section>
+  <div class="strip" id="strip"></div>
+  <div class="wkline"><span id="wkname"></span><span id="wkkm"></span></div>
 
-<section class="band sec" id="semana-1">
-  <div class="wrap">
-    <div class="weekhead">
-      <div><h2>Semana 1 · 7 al 13 de diciembre</h2></div>
-      <p>Semana de arranque: volumen cómodo, primer umbral y una tirada de monte para mantener lo que ya tienes.</p>
-    </div>
-    <p class="menunote">Las sesiones van en el orden de la semana. Cada una tiene su función, así que la idea es hacer las cuatro.</p>
-    <div class="menu">
-      <div class="ses"><div class="n">A</div><h3>Umbral</h3><div class="tag">Entre semana, mejor de martes a jueves</div>
-        <p>15' suave + <b>3 × 10'</b> a <span class="pace">4:52–4:58/km</span>, recuperando 2' trotando + 10' suave. Tienes que acabar sintiendo que podrías hacer una serie más.</p></div>
-      <div class="ses"><div class="n">B</div><h3>Rodaje suave</h3><div class="tag">Entre semana, donde encaje</div>
-        <p>50–55' a <span class="pace">5:40–6:10/km</span>. Ritmo de poder hablar.</p>
-        <div class="alt">O bien 1h–1h15 de bici suave.</div></div>
-      <div class="ses"><div class="n">C</div><h3>Rodaje + progresivos</h3><div class="tag">Entre semana</div>
-        <p>45' suaves + <b>6 × 100 m</b> progresivos: de suave a rápido pero relajada, vuelta andando.</p>
-        <div class="alt">Mejor correr; bici si hace falta.</div></div>
-      <div class="ses"><div class="n">D</div><h3>Tirada larga de monte</h3><div class="tag">Fin de semana: sábado o domingo</div>
-        <p>1h15–1h30 suave con unos 500–700 m de desnivel. Las subidas, como salgan, andando si hace falta. Las bajadas, sueltas pero sin ir a tope.</p></div>
-    </div>
+  <div class="testbar" id="testbar" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
 
-    <div class="two">
-      <div>
-        <h3>Reglas para encajarlo</h3>
-        <ul class="rules" style="margin-top:12px">
-          <li>La tirada larga, siempre el fin de semana.</li>
-          <li>Los rodajes suaves, por tierra o pista forestal siempre que puedas. El asfalto, sobre todo para el umbral y las series.</li>
-          <li>Nunca el umbral y la tirada en días seguidos.</li>
-          <li>Nada de CrossFit fuerte la víspera del umbral y, si puedes, tampoco la víspera de la tirada.</li>
-          <li>Si una semana los turnos no te dejan hacer las cuatro, avisa y la reajustamos.</li>
-          <li>Si estás muy cansada por turnos o por sueño, cambia el umbral por un rodaje suave. Mejor eso que hacerlo mal.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Una semana tipo</h3>
-        <p class="note" style="margin-top:6px">Orientativa: cámbiala según tu turno.</p>
-        <div class="scroll"><table class="typ">
-          <thead><tr><th>L</th><th>M</th><th>X</th><th>J</th><th>V</th><th>S</th><th>D</th></tr></thead>
-          <tbody><tr><td>CrossFit</td><td class="k">Umbral</td><td>Rodaje</td><td>CrossFit</td><td>Rodaje + prog.</td><td class="k">Tirada</td><td>Descanso o bici</td></tr></tbody>
-        </table></div>
-      </div>
-    </div>
-  </div>
-</section>
+  <section class="today" id="today"></section>
 
-<section class="band sec" id="ritmos">
-  <div class="wrap two" style="margin-top:0">
-    <div>
-      <h2>Tus ritmos</h2>
-      <p>Salen de tus entrenos de octubre y noviembre: 3 × 2000 a una media de 4:40 y 8 × 500 a 4:10. Los revisamos con el test de enero.</p>
-      <div class="scroll"><table>
-        <thead><tr><th>Zona</th><th class="r">Ritmo/km</th><th>Para qué</th></tr></thead>
-        <tbody>
-          <tr><td>Suave</td><td class="r">5:40–6:10</td><td>La base. Poder hablar.</td></tr>
-          <tr><td>Umbral</td><td class="r">4:52–4:58</td><td>Bloques de 8–20'. Exigente pero controlado.</td></tr>
-          <tr><td>Ritmo 10K</td><td class="r">4:40–4:45</td><td>Series de 1000–2000 m.</td></tr>
-          <tr><td>Series medias</td><td class="r">4:25–4:30</td><td>800–1000 m.</td></tr>
-          <tr><td>Series cortas</td><td class="r">4:05–4:15</td><td>400–600 m.</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note" style="margin-top:10px">En el monte manda la sensación, no el ritmo.</p>
-    </div>
-    <div>
-      <h2>Objetivo en Ulia</h2>
-      <p>Hoy estás en torno a 46:30–47:30. Con diez semanas bien hechas:</p>
+  <section>
+    <div class="sh"><h2>Las 4 reglas de oro</h2><span>desliza ›</span></div>
+    <div class="rules" id="rules"></div>
+    <p class="why" id="why" hidden></p>
+    <p class="rnote">Los días no son fijos: muévelos según tu turno de trabajo. Si cambias el entreno de hoy, la app recoloca el resto cumpliendo estas reglas.</p>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Tu semana</h2><span id="progtxt"></span></div>
+    <div class="list" id="list"></div>
+    <div class="prog"><div class="bar"><i id="progbar" style="width:0"></i></div></div>
+  </section>
+
+  <section class="accs">
+    <details class="acc">
+      <summary><span><b>Tus ritmos</b><small>Suave 5:40–6:10 · Umbral 4:52–4:58</small></span></summary>
+      <table><tbody>
+        <tr><td>Suave<br><small>La base. Poder hablar.</small></td><td class="r">5:40–6:10</td></tr>
+        <tr><td>Umbral<br><small>Exigente pero controlado.</small></td><td class="r">4:52–4:58</td></tr>
+        <tr><td>Ritmo 10K<br><small>Series de 1000–2000 m.</small></td><td class="r">4:40–4:45</td></tr>
+        <tr><td>Series medias<br><small>800–1000 m.</small></td><td class="r">4:25–4:30</td></tr>
+        <tr><td>Series cortas<br><small>400–600 m.</small></td><td class="r">4:05–4:15</td></tr>
+      </tbody></table>
+      <p class="note" style="margin-top:8px">En el monte manda la sensación, no el ritmo.</p>
+    </details>
+    <details class="acc">
+      <summary><span><b>Objetivo en Ulia</b><small>14 de febrero · bajar de 46 minutos</small></span></summary>
       <div class="goals">
-        <div class="goal"><div class="num">47:00</div><div class="pp">4:42/km</div><p>Suelo: un día normal.</p></div>
-        <div class="goal main"><div class="num">45:59</div><div class="pp">4:36/km</div><p>El objetivo: bajar de 46.</p></div>
-        <div class="goal"><div class="num">44:59</div><div class="pp">4:30/km</div><p>Día redondo.</p></div>
+        <div class="goal"><div class="o">47:00</div><div>4:42/km<br>Un día normal</div></div>
+        <div class="goal main"><div class="o">45:59</div><div>4:36/km<br>El objetivo</div></div>
+        <div class="goal"><div class="o">44:59</div><div>4:30/km<br>Día redondo</div></div>
       </div>
-      <p class="note" style="margin-top:14px">Si el recorrido tiene cuestas, los tiempos se ajustan.</p>
+    </details>
+    <details class="acc">
+      <summary><span><b>Las 10 semanas</b><small id="phase-now">Dónde estás y lo que viene</small></span></summary>
+      <div class="weeks" id="weeks"></div>
+      <div class="legend"><span><i style="background:#c9d6db"></i>Base</span><span><i style="background:#7d97a2"></i>Específico 10K</span><span><i style="background:#ffc2a6"></i>Afinar</span><span><i style="background:var(--or)"></i>Carrera</span></div>
+      <ol class="phases">
+        <li>Semanas 1–3: base, umbral y velocidad corta.</li>
+        <li>Semana 4 (Navidad): más suave y flexible.</li>
+        <li>Semana 5: test de 5K para reajustar ritmos.</li>
+        <li>Semanas 6–8: series a ritmo de 10K y umbral más largo.</li>
+        <li>Semana 9: menos volumen, misma intensidad.</li>
+        <li>Semana 10: dos toques a ritmo y a correr.</li>
+      </ol>
+    </details>
+  </section>
+
+  <p class="note">Plan de Iker · actualizado el 6 de diciembre de 2026</p>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="d-title">
+  <div class="dh"><div>
+    <button class="back" id="back" aria-label="Volver"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="when" id="d-when"></div>
+    <h2 id="d-title"></h2>
+    <div class="chips" id="d-chips"></div>
+  </div></div>
+  <div class="db" id="d-body"></div>
+</div>
+
+<div class="ov" id="ov">
+  <div class="pick" role="dialog" aria-modal="true" aria-labelledby="p-title">
+    <div class="grab" style="width:42px"></div>
+    <div class="ph">
+      <div><h2 id="p-title">¿Qué haces hoy?</h2><p id="p-sub">Elige y la app reorganiza el resto de tu semana.</p></div>
+      <button class="x" id="p-x" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
+    <div id="p-opts" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div class="conseq" id="p-conseq" hidden></div>
+    <button class="go" id="p-go" disabled>Elige una opción</button>
+    <button class="reset" id="p-reset" hidden>Volver al plan de Iker</button>
   </div>
-</section>
-
-<section class="band later" id="proximas">
-  <div class="wrap">
-    <h2>Lo que viene</h2>
-    <p class="note">Cada semana se publica aquí según cómo vaya la anterior.</p>
-    <ol>
-      <li><b>Semanas 1–3:</b> base, umbral y velocidad corta.</li>
-      <li><b>Semana 4 (Navidad):</b> algo más suave y flexible.</li>
-      <li><b>Semana 5:</b> test de 5K para reajustar ritmos.</li>
-      <li><b>Semanas 6–8:</b> series largas a ritmo de 10K y umbral más largo.</li>
-      <li><b>Semana 9:</b> se baja volumen, se mantiene la intensidad.</li>
-      <li><b>Semana 10:</b> dos toques a ritmo y a correr el domingo.</li>
-      <li><b>Después del 14:</b> transición al monte para el trail de 23 km.</li>
-    </ol>
-  </div>
-</section>
-
-<footer>Plan de Iker para Ainhoa · temporada 2026–27 · actualizado el 5 de diciembre de 2026</footer>
+</div>
 
 <script>
 {
-  const W=[
-    {n:1,d:'7 dic',l:100,b:1},{n:2,d:'14 dic',l:108,b:1},{n:3,d:'21 dic',l:115,b:1},{n:4,d:'28 dic',l:88,b:1},
-    {n:5,d:'4 ene',l:110,b:2},{n:6,d:'11 ene',l:118,b:2},{n:7,d:'18 ene',l:125,b:2},{n:8,d:'25 ene',l:112,b:2},
-    {n:9,d:'1 feb',l:85,b:3},{n:10,d:'8 feb',l:55,b:4}
+  // ===== Datos de la semana: cada semana se cambia solo esto =====
+  const WEEK = {
+    n:1, start:[2026,11,7], label:'Semana 1 · 7–13 dic', km:'~40–42 km',
+    days:[
+      {w:'CrossFit'},
+      {id:'w1-umbral', k:'q', w:'Umbral', art:'El umbral', x:"3 × 10' a 4:52–4:58", dur:"65'",
+        km:'~11 km', time:"~65'", where:'Llano', terr:'Llano, puede ser asfalto',
+        bar:[[15,'e'],[10,'q'],[2,'e'],[10,'q'],[2,'e'],[10,'q'],[10,'e']],
+        steps:[['Calentamiento','Suave a 5:40–6:10/km',"15'",'e'],["3 series de 10'","A 4:52–4:58/km · 2' trotando entre ellas","34'",'q'],['Vuelta a la calma','Suave',"10'",'e']],
+        eff:7, feel:'Exigente pero controlado: acaba sintiendo que podrías hacer una serie más.',
+        altT:'¿Muy cansada?', alt:'Cámbialo por rodaje suave o bici suave (regla 4). Desde "Hoy prefiero otro".',
+        move:'Mejor entre martes y jueves. Nunca el día antes de la tirada ni el día después de un CrossFit fuerte.'},
+      {id:'w1-rodaje', k:'e', w:'Rodaje suave', art:'El rodaje suave', x:"50–55' a 5:40–6:10", dur:"50–55'",
+        km:'~9 km', time:"50–55'", where:'Asfalto', terr:'Asfalto, sin apretar nunca',
+        bar:[[52,'e']],
+        steps:[['Todo seguido','A 5:40–6:10/km, a ritmo de poder hablar',"50–55'",'e']],
+        eff:3, feel:'Ritmo de poder hablar. Si te cuesta, más despacio.', alt:'Puedes hacerlo en bici: 1h–1h15 suave. Elige "Hoy prefiero otro" y luego "Bici suave".',
+        bike:{w:'Bici suave', art:'La bici suave', x:"1h–1h15 en bici, suave", dur:'1h–1h15', time:'1h–1h15', km:'Bici', where:'Sin impacto', terr:'Bici, por llano o con poca cuesta',
+          bar:[[65,'e']], steps:[['Todo seguido','Pedaleo suave, a ritmo de poder hablar','1h–1h15','e']], eff:3,
+          feel:'Suave de principio a fin. Sumas lo mismo que con el rodaje, sin el impacto del asfalto.', alt:null, ic:'b'},
+        move:'Va bien el día después del umbral, para soltar piernas.'},
+      {w:'CrossFit'},
+      {id:'w1-prog', k:'p', w:'Rodaje + progresivos', art:'El rodaje con progresivos', x:"45' + 6 × 100 m", dur:"~55'",
+        km:'~8 km', time:"~55'", where:'Asfalto', terr:'Asfalto; los progresivos en un tramo llano',
+        bar:[[45,'e'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w']],
+        steps:[['Rodaje','Suave a 5:40–6:10/km',"45'",'e'],['6 progresivos de 100 m','De suave a rápido pero relajada · vuelta andando',"~8'",'q']],
+        eff:4, feel:'Los progresivos no son series: suelta las piernas y cuida la técnica.', alt:"Mejor correr, pero si un día no puedes, 45'–1h de bici suave.",
+        move:'Cualquier día entre semana que te encaje.'},
+      {id:'w1-tirada', k:'m', w:'Tirada de monte', art:'La tirada', x:'1h15–1h30 · 500–700 m de desnivel', dur:'1h15–1h30',
+        km:'~11–13 km', time:'1h15–1h30', where:'Monte', terr:'Monte',
+        bar:[[85,'m']],
+        steps:[['Todo el recorrido','Suave, con 500–700 m de desnivel','1h15–1h30','m'],['Subidas','Como salgan, andando si hace falta','','m'],['Bajadas','Sueltas pero sin ir a tope','','m']],
+        eff:5, feel:'Suave de principio a fin. No es una carrera: en el monte manda la sensación.',
+        move:'Te la propongo el fin de semana, pero si lo necesitas puedes moverla.'},
+      {w:'Descanso o bici suave'}
+    ]
+  };
+  const LADDER=[100,108,115,88,110,118,125,112,85,55],PH=[1,1,1,1,2,2,2,2,3,4];
+  const RULES=[
+    ['Umbral y tirada, nunca seguidos','Son los dos entrenos más exigentes de la semana. Entre uno y otro, al menos un día de rodaje, CrossFit suave o descanso.'],
+    ['Sin CrossFit fuerte la víspera del umbral','Y si puedes, tampoco la víspera de la tirada. Para que llegues con las piernas frescas a lo importante.'],
+    ['Rodajes suaves, suaves de verdad','En asfalto el impacto es mayor, así que en los rodajes no se aprieta nunca. Si dudas, más despacio.'],
+    ['Muy cansada: umbral por rodaje suave','Si el trabajo o dormir poco te han dejado sin fuerzas, cambia el umbral por un rodaje suave o por bici suave. Mejor eso que hacerlo mal.']
   ];
-  const names={1:'base y umbral',2:'específico 10K',3:'afinar',4:'semana de carrera'};
-  const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
-  const start=new Date(2026,11,7),race=new Date(2027,1,14);
-  const day=864e5;
-  const left=Math.round((race-today)/day);
-  let cur=Math.floor((today-start)/day/7)+1;
-  const days=document.getElementById('days'),lab=document.getElementById('dayslab'),wn=document.getElementById('weeknow');
-  if(left>1){days.textContent=left;lab.textContent='días para la carrera'}
-  else if(left===1){days.textContent='1';lab.textContent='día: ¡mañana es la carrera!'}
-  else if(left===0){days.textContent='HOY';lab.textContent='¡A disfrutar!'}
-  else{days.textContent='✓';lab.textContent='Ulia completada'}
-  if(cur<1){wn.textContent='Empieza el lunes 7 de diciembre'}
-  else if(cur<=10){const w=W[cur-1];wn.textContent='Semana '+cur+' · '+names[w.b]}
-  else{wn.textContent='Plan completado'}
-  const max=Math.max(...W.map(w=>w.l));
-  document.getElementById('weeks').innerHTML=W.map(w=>{
-    const cls='wk b'+w.b+(w.b===4?' race':'')+(w.n===cur?' now':'');
-    return '<div class="'+cls+'"><div class="bar" style="height:'+Math.round(w.l/max*78)+'%"></div><span>S'+w.n+'</span><small>'+w.d+'</small></div>';
-  }).join('');
+
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const DAYS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+  const DL=['L','M','X','J','V','S','D'];
+  const MON=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const ICON={
+    q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+    e:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 12c3-4 6 4 9 0s6 4 9 0"/></svg>',
+    p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-5 4 3 7-8"/></svg>',
+    m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg>'
+  };
+  ICON.b='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17l4-8h6l3 8M9.5 9l3 8 3-8M13 6h3"/></svg>';
+  const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+  const SWAP='<svg viewBox="0 0 24 24" fill="none" stroke="#ff6a2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
+  const WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+
+  // ===== Fechas =====
+  const START=new Date(WEEK.start[0],WEEK.start[1],WEEK.start[2]);
+  const qd=new URLSearchParams(location.search).get('hoy');
+  const TEST=!!(qd&&/^\d{4}-\d{2}-\d{2}$/.test(qd));
+  const SFX=TEST?'-prueba':'';            // en modo prueba se guarda aparte: no ensucia lo de verdad
+  const now=TEST?new Date(qd+'T12:00:00'):new Date();
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const ti=Math.round((today-START)/864e5);
+  const before=ti<0, after=ti>6;
+  const T=before?0:(after?7:ti);             // el "hoy" con el que se organiza la semana
+  const left=Math.round((new Date(2027,1,14)-today)/864e5);
+  $('left').textContent=left>0?left:(left===0?'¡Hoy!':'0');
+  $('hdate').textContent=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][today.getDay()]+', '+today.getDate()+' de '+MON[today.getMonth()];
+  if(TEST){$('testbar').innerHTML='<b>Modo prueba:</b> la app hace como si hoy fuera '+$('hdate').textContent.toLowerCase()+'. Lo que toques aquí no cuenta. <a href="'+location.pathname+'">Salir</a>';$('testbar').hidden=false}
+  $('wkname').textContent=WEEK.label;$('wkkm').textContent=WEEK.km;
+  const cur=Math.floor((today-new Date(2026,11,7))/864e5/7)+1;
+  $('phase-now').textContent=cur>=1&&cur<=10?'Estás en la semana '+cur+' de 10':'Empiezas el lunes 7 de diciembre';
+
+  // ===== Estado guardado en su móvil =====
+  const RUNS=WEEK.days.map((d,i)=>d.id?Object.assign({day:i},d):null).filter(Boolean);
+  const byId=id=>RUNS.find(r=>r.id===id);
+  const BASE={};RUNS.forEach(r=>BASE[r.id]=r.day);
+  const CFD=WEEK.days.map((d,i)=>d.w==='CrossFit'?i:-1).filter(i=>i>=0);
+  const KEY='ulia-w'+WEEK.n+SFX;
+  const load=(k,def)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v||def}catch(e){return def}};
+  const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  let done=load('ulia-done'+SFX,{});
+  let notes=load('ulia-notes'+SFX,{});
+  let st=load(KEY,null);
+  if(!st||!st.pos)st={pos:Object.assign({},BASE),cf:{},free:{},mine:{}};
+  st.cf=st.cf||{};st.free=st.free||{};st.mine=st.mine||{};st.bike=st.bike||{};
+  // ¿Hay CrossFit ese día? (cf: lo que ella eligió hoy; free: CrossFit que se adelantó)
+  const cfOn=(d,cf,free)=>cf[d]!=null?cf[d]==='cf':(CFD.indexOf(d)>=0&&free[d]==null);
+  const effCF=d=>cfOn(d,st.cf,st.free);
+  const dayLabel=i=>st.cf[i]==='cf'?'CrossFit':st.cf[i]==='rest'?'Descanso o bici suave':st.free[i]!=null?'Libre (CrossFit cambiado de día)':WEEK.days[i].id?'Libre':WEEK.days[i].w;
+  const saveSt=()=>store(KEY,st);
+
+  // ===== El organizador: coloca los entrenos que faltan cumpliendo las reglas =====
+  const DROP={q:100,m:100,p:40,e:30},MOVE={q:3,m:3,p:2,e:1};
+  const cost=(a,cf,free,prev)=>{
+    let c=0;
+    const isCF=d=>cfOn(d,cf,free);
+    RUNS.forEach(r=>{
+      const d=a[r.id];
+      if(d==null){c+=DROP[r.k];return}
+      if(!done[r.id]){
+        const p=prev[r.id]!=null?prev[r.id]:BASE[r.id];
+        c+=Math.abs(d-p)*MOVE[r.k];
+        if(isCF(d))c+=25;
+      }
+      const asPlan=d===BASE[r.id]&&CFD.indexOf(d-1)>=0;   // así lo puso Iker: se respeta
+      if(r.k==='q'&&isCF(d-1)&&!asPlan)c+=60;  // regla 2
+      if(r.k==='m'&&isCF(d-1)&&!asPlan)c+=10;  // regla 2 (si puede)
+      if(r.k==='m'&&d<5)c+=8;                  // tirada mejor en finde
+    });
+    const q=RUNS.find(r=>r.k==='q'),m=RUNS.find(r=>r.k==='m');
+    if(q&&m&&a[q.id]!=null&&a[m.id]!=null&&Math.abs(a[q.id]-a[m.id])===1)c+=200; // regla 1
+    return c;
+  };
+  // D = el día que se cambia (hoy por defecto, o un día que viene)
+  const solve=(pos,cf,free,pick,D)=>{
+    if(D==null)D=T;
+    const np={},occ={},cfn=Object.assign({},cf),frn=Object.assign({},free);
+    const release=()=>{
+      Object.keys(frn).forEach(k=>{if(frn[k]===D&&+k!==D)delete frn[k]});
+      if(frn[D]!=null){const t=frn[D];if(t!==D&&cfn[t]==='cf')delete cfn[t];delete frn[D]}
+    };
+    RUNS.forEach(r=>{if(done[r.id]&&pos[r.id]!=null){np[r.id]=pos[r.id];occ[pos[r.id]]=r.id}});
+    if(pick==='cf'){release();cfn[D]='cf';occ[D]='cf';
+      if(CFD.indexOf(D)<0){const c=[];for(let d=T+1;d<7;d++)if(d!==D&&CFD.indexOf(d)>=0&&frn[d]==null&&cfn[d]==null)c.push(d);
+        c.sort((a,b)=>(a<D)-(b<D)||Math.abs(a-D)-Math.abs(b-D));if(c.length)frn[c[0]]=D}}
+    else if(pick==='rest'){release();cfn[D]='rest';occ[D]='rest'}
+    else if(pick){release();delete cfn[D];
+      // Si corre en un día de CrossFit, el CrossFit se cambia al día que deja libre ese entreno
+      if(CFD.indexOf(D)>=0){const o=pos[pick];
+        if(o!=null&&o>T&&o!==D&&!done[pick]&&cfn[o]==null&&CFD.indexOf(o)<0&&occ[o]==null){frn[D]=o;cfn[o]='cf';occ[o]='cf'}else frn[D]=D}
+      if(occ[D]==null){np[pick]=D;occ[D]=pick}}
+    if((!pick||D!==T)&&cfn[T]==null){RUNS.forEach(r=>{if(!done[r.id]&&r.id!==pick&&pos[r.id]===T&&occ[T]==null){np[r.id]=T;occ[T]=r.id}})}
+    const un=RUNS.filter(r=>!(r.id in np));
+    const open7=[];for(let d=T+1;d<7;d++)if(occ[d]==null)open7.push(d);
+    let best=Object.assign({},np),bc=Infinity;const a=Object.assign({},np);
+    const rec=(i,used)=>{
+      if(i===un.length){const c=cost(a,cfn,frn,BASE);if(c<bc){bc=c;best=Object.assign({},a)}return}
+      const r=un[i];
+      open7.forEach(d=>{if(used[d])return;used[d]=1;a[r.id]=d;rec(i+1,used);used[d]=0});
+      a[r.id]=null;rec(i+1,used);
+    };
+    rec(0,{});
+    RUNS.forEach(r=>{if(!(r.id in best))best[r.id]=null});
+    return {pos:best,cf:cfn,free:frn};
+  };
+  const diff=(oldP,newP,skip)=>{
+    const out=[];
+    RUNS.forEach(r=>{
+      if(r.id===skip||done[r.id])return;
+      const o=oldP[r.id],n=newP[r.id];
+      if(o===n)return;
+      out.push(n==null?r.art+' ya no entra esta semana':r.art+' pasa al '+DAYS[n].toLowerCase());
+    });
+    return out;
+  };
+  const cfTxt=res=>Object.keys(res.free).filter(k=>st.free[k]!==res.free[k]).map(k=>{const t=res.free[k];
+    return t===+k?'El '+DAYS[t].toLowerCase()+' no haces CrossFit':'El CrossFit del '+DAYS[+k].toLowerCase()+(t===ti?' pasa a hoy':' pasa al '+DAYS[t].toLowerCase())});
+  const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
+  const joinTxt=a=>a.length<2?(a[0]||''):a[0]+(a.length>2?', ':'')+a.slice(1,-1).map(lc).join(', ')+' y '+lc(a[a.length-1]);
+
+  // Entrenos de días pasados sin marcar: se recolocan solos
+  let firstMsg='';
+  if(!after&&RUNS.some(r=>!done[r.id]&&st.pos[r.id]!=null&&st.pos[r.id]<T)){
+    const missed=RUNS.filter(r=>!done[r.id]&&st.pos[r.id]!=null&&st.pos[r.id]<T);
+    const res=solve(st.pos,st.cf,st.free,null);
+    const ch=diff(st.pos,res.pos);
+    st.pos=res.pos;st.cf=res.cf;st.free=res.free;saveSt();
+    if(ch.length)firstMsg=joinTxt(missed.map(r=>r.w))+(missed.length>1?' no están marcados':' no está marcado')+' como hecho, así que he recolocado la semana: '+lc(joinTxt(ch))+'. Si ya lo hiciste, ábrelo y márcalo con el día.';
+  }
+
+  const at=d=>RUNS.find(r=>st.pos[r.id]===d);
+  const todayRun=()=>{if(st.cf[T]!=null)return null;return at(T)||null};
+  const nextRun=()=>{for(let d=T+1;d<7;d++){const r=at(d);if(r&&!done[r.id])return r}return null};
+  const moved=r=>st.pos[r.id]!==BASE[r.id];
+  // Si ese rodaje lo hace en bici, se muestra la versión bici
+  const V=r=>r&&r.bike&&st.bike[r.id]?Object.assign({},r,r.bike):r;
+  const BIKE=RUNS.find(r=>r.bike);
+
+  // ===== Pintar =====
+  const showToast=t=>{const el=$('toast');if(!t){el.hidden=true;return}el.innerHTML=CHECK.replace('<svg ','<svg ')+'<span>'+esc(t)+'</span>';el.hidden=false};
+  const render=()=>{
+    // tira
+    $('strip').innerHTML=WEEK.days.map((d,i)=>{
+      const r=at(i);
+      const cls=(i===ti?' now':'')+(i<ti?' past':'')+(r&&done[r.id]?' isdone':'');
+      let dot;
+      if(r)dot='<span class="dot t-'+r.k+'">'+ICON[V(r).ic||r.k]+(done[r.id]?'<span class="ck">'+CHECK+'</span>':'')+'</span>';
+      else if(effCF(i))dot='<span class="dot t-cf">CF</span>';
+      else dot='<span class="dot t-r"></span>';
+      const lab=DAYS[i]+': '+(r?V(r).w+(done[r.id]?', hecho':''):dayLabel(i));
+      return r?'<button class="sd'+cls+'" data-id="'+r.id+'" aria-label="'+esc(lab)+'"><span>'+DL[i]+'</span>'+dot+'</button>'
+              :'<button class="sd'+cls+'" data-day="'+i+'" aria-label="'+esc(lab)+'"><span>'+DL[i]+'</span>'+dot+'</button>';
+    }).join('');
+
+    // tarjeta de hoy
+    const el=$('today');el.className='today';
+    const r=after?null:todayRun();
+    const nx=after?null:nextRun();
+    const nextTxt=nx?'<p class="next">Próximo: <b>'+esc(V(nx).w)+'</b>, el '+DAYS[st.pos[nx.id]].toLowerCase()+'</p>':'';
+    const lab0=before?'Lunes, primer día':'Hoy, '+(DAYS[T]||'').toLowerCase();
+    if(before){
+      const f=RUNS.slice().sort((a,b)=>st.pos[a.id]-st.pos[b.id])[0];
+      el.innerHTML='<div class="lab"><span>Empiezas el lunes</span><small>'+(-ti===1?'mañana':'en '+(-ti)+' días')+'</small></div>'+
+        '<div class="big">'+esc(V(f).w)+'</div><div class="sub">Tu primer entreno de carrera, el '+DAYS[st.pos[f.id]].toLowerCase()+'</div>'+
+        '<div class="chips"><span>'+esc(V(f).time)+'</span><span>'+esc(V(f).km)+'</span><span>'+esc(V(f).where)+'</span></div>'+
+        '<div class="two" style="grid-template-columns:1fr"><button class="bmain" data-open="'+f.id+'">Ver el entreno</button></div>'+
+        '<p class="next">Cada día te saldrá aquí lo que toca, con el botón <b>Hoy prefiero otro</b> por si quieres cambiarlo.</p>';
+    }else if(after){
+      el.innerHTML='<div class="lab">Semana terminada</div><div class="big">¡Buen trabajo!</div><div class="sub">En cuanto Iker prepare la semana que viene, aparecerá aquí.</div>';
+    }else if(r&&done[r.id]){
+      el.classList.add('isdone');
+      el.innerHTML='<div class="lab"><span>'+DAYS[T]+' · hecho hoy</span><small>¡bien!</small></div><div class="big">'+esc(V(r).w)+'</div><div class="sub">'+esc(V(r).x)+'</div>'+
+        '<div class="two" style="grid-template-columns:1fr"><button class="bmain" style="background:var(--ok)" data-open="'+r.id+'">Ver y compartir con Iker</button></div>'+nextTxt;
+    }else if(r){
+      const mine=st.mine[T];
+      if(mine)el.classList.add('mine');
+      el.innerHTML='<div class="lab"><span>'+(mine?DAYS[T]+' · hoy haces':lab0)+'</span><small>'+(mine?'elegido por ti':'puedes cambiarla')+'</small></div>'+
+        '<div class="big">'+esc(V(r).w)+'</div><div class="sub">'+esc(V(r).x)+'</div>'+
+        '<div class="chips"><span>'+esc(V(r).time)+'</span><span>'+esc(V(r).km)+'</span><span>'+esc(V(r).where)+'</span></div>'+
+        (r.bike&&!st.bike[r.id]?'<p class="next" style="margin:12px 0 0">¿Hoy mejor bici? También vale: toca <b>Hoy prefiero otro</b>.</p>':'')+
+        '<div class="two"><button class="bmain" data-open="'+r.id+'">Ver el entreno</button><button class="bghost" data-choose>'+(mine?'Cambiar otra vez':'Hoy prefiero otro')+'</button></div>';
+    }else{
+      const mine=st.cf[T]!=null;
+      const w=dayLabel(T);
+      el.innerHTML='<div class="lab"><span>'+(mine?DAYS[T]+' · hoy haces':lab0)+'</span><small>'+(mine?'elegido por ti':'hoy no corres')+'</small></div>'+
+        '<div class="big">'+esc(w)+'</div>'+nextTxt+
+        '<div class="two">'+(nx?'<button class="bmain" data-open="'+nx.id+'">Ver el próximo</button>':'<span></span>')+'<button class="bghost" data-choose>Hoy prefiero correr</button></div>';
+    }
+
+    // lista de la semana
+    const rows=WEEK.days.map((d,i)=>{
+      const r=at(i);
+      const tags=(i===ti?'<span class="tg hy">hoy</span>':'')+(r&&done[r.id]?'<span class="tg ok">hecho</span>':'')+(r&&!done[r.id]&&moved(r)?'<span class="tg mv">movido</span>':'')+(r&&!done[r.id]&&effCF(i)?'<span class="tg mv">+ CrossFit</span>':'');
+      if(r)return '<button class="row" data-id="'+r.id+'"><span class="dn">'+DAYS[i]+'</span><span class="nm">'+esc(V(r).w)+tags+'</span><span class="du">'+esc(V(r).dur)+'</span><span class="ar">›</span></button>';
+      return '<button class="row off" data-day="'+i+'"><span class="dn">'+DAYS[i]+'</span><span class="nm">'+esc(dayLabel(i))+tags+'</span><span class="ar sm">cambiar</span></button>';
+    }).join('');
+    const dropped=RUNS.filter(r=>st.pos[r.id]==null);
+    $('list').innerHTML=rows+(dropped.length?'<div class="drop">No entra esta semana: '+dropped.map(r=>esc(r.w)).join(', ')+'</div>':'');
+    const n=RUNS.filter(r=>done[r.id]).length;
+    $('progbar').style.width=(n/RUNS.length*100)+'%';
+    $('progtxt').textContent=n+' de '+RUNS.length+' hechos';
+  };
+
+  $('rules').innerHTML=RULES.map((r,i)=>'<button class="rule" data-i="'+i+'" aria-expanded="false"><b>'+(i+1)+'</b><span>'+esc(r[0])+'</span></button>').join('');
+  $('rules').addEventListener('click',e=>{
+    const b=e.target.closest('.rule');if(!b)return;
+    const on=!b.classList.contains('on');
+    [...$('rules').children].forEach(x=>{x.classList.remove('on');x.setAttribute('aria-expanded','false')});
+    if(on){b.classList.add('on');b.setAttribute('aria-expanded','true');$('why').textContent=RULES[+b.dataset.i][1];$('why').hidden=false}
+    else $('why').hidden=true;
+  });
+  const mx=Math.max(...LADDER);
+  $('weeks').innerHTML=LADDER.map((l,i)=>'<div class="wk b'+PH[i]+(i+1===cur?' now':'')+'"><div class="b" style="height:'+Math.round(l/mx*80)+'%"></div><span>S'+(i+1)+'</span></div>').join('');
+  render();
+  showToast(firstMsg);
+
+  // ===== Elegir otro entreno para hoy =====
+  let choice=null,PD=T;                      // PD = día que se está cambiando
+  const isPast=D=>D<ti;
+  const hint=(o,D)=>{
+    const hoy=D===ti, ayer=hoy?'ayer':'el día antes';
+    if(isPast(D)){if(o==='bike')return['','En vez del rodaje suave'];if(o==='cf'||o==='rest')return['',''];return['',byId(o).x]}
+    if(o==='rest')return['',(hoy?'Hoy no corres':'Ese día no corres')+". Si te apetece, 45'–1h de bici muy suave"];
+    if(o==='bike')return['good','En vez del rodaje suave · sin impacto'];
+    if(o==='cf'){if(CFD.indexOf(D)<0){for(let d=T+1;d<7;d++)if(d!==D&&CFD.indexOf(d)>=0&&st.free[d]==null)return['','El CrossFit del '+DAYS[d].toLowerCase()+(hoy?' pasa a hoy':' pasa a ese día')]}return['',hoy?'Hoy no corres':'Ese día no corres']}
+    const r=byId(o);
+    const y=at(D-1);
+    if(r.k==='q'){
+      if(y&&y.k==='m'&&y.id!==o)return['bad','Regla 1: '+ayer+' toca la tirada'];
+      if(D-1>=0&&effCF(D-1))return['bad','Regla 2: si '+ayer+' haces CrossFit fuerte, mejor otro'];
+      return['',r.x];
+    }
+    if(r.k==='m'){
+      if(y&&y.k==='q'&&y.id!==o)return['bad','Regla 1: '+ayer+' toca el umbral'];
+      return['',r.x];
+    }
+    if(r.k==='e')return['good',hoy?'Buena opción si hoy estás cansada':'Buena opción si ese día vas cansada'];
+    return['',r.x];
+  };
+  const curPick=D=>{if(st.cf[D]!=null)return st.cf[D];const r=at(D);if(r)return done[r.id]?null:(st.bike[r.id]&&r.bike?'bike':r.id);return CFD.indexOf(D)>=0&&st.free[D]==null?'cf':(WEEK.days[D]&&!WEEK.days[D].id?'rest':null)};
+  const ONAME={cf:'CrossFit',rest:'Descanso o bici suave',bike:'Bici suave'};
+  const pid=c=>c==='bike'?BIKE.id:c;
+  const openPick=D=>{
+    if(D==null)D=T;
+    if(D>6)return;
+    choice=null;PD=D;
+    const dn=DAYS[D].toLowerCase();
+    $('p-title').textContent=D===ti?'¿Qué haces hoy?':isPast(D)?'¿Qué hiciste el '+dn+'?':'¿Qué harás el '+dn+'?';
+    $('p-sub').textContent=isPast(D)?'Apúntalo y la app recoloca lo que falta de la semana.':'Elige y la app reorganiza el resto de tu semana.';
+    const cp=curPick(D);
+    const opts=[];RUNS.forEach(r=>{if(done[r.id])return;opts.push(r.id);if(r.bike)opts.push('bike')});opts.push('cf','rest');
+    $('p-opts').innerHTML=opts.map(o=>{
+      const r=ONAME[o]?null:byId(o);
+      const h=hint(o,D);
+      const ic=r?'<span class="ic t-'+r.k+'">'+ICON[r.k]+'</span>':o==='bike'?'<span class="ic t-e">'+ICON.b+'</span>':(o==='cf'?'<span class="ic t-cf">CF</span>':'<span class="ic t-r"></span>');
+      const name=r?r.w:ONAME[o];
+      const sub=o===cp?(isPast(D)?'Lo que tenías':'Lo que tienes ahora'):h[1];
+      return '<button class="opt'+(o===cp?' cur':'')+'" data-o="'+o+'"'+(o===cp?' aria-disabled="true"':'')+'>'+ic+'<span class="tx"><b>'+esc(name)+'</b>'+(sub?'<span class="'+(o===cp?'':h[0])+'">'+esc(sub)+'</span>':'')+'</span><span class="rd">'+CHECK+'</span></button>';
+    }).join('');
+    $('p-conseq').hidden=true;
+    $('p-go').disabled=true;$('p-go').textContent='Elige una opción';
+    $('p-reset').hidden=!RUNS.some(r=>!done[r.id]&&moved(r))&&!Object.keys(st.cf).length&&!Object.keys(st.free).length;
+    $('ov').classList.add('on');
+  };
+  const closePick=()=>$('ov').classList.remove('on');
+  $('p-opts').addEventListener('click',e=>{
+    const b=e.target.closest('.opt');if(!b||b.classList.contains('cur'))return;
+    choice=b.dataset.o;
+    [...$('p-opts').children].forEach(x=>x.classList.toggle('sel',x===b));
+    const res=apply(choice,PD,true);
+    const ch=res.ch;
+    $('p-conseq').innerHTML=SWAP+'<span>'+esc(ch.length?joinTxt(ch)+(ch.some(t=>t.indexOf('no entra')<0)?', cumpliendo las reglas.':'.'):'El resto de la semana no cambia.')+'</span>';
+    $('p-conseq').hidden=false;
+    $('p-go').disabled=false;
+    const nm=choice==='cf'?'CrossFit':choice==='rest'?'descanso':choice==='bike'?'bici suave':byId(choice).w.toLowerCase();
+    $('p-go').textContent=(isPast(PD)?'Apuntar ':'Cambiar a ')+nm;
+  });
+  $('p-go').addEventListener('click',()=>{
+    if(!choice)return;
+    const res=apply(choice,PD,false);
+    closePick();render();
+    showToast(res.msg);
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  // Aplica (o simula, si dry) lo elegido para el día D
+  function apply(c,D,dry){
+    const old=st.pos, id=pid(c);
+    let res,lead='';
+    if(isPast(D)){
+      // Día que ya pasó: se apunta lo que hizo
+      const cf=Object.assign({},st.cf),p=Object.assign({},st.pos),dn=Object.assign({},done),fr=Object.assign({},st.free);
+      if(c==='cf'||c==='rest'){cf[D]=c;RUNS.forEach(r=>{if(!done[r.id]&&p[r.id]===D)p[r.id]=null})}
+      else{RUNS.forEach(r=>{if(r.id!==id&&!done[r.id]&&p[r.id]===D)p[r.id]=null});p[id]=D;dn[id]=true;delete cf[D];if(CFD.indexOf(D)>=0)fr[D]=D;lead=(c==='bike'?'Bici suave':byId(id).w)+' apuntado el '+DAYS[D].toLowerCase()+'.'}
+      const keep=done;done=dn;res=solve(p,cf,fr,null);done=keep;
+      const ch=diff(old,res.pos,id);
+      if(dry)return {ch:ch.length?ch:[]};
+      done=dn;store('ulia-done'+SFX,done);
+      if(c!=='cf'&&c!=='rest'){const n=notes[id]||(notes[id]={mol:'no'});n.dia=DAYS[D];store('ulia-notes'+SFX,notes)}
+      st.pos=res.pos;st.cf=res.cf;st.free=res.free;
+      if(BIKE&&id===BIKE.id){if(c==='bike')st.bike[BIKE.id]=true;else delete st.bike[BIKE.id]}
+      saveSt();
+      return {msg:(lead||'Apuntado.')+(ch.length?' '+joinTxt(ch)+'.':'')};
+    }
+    res=solve(st.pos,st.cf,st.free,id,D);
+    const ch=cfTxt(res,D).concat(diff(old,res.pos,id));
+    if(dry)return {ch:ch};
+    st.pos=res.pos;st.cf=res.cf;st.free=res.free;
+    if(BIKE&&!done[BIKE.id]){if(c==='bike')st.bike[BIKE.id]=true;else if(id===BIKE.id||st.pos[BIKE.id]!==D)delete st.bike[BIKE.id]}
+    st.mine[D]=true;saveSt();
+    return {msg:'Hecho. '+(ch.length?joinTxt(ch)+'.':'El resto de la semana no cambia.')};
+  }
+  $('p-reset').addEventListener('click',()=>{
+    const p=Object.assign({},BASE);RUNS.forEach(r=>{if(done[r.id])p[r.id]=st.pos[r.id]});
+    const old=st.pos;
+    const res=solve(p,{},{},null);
+    st.pos=res.pos;st.cf={};st.free={};st.mine={};RUNS.forEach(r=>{if(!done[r.id])delete st.bike[r.id]});saveSt();
+    closePick();render();
+    const ch=diff(old,st.pos);
+    showToast('Vuelves al plan de Iker.'+(ch.length?' '+joinTxt(ch)+'.':''));
+  });
+  $('p-x').addEventListener('click',closePick);
+  $('ov').addEventListener('click',e=>{if(e.target===$('ov'))closePick()});
+
+  // ===== Detalle del entreno =====
+  const msg=(s,n)=>{
+    const L=['🏃‍♀️ '+s.w+' ('+s.x+') ✅'];
+    L.push('📅 Día: '+(n.dia||DAYS[st.pos[s.id]]||''));
+    if(n.sens)L.push('💪 Sensaciones: '+n.sens+'/10');
+    L.push('🦵 Molestias: '+(n.mol==='si'?('Sí'+(n.molt?' – '+n.molt:'')):'No'));
+    if(n.com)L.push('💬 '+n.com);
+    return L.join(String.fromCharCode(10));
+  };
+  let open=null;
+  const show=id=>{
+    const s=V(byId(id));if(!s)return;open=s;
+    const d=st.pos[s.id];
+    const n=notes[s.id]||(notes[s.id]={mol:'no'});
+    if(!n.dia)n.dia=DAYS[d!=null&&d<=T?d:Math.min(Math.max(T,0),6)];
+    $('d-when').textContent=(d==null?'No entra esta semana':DAYS[d]+(d===ti?' · hoy':''))+(s.ic==='b'?' · en vez del rodaje':'')+(d!=null&&!done[s.id]&&effCF(d)?' · ese día también hay CrossFit: que sea suave':'')+(done[s.id]?' · hecho':(moved(s)&&d!=null?' · movido':''));
+    $('d-title').textContent=s.w;
+    $('d-chips').innerHTML='<span>'+esc(s.time)+'</span><span>'+esc(s.km)+'</span><span>'+esc(s.where)+'</span>';
+    $('d-body').innerHTML=
+      '<div><h3>Así es el entreno</h3><div class="sbar">'+s.bar.map(b=>'<i class="s-'+b[1]+'" style="flex:'+b[0]+'"></i>').join('')+'</div><div><span>0\'</span><span>'+esc(s.time)+'</span></div></div>'+
+      '<div class="stp">'+s.steps.map(x=>'<div><span class="c c-'+x[3]+'"></span><span class="tx"><b>'+esc(x[0])+'</b><br><span>'+esc(x[1])+'</span></span><span class="mn">'+esc(x[2])+'</span></div>').join('')+'</div>'+
+      '<div class="eff"><div><b>Esfuerzo</b><span class="o">'+s.eff+'/10</span></div><div class="m"><i style="width:'+(s.eff*10)+'%"></i></div><p>'+esc(s.feel)+'</p></div>'+
+      (d!=null?'<button class="chg" data-chday="'+d+'">'+SWAP+(isPast(d)?'El '+DAYS[d].toLowerCase()+' hice otra cosa':'Cambiar lo del '+DAYS[d].toLowerCase())+'</button>':'')+
+      '<details class="mini"><summary>Dónde y cuándo</summary><p>'+esc(s.terr)+'. '+esc(s.move)+'</p></details>'+
+      (s.alt?'<div class="bk">'+(s.altT?ICON.e:ICON.b)+'<span><b>'+esc(s.altT||'¿Prefieres bici?')+'</b><br>'+esc(s.alt)+'</span></div>':'')+
+      '<details class="form"'+(done[s.id]?' open':'')+'><summary>He terminado: ¿cómo ha ido?</summary><div class="in">'+
+        '<label for="f-dia">Día que lo has hecho</label><select id="f-dia">'+DAYS.map(x=>'<option'+(x===n.dia?' selected':'')+'>'+x+'</option>').join('')+'</select>'+
+        '<label>Sensaciones <span class="note">(1 muy fácil · 10 a tope)</span></label><div class="sens" id="f-sens">'+[1,2,3,4,5,6,7,8,9,10].map(v=>'<button type="button" data-v="'+v+'"'+(String(n.sens)===String(v)?' class="on"':'')+'>'+v+'</button>').join('')+'</div>'+
+        '<label>Capturas del Garmin</label><label class="pk" for="f-pics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg>Añadir capturas</label><input id="f-pics" type="file" accept="image/*" multiple hidden><div class="thumbs" id="f-thumbs"></div>'+
+        '<label>¿Alguna molestia?</label><div class="yn" id="f-mol"><button type="button" data-v="no"'+(n.mol!=='si'?' class="on"':'')+'>No</button><button type="button" data-v="si"'+(n.mol==='si'?' class="on"':'')+'>Sí</button></div>'+
+        '<input id="f-molt" type="text" placeholder="¿Dónde y cómo?" value="'+esc(n.molt||'')+'"'+(n.mol==='si'?'':' hidden')+'>'+
+        '<label for="f-com">Comentarios</label><textarea id="f-com" rows="2" placeholder="Cómo te has encontrado, si has cambiado algo…">'+esc(n.com||'')+'</textarea>'+
+        '<p class="warn" id="f-warn" hidden>Marca al menos las sensaciones antes de compartir.</p>'+
+        '<div class="acts"><button class="donebtn'+(done[s.id]?' is':'')+'" id="donebtn" type="button">'+(done[s.id]?'✓ Hecho':'Marcar como hecho')+'</button>'+
+        '<button class="wabtn" id="wabtn" type="button">'+WA+'Compartir con el señor Iker</button></div>'+
+        '<p class="note" id="f-how" style="text-align:center;margin-top:10px"></p></div></details>';
+    $('sheet').classList.add('on');$('sheet').scrollTop=0;
+    const upd=()=>store('ulia-notes'+SFX,notes);
+    let pics=[];
+    const drawPics=()=>{
+      $('f-thumbs').innerHTML=pics.map((f,i)=>'<div class="th"><img alt="Captura '+(i+1)+'" src="'+URL.createObjectURL(f)+'"><button type="button" data-i="'+i+'" aria-label="Quitar captura">×</button></div>').join('');
+      $('f-how').textContent=pics.length?'Elige WhatsApp y el chat de Iker: le llega tu resumen con '+(pics.length===1?'la captura':'las '+pics.length+' capturas')+'.':'Elige WhatsApp y el chat de Iker. Si no añades capturas, mándaselas luego.';
+    };
+    drawPics();
+    $('f-pics').addEventListener('change',e=>{pics=pics.concat([...e.target.files]);e.target.value='';drawPics()});
+    $('f-thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pics.splice(+b.dataset.i,1);drawPics()});
+    $('f-dia').addEventListener('change',e=>{n.dia=e.target.value;upd();if(done[s.id])setDone(true)});
+    $('f-com').addEventListener('input',e=>{n.com=e.target.value.trim();upd()});
+    $('f-molt').addEventListener('input',e=>{n.molt=e.target.value.trim();upd()});
+    $('f-sens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;n.sens=b.dataset.v;[...$('f-sens').children].forEach(x=>x.classList.toggle('on',x===b));$('f-warn').hidden=true;upd()});
+    $('f-mol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;n.mol=b.dataset.v;[...$('f-mol').children].forEach(x=>x.classList.toggle('on',x===b));$('f-molt').hidden=n.mol!=='si';upd()});
+    // Al marcar como hecho, el entreno se queda en el día que lo hizo y el resto se recoloca
+    const setDone=v=>{
+      done[s.id]=v;store('ulia-done'+SFX,done);
+      let ch=[];
+      if(v){
+        const di=DAYS.indexOf(n.dia);
+        const p=Object.assign({},st.pos);
+        RUNS.forEach(r=>{if(r.id!==s.id&&!done[r.id]&&p[r.id]===di)p[r.id]=null});
+        p[s.id]=di;
+        const old=st.pos;
+        const res=solve(p,st.cf,st.free,null);
+        st.pos=res.pos;st.cf=res.cf;st.free=res.free;
+        if(st.cf[di])delete st.cf[di];
+        ch=diff(old,st.pos);
+        saveSt();
+      }
+      render();
+      $('donebtn').classList.toggle('is',v);$('donebtn').textContent=v?'✓ Hecho':'Marcar como hecho';
+      showToast(ch.length?joinTxt(ch)+'.':'');
+    };
+    $('donebtn').addEventListener('click',()=>setDone(!done[s.id]));
+    const markDone=()=>{if(!done[s.id])setDone(true)};
+    $('wabtn').addEventListener('click',async()=>{
+      if(!n.sens){$('f-warn').hidden=false;$('f-sens').scrollIntoView({block:'center',behavior:'smooth'});return}
+      const text=msg(s,n);
+      if(pics.length&&navigator.canShare&&navigator.canShare({files:pics})){
+        try{await navigator.clipboard.writeText(text)}catch(e){}
+        try{await navigator.share({files:pics,text});markDone()}
+        catch(e){if(e&&e.name!=='AbortError'){location.href='https://wa.me/?text='+encodeURIComponent(text);markDone()}}
+        return;
+      }
+      markDone();
+      location.href='https://wa.me/?text='+encodeURIComponent(text+(pics.length?'\n\n📎 Ahora te mando las capturas del Garmin':''));
+    });
+  };
+  const close=()=>{$('sheet').classList.remove('on');open=null};
+
+  document.addEventListener('click',e=>{
+    const o=e.target.closest('[data-open]');if(o){show(o.dataset.open);return}
+    if(e.target.closest('[data-choose]')){openPick(T);return}
+    const cd=e.target.closest('[data-chday]');if(cd){close();openPick(+cd.dataset.chday);return}
+    const dd=e.target.closest('[data-day]');if(dd){openPick(+dd.dataset.day);return}
+    const r=e.target.closest('.row[data-id],.sd[data-id]');if(r)show(r.dataset.id);
+  });
+  $('back').addEventListener('click',close);
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('ov').classList.contains('on'))closePick();else if(open)close()});
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').then(reg=>reg.update()).catch(()=>{});
     let reloaded=false;

@@ -502,7 +502,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     const r=after?null:todayRun();
     const nx=after?null:nextRun();
     const nextTxt=nx?'<p class="next">Próximo: <b>'+esc(V(nx).w)+'</b>, el '+DAYS[st.pos[nx.id]].toLowerCase()+'</p>':'';
-    const lab0=before?'Lunes, primer día':'Propuesta para hoy';
+    const lab0=before?'Lunes, primer día':'Hoy '+(DAYS[T]||'').toLowerCase()+' · propuesta';
     if(before){
       const f=RUNS.slice().sort((a,b)=>st.pos[a.id]-st.pos[b.id])[0];
       el.innerHTML='<div class="lab"><span>Empiezas el lunes</span><small>'+(-ti===1?'mañana':'en '+(-ti)+' días')+'</small></div>'+
@@ -514,12 +514,12 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
       el.innerHTML='<div class="lab">Semana terminada</div><div class="big">¡Buen trabajo!</div><div class="sub">En cuanto Iker prepare la semana que viene, aparecerá aquí.</div>';
     }else if(r&&done[r.id]){
       el.classList.add('isdone');
-      el.innerHTML='<div class="lab"><span>Hecho hoy</span><small>¡bien!</small></div><div class="big">'+esc(V(r).w)+'</div><div class="sub">'+esc(V(r).x)+'</div>'+
+      el.innerHTML='<div class="lab"><span>Hoy '+DAYS[T].toLowerCase()+' · hecho</span><small>¡bien!</small></div><div class="big">'+esc(V(r).w)+'</div><div class="sub">'+esc(V(r).x)+'</div>'+
         '<div class="two" style="grid-template-columns:1fr"><button class="bmain" style="background:var(--ok)" data-open="'+r.id+'">Ver y compartir con Iker</button></div>'+nextTxt;
     }else if(r){
       const mine=st.mine[T];
       if(mine)el.classList.add('mine');
-      el.innerHTML='<div class="lab"><span>'+(mine?'Hoy haces':lab0)+'</span><small>'+(mine?'elegido por ti':'puedes cambiarla')+'</small></div>'+
+      el.innerHTML='<div class="lab"><span>'+(mine?'Hoy '+DAYS[T].toLowerCase()+' haces':lab0)+'</span><small>'+(mine?'elegido por ti':'puedes cambiarla')+'</small></div>'+
         '<div class="big">'+esc(V(r).w)+'</div><div class="sub">'+esc(V(r).x)+'</div>'+
         '<div class="chips"><span>'+esc(V(r).time)+'</span><span>'+esc(V(r).km)+'</span><span>'+esc(V(r).where)+'</span></div>'+
         (r.bike&&!st.bike[r.id]?'<p class="next" style="margin:12px 0 0">¿Hoy mejor bici? También vale: toca <b>Hoy prefiero otro</b>.</p>':'')+
@@ -527,7 +527,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     }else{
       const mine=st.cf[T]!=null;
       const w=dayLabel(T);
-      el.innerHTML='<div class="lab"><span>'+(mine?'Hoy haces':lab0)+'</span><small>'+(mine?'elegido por ti':'hoy no corres')+'</small></div>'+
+      el.innerHTML='<div class="lab"><span>'+(mine?'Hoy '+DAYS[T].toLowerCase()+' haces':lab0)+'</span><small>'+(mine?'elegido por ti':'hoy no corres')+'</small></div>'+
         '<div class="big">'+esc(w)+'</div>'+nextTxt+
         '<div class="two">'+(nx?'<button class="bmain" data-open="'+nx.id+'">Ver el próximo</button>':'<span></span>')+'<button class="bghost" data-choose>Hoy prefiero correr</button></div>';
     }

@@ -84,6 +84,15 @@ main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 2
 .why{background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:8px}
 .why[hidden]{display:none}
 .rnote{font-size:13px;color:var(--mut);margin:8px 0 0}
+/* las reglas, bien destacadas */
+.gold{background:linear-gradient(135deg,#ffc83d 0%,#ff9a2e 55%,#ff6a2b 100%);border-radius:22px;padding:16px 16px 14px;box-shadow:0 6px 18px rgba(255,106,43,.28)}
+.gold .sh h2{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:var(--ink)}
+.gold .sh h2 svg{width:24px;height:24px;color:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.15))}
+.gold .sh span{color:#5a2a00;font-weight:600}
+.gold .rules{margin:0 -16px;padding:2px 16px 6px}
+.gold .rule{box-shadow:0 2px 6px rgba(90,42,0,.15)}
+.gold .rule.on{border-color:var(--ink)}
+.gold .rnote{color:#4a2300;font-weight:500}
 /* semana */
 .list{background:var(--card);border-radius:18px;padding:4px 14px}
 .row{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border:0;border-bottom:1px solid #e8ecee;background:none;text-align:left}
@@ -242,8 +251,8 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
 
   <section class="today" id="today"></section>
 
-  <section>
-    <div class="sh"><h2>Las 4 reglas de oro</h2><span>desliza ›</span></div>
+  <section class="gold">
+    <div class="sh"><h2><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>Las 4 reglas de oro</h2><span>desliza ›</span></div>
     <div class="rules" id="rules"></div>
     <p class="why" id="why" hidden></p>
     <p class="rnote">Los días no son fijos: muévelos según tu turno de trabajo. Si cambias el entreno de hoy, la app recoloca el resto cumpliendo estas reglas.</p>

@@ -108,7 +108,7 @@ a.row{color:inherit;text-decoration:none}
 .nextwk .list{background:#e9eef0}
 .nextwk .row{border-bottom-color:#dde4e7}
 .nx-tip{margin:-2px 0 8px;font-size:13px;color:var(--mut)}
-.row.nx{cursor:pointer;touch-action:manipulation;position:relative;padding-left:6px;padding-right:2px;transition:background .15s}
+.row.nx{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative;padding-left:6px;padding-right:2px;transition:background .15s}
 .row.nx .grip{flex:none;display:flex;padding:8px 4px 8px 10px;color:#8e9ca3;cursor:grab;touch-action:none}
 .row.nx .grip svg{width:22px;height:22px}
 .row.nx.sel,.row.nx.over,.row.nx.drag{border-radius:12px}
@@ -286,7 +286,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
 
   <section class="nextwk" id="nextwk" hidden>
     <div class="sh"><h2>La semana que viene</h2><span id="nx-lab"></span></div>
-    <p class="nx-tip">Arrastra <b>≡</b> o toca dos días para cambiarlos. La app no te deja romper las reglas de oro.</p>
+    <p class="nx-tip">Toca un entreno para verlo. Para cambiarlo de día, mantenlo pulsado y arrástralo encima de otro día.</p>
     <div class="list" id="nx-list"></div>
     <p class="nx-msg" id="nx-msg" role="status" hidden></p>
   </section>
@@ -690,11 +690,11 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     if(m>0&&slots[m-1]==='cf')return{warn:'Hecho. Si puedes, que el CrossFit de la víspera de la tirada sea suave.'};
     return{};
   };
-  let nxSel=null,nxTimer=0;
+  let nxTimer=0;
   const nxMsg=(t,c)=>{const el=$('nx-msg');el.textContent=t;el.className='nx-msg '+c;el.hidden=false;clearTimeout(nxTimer);nxTimer=setTimeout(()=>{el.hidden=true},c==='ok'?2500:6000)};
   const nxSwap=(a,b)=>{
     const sl=nxSlots();[sl[a],sl[b]]=[sl[b],sl[a]];
-    const c=nxCheck(sl);nxSel=null;
+    const c=nxCheck(sl);
     if(c.bad){renderNext();nxMsg(c.bad,'bad');[a,b].forEach(i=>{const r=$('nx-list').children[i];if(r){r.classList.add('no');setTimeout(()=>r.classList.remove('no'),500)}});return}
     nxSave(sl);renderNext();
     nxMsg(c.warn||'Hecho: cambiados el '+DAYS[a].toLowerCase()+' y el '+DAYS[b].toLowerCase()+'.',c.warn?'warn':'ok');
@@ -708,36 +708,67 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     $('nx-list').innerHTML=nxSlots().map((x,i)=>{
       let d=nDay(x);if(d&&d.bike&&bk[x])d=Object.assign({},d,d.bike);
       const w=d?d.w:x==='cf'?'CrossFit':'Descanso o bici suave';
-      return '<div class="row nx'+(d?'':' off')+(nxSel===i?' sel':'')+'" data-i="'+i+'"><span class="dn">'+DAYS[i]+'</span><span class="nm">'+esc(w)+'</span><span class="du">'+(d?esc(d.dur):'')+'</span><span class="grip" aria-label="Arrastrar">'+GRIP+'</span></div>';
+      return '<div class="row nx'+(d?'':' off')+'" data-i="'+i+'"><span class="dn">'+DAYS[i]+'</span><span class="nm">'+esc(w)+'</span><span class="du">'+(d?esc(d.dur):'')+'</span><span class="grip" aria-label="Arrastrar">'+GRIP+'</span></div>';
     }).join('');
     box.hidden=false;
   };
+  // Detalle de un entreno de la semana que viene (solo para verlo)
+  const showNext=i=>{
+    const sl=nxSlots();let x=nDay(sl[i]);if(!x)return;
+    const bk=(load(NK,null)||{}).bike||{};if(x.bike&&bk[x.id])x=Object.assign({},x,x.bike);
+    open=null;
+    $('d-when').textContent=DAYS[i]+' de la semana que viene';
+    $('d-title').textContent=x.w;
+    $('d-chips').innerHTML='<span>'+esc(x.time)+'</span><span>'+esc(x.km)+'</span><span>'+esc(x.where)+'</span>';
+    $('d-body').innerHTML=
+      '<div><h3>Así es el entreno</h3><div class="sbar">'+x.bar.map(b=>'<i class="s-'+b[1]+'" style="flex:'+b[0]+'"></i>').join('')+'</div><div><span>0\'</span><span>'+esc(x.time)+'</span></div></div>'+
+      '<div class="stp">'+x.steps.map(t=>'<div><span class="c c-'+t[3]+'"></span><span class="tx"><b>'+esc(t[0])+'</b><br><span>'+esc(t[1])+'</span></span><span class="mn">'+esc(t[2])+'</span></div>').join('')+'</div>'+
+      '<div class="eff"><div><b>Esfuerzo</b><span class="o">'+x.eff+'/10</span></div><div class="m"><i style="width:'+(x.eff*10)+'%"></i></div><p>'+esc(x.feel)+'</p></div>'+
+      '<details class="mini"><summary>Dónde y cuándo</summary><p>'+esc(x.terr)+'. '+esc(x.move)+'</p></details>'+
+      (x.alt?'<div class="bk">'+(x.altT?ICON.e:ICON.b)+'<span><b>'+esc(x.altT||'¿Prefieres bici?')+'</b><br>'+esc(x.alt)+'</span></div>':'')+
+      '<p class="note" style="text-align:center">Para cambiarlo de día, vuelve y arrástralo en la lista.</p>';
+    $('sheet').classList.add('on');$('sheet').scrollTop=0;
+  };
   if(NXT){
-    const L=$('nx-list');let dr=null;
-    L.addEventListener('pointerdown',e=>{
-      const g=e.target.closest('.grip');if(!g)return;
-      const row=g.closest('.row');e.preventDefault();
-      try{g.setPointerCapture(e.pointerId)}catch(_){}
-      dr={row,from:+row.dataset.i,to:+row.dataset.i,y0:e.clientY};row.classList.add('drag');
-    });
-    L.addEventListener('pointermove',e=>{
-      if(!dr)return;
-      dr.row.style.transform='translateY('+(e.clientY-dr.y0)+'px)';
+    const L=$('nx-list');let dr=null,cand=null,lp=0,justDragged=false;
+    const startDrag=(row,y)=>{dr={row,from:+row.dataset.i,to:+row.dataset.i,y0:y};row.classList.add('drag');if(navigator.vibrate)navigator.vibrate(15)};
+    const moveDrag=y=>{
+      dr.row.style.transform='translateY('+(y-dr.y0)+'px)';
       let to=dr.from;
-      [...L.children].forEach((r,i)=>{if(r===dr.row)return;const b=r.getBoundingClientRect();if(e.clientY>=b.top&&e.clientY<b.bottom)to=i});
+      [...L.children].forEach((r,i)=>{if(r===dr.row)return;const b=r.getBoundingClientRect();if(y>=b.top&&y<b.bottom)to=i});
       [...L.children].forEach((r,i)=>r.classList.toggle('over',i===to&&to!==dr.from));
       dr.to=to;
-    });
-    const end=()=>{if(!dr)return;const a=dr.from,b=dr.to;dr=null;if(a!==b)nxSwap(a,b);else renderNext()};
-    L.addEventListener('pointerup',end);
-    L.addEventListener('pointercancel',()=>{dr=null;renderNext()});
-    L.addEventListener('click',e=>{
-      if(e.target.closest('.grip'))return;
+    };
+    L.addEventListener('pointerdown',e=>{
       const row=e.target.closest('.row');if(!row)return;
-      const i=+row.dataset.i;
-      if(nxSel===null){nxSel=i;renderNext();nxMsg('Ahora toca el día con el que lo quieres cambiar.','ok');return}
-      if(nxSel===i){nxSel=null;renderNext();$('nx-msg').hidden=true;return}
-      nxSwap(nxSel,i);
+      cand={row,x:e.clientX,y:e.clientY,id:e.pointerId,mouse:e.pointerType==='mouse'};
+      if(e.target.closest('.grip')){e.preventDefault();startDrag(row,e.clientY)}
+      else if(!cand.mouse){clearTimeout(lp);lp=setTimeout(()=>{if(cand)startDrag(cand.row,cand.y)},300)}   // en el móvil: mantener pulsado
+      try{row.setPointerCapture(e.pointerId)}catch(_){}
+    });
+    L.addEventListener('pointermove',e=>{
+      if(dr){e.preventDefault();moveDrag(e.clientY);return}
+      if(!cand)return;
+      const far=Math.abs(e.clientY-cand.y)>8||Math.abs(e.clientX-cand.x)>8;
+      if(!far)return;
+      if(cand.mouse)startDrag(cand.row,cand.y),moveDrag(e.clientY);   // con ratón, arrastrar sin esperar
+      else{clearTimeout(lp);cand=null}                                // en el móvil, si se mueve antes de tiempo es que quiere desplazar la página
+    });
+    const end=()=>{
+      clearTimeout(lp);cand=null;
+      if(!dr)return;
+      const a=dr.from,b=dr.to;dr=null;justDragged=true;setTimeout(()=>{justDragged=false},50);
+      if(a!==b)nxSwap(a,b);else renderNext();
+    };
+    L.addEventListener('pointerup',end);
+    L.addEventListener('pointercancel',()=>{clearTimeout(lp);cand=null;if(dr){dr=null;renderNext()}});
+    // mientras se arrastra, que no se mueva la página
+    L.addEventListener('touchmove',e=>{if(dr)e.preventDefault()},{passive:false});
+    L.addEventListener('contextmenu',e=>e.preventDefault());
+    L.addEventListener('click',e=>{
+      if(justDragged)return;
+      const row=e.target.closest('.row');if(!row)return;
+      showNext(+row.dataset.i);
     });
   }
 

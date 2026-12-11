@@ -104,6 +104,12 @@ main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 2
 .row .tg{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
 .tg.mv{background:#fde9dc;color:var(--warm)}.tg.hy{background:var(--ink);color:#fff}.tg.ok{background:var(--okb);color:var(--okf)}
 .row .ar{color:#9aa7ad;font-size:20px;line-height:1}
+a.row{color:inherit;text-decoration:none}
+.nextwk .list{background:#e9eef0}
+.nextwk .row{border-bottom-color:#dde4e7}
+.nx-go{display:block;margin-top:10px;padding:13px;border-radius:14px;background:var(--ink);color:#fff;text-align:center;font-weight:600;text-decoration:none}
+.nextbar{display:flex;flex-direction:column;gap:6px;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;font-size:14px}
+.nextbar a{color:#ffc83d;font-weight:700;text-decoration:none}
 .drop{font-size:14px;color:var(--warm);padding:10px 0 12px}
 .prog{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--mut)}
 .prog .bar{flex:1;height:8px;border-radius:4px;background:#dfe5e7;overflow:hidden}
@@ -246,6 +252,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   <div class="strip" id="strip"></div>
   <div class="wkline"><span id="wkname"></span><span id="wkkm"></span></div>
 
+  <div class="nextbar" id="nextbar" hidden></div>
   <div class="testbar" id="testbar" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
@@ -259,9 +266,15 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   </section>
 
   <section>
-    <div class="sh"><h2>Tu semana</h2><span id="progtxt"></span></div>
+    <div class="sh"><h2 id="wk-h">Tu semana</h2><span id="progtxt"></span></div>
     <div class="list" id="list"></div>
     <div class="prog"><div class="bar"><i id="progbar" style="width:0"></i></div></div>
+  </section>
+
+  <section class="nextwk" id="nextwk" hidden>
+    <div class="sh"><h2>La semana que viene</h2><span id="nx-lab"></span></div>
+    <div class="list" id="nx-list"></div>
+    <a class="nx-go" id="nx-go" href="#">Organizar la semana que viene ›</a>
   </section>
 
   <section class="accs">
@@ -299,7 +312,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     </details>
   </section>
 
-  <p class="note">Plan de Iker · actualizado el 6 de diciembre de 2026</p>
+  <p class="note">Plan de Iker · actualizado el 11 de diciembre de 2026</p>
 </main>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="d-title">
@@ -329,7 +342,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
 <script>
 {
   // ===== Datos de la semana: cada semana se cambia solo esto =====
-  const WEEK = {
+  const WEEKS = [{
     n:1, start:[2026,11,7], label:'Semana 1 · 7–13 dic', km:'~40–42 km',
     days:[
       {w:'CrossFit'},
@@ -364,7 +377,42 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
         move:'Te la propongo el fin de semana, pero si lo necesitas puedes moverla.'},
       {w:'Descanso o bici suave'}
     ]
-  };
+  },{
+    n:2, start:[2026,11,14], label:'Semana 2 · 14–20 dic', km:'~44–46 km',
+    days:[
+      {w:'CrossFit'},
+      {id:'w2-umbral', k:'q', w:'Umbral', art:'El umbral', x:"3 × 12' a 4:55", dur:"~65'",
+        km:'~12 km', time:"~65'", where:'Llano', terr:'Llano, puede ser asfalto',
+        bar:[[15,'e'],[12,'q'],[2,'e'],[12,'q'],[2,'e'],[12,'q'],[10,'e']],
+        steps:[['Calentamiento','Suave a 5:40–6:10/km',"15'",'e'],["3 series de 12'","A 4:55/km las tres · 2' trotando entre ellas","40'",'q'],['Vuelta a la calma','Suave de verdad, hasta el final',"10'",'e']],
+        eff:7, feel:'Las tres series al mismo ritmo. La primera te parecerá lenta: es lo que toca. Acaba sintiendo que podrías hacer otra.',
+        altT:'¿Muy cansada?', alt:'Cámbialo por rodaje suave o bici suave (regla 4). Desde "Hoy prefiero otro".',
+        move:'Mejor entre martes y jueves. Nunca el día antes de la tirada ni el día después de un CrossFit fuerte.'},
+      {id:'w2-rodaje', k:'e', w:'Rodaje suave', art:'El rodaje suave', x:"55–60' a 5:40–6:10", dur:"55–60'",
+        km:'~10 km', time:"55–60'", where:'Asfalto', terr:'Asfalto, sin apretar nunca',
+        bar:[[57,'e']],
+        steps:[['Todo seguido','A 5:40–6:10/km, a ritmo de poder hablar',"55–60'",'e']],
+        eff:3, feel:'Suave de verdad: si el reloj marca menos de 5:40, frena.', alt:'Puedes hacerlo en bici: 1h15 suave. Elige "Hoy prefiero otro" y luego "Bici suave".',
+        bike:{w:'Bici suave', art:'La bici suave', x:"1h15 en bici, suave", dur:'1h15', time:'1h15', km:'Bici', where:'Sin impacto', terr:'Bici, por llano o con poca cuesta',
+          bar:[[75,'e']], steps:[['Todo seguido','Pedaleo suave, a ritmo de poder hablar','1h15','e']], eff:3,
+          feel:'Suave de principio a fin, y que no se alargue mucho más de 1h15.', alt:null, ic:'b'},
+        move:'Va bien el día después del umbral, para soltar piernas.'},
+      {w:'CrossFit'},
+      {id:'w2-prog', k:'p', w:'Rodaje + progresivos', art:'El rodaje con progresivos', x:"45' + 8 × 100 m", dur:"~58'",
+        km:'~8,5 km', time:"~58'", where:'Asfalto', terr:'Asfalto; los progresivos en un tramo llano',
+        bar:[[45,'e'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w']],
+        steps:[['Rodaje','Suave a 5:40–6:10/km',"45'",'e'],['8 progresivos de 100 m','De suave a rápido pero relajada · vuelta trotando',"~10'",'q']],
+        eff:4, feel:'El rodaje, suave de verdad; los progresivos, rápidos pero sin apretar los dientes.', alt:"Mejor correr, pero si un día no puedes, 45'–1h de bici suave.",
+        move:'Cualquier día entre semana que te encaje.'},
+      {id:'w2-tirada', k:'m', w:'Tirada de monte', art:'La tirada', x:'1h30–1h40 · 600–800 m de desnivel', dur:'1h30–1h40',
+        km:'~13–14 km', time:'1h30–1h40', where:'Monte', terr:'Monte',
+        bar:[[95,'m']],
+        steps:[['Todo el recorrido','Suave, con 600–800 m de desnivel','1h30–1h40','m'],['Subidas','Como salgan, andando si hace falta','','m'],['Bajadas','Sueltas pero sin ir a tope','','m']],
+        eff:5, feel:'Suave de principio a fin. No es una carrera: en el monte manda la sensación.',
+        move:'Te la propongo el fin de semana, pero si lo necesitas puedes moverla.'},
+      {w:'Descanso o bici suave'}
+    ]
+  }];
   const LADDER=[100,108,115,88,110,118,125,112,85,55],PH=[1,1,1,1,2,2,2,2,3,4];
   const RULES=[
     ['Umbral y tirada, nunca seguidos','Son los dos entrenos más exigentes de la semana. Entre uno y otro, al menos un día de rodaje, CrossFit suave o descanso.'],
@@ -390,18 +438,27 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   const WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
 
   // ===== Fechas =====
-  const START=new Date(WEEK.start[0],WEEK.start[1],WEEK.start[2]);
-  const qd=new URLSearchParams(location.search).get('hoy');
+  const qs=new URLSearchParams(location.search);
+  const qd=qs.get('hoy');
   const TEST=!!(qd&&/^\d{4}-\d{2}-\d{2}$/.test(qd));
   const SFX=TEST?'-prueba':'';            // en modo prueba se guarda aparte: no ensucia lo de verdad
   const now=TEST?new Date(qd+'T12:00:00'):new Date();
   const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  // La semana que toca sale sola por la fecha; la siguiente se puede ver y organizar antes de que empiece
+  const wStart=w=>new Date(w.start[0],w.start[1],w.start[2]);
+  let CI=0;WEEKS.forEach((w,i)=>{if(wStart(w)<=today)CI=i});
+  const NXT=WEEKS[CI+1]||null;
+  const VIEWNEXT=!!(NXT&&qs.get('semana')===String(NXT.n));
+  const WEEK=VIEWNEXT?NXT:WEEKS[CI];
+  const START=wStart(WEEK);
+  const url=o=>{const u=new URLSearchParams();if(TEST)u.set('hoy',qd);if(o)u.set('semana',o);const t=u.toString();return location.pathname+(t?'?'+t:'')};
   const ti=Math.round((today-START)/864e5);
   const before=ti<0, after=ti>6;
   const T=before?0:(after?7:ti);             // el "hoy" con el que se organiza la semana
   const left=Math.round((new Date(2027,1,14)-today)/864e5);
   $('left').textContent=left>0?left:(left===0?'¡Hoy!':'0');
   $('hdate').textContent=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][today.getDay()]+', '+today.getDate()+' de '+MON[today.getMonth()];
+  if(VIEWNEXT){$('nextbar').innerHTML='<a href="'+url()+'">‹ Volver a esta semana</a><span>Estás viendo <b>la semana que viene</b>. Toca un día para organizarla; lo que cambies se guarda.</span>';$('nextbar').hidden=false;$('wk-h').textContent='La semana que viene'}
   if(TEST){$('testbar').innerHTML='<b>Modo prueba:</b> la app hace como si hoy fuera '+$('hdate').textContent.toLowerCase()+'. Lo que toques aquí no cuenta. <a href="'+location.pathname+'">Salir</a>';$('testbar').hidden=false}
   $('wkname').textContent=WEEK.label;$('wkkm').textContent=WEEK.km;
   const cur=Math.floor((today-new Date(2026,11,7))/864e5/7)+1;
@@ -541,7 +598,8 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
         '<div class="big">'+esc(V(f).w)+'</div><div class="sub">Tu primer entreno de carrera, el '+DAYS[st.pos[f.id]].toLowerCase()+'</div>'+
         '<div class="chips"><span>'+esc(V(f).time)+'</span><span>'+esc(V(f).km)+'</span><span>'+esc(V(f).where)+'</span></div>'+
         '<div class="two" style="grid-template-columns:1fr"><button class="bmain" data-open="'+f.id+'">Ver el entreno</button></div>'+
-        '<p class="next">Cada día te saldrá aquí lo que toca, con el botón <b>Hoy prefiero otro</b> por si quieres cambiarlo.</p>';
+        (VIEWNEXT?'<p class="next">¿Ya sabes tus turnos? Toca cualquier día de la lista para cambiarlo: la semana se recoloca sola cumpliendo las reglas.</p>'
+                 :'<p class="next">Cada día te saldrá aquí lo que toca, con el botón <b>Hoy prefiero otro</b> por si quieres cambiarlo.</p>');
     }else if(after){
       el.innerHTML='<div class="lab">Semana terminada</div><div class="big">¡Buen trabajo!</div><div class="sub">En cuanto Iker prepare la semana que viene, aparecerá aquí.</div>';
     }else if(r&&done[r.id]){
@@ -576,6 +634,25 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     const n=RUNS.filter(r=>done[r.id]).length;
     $('progbar').style.width=(n/RUNS.length*100)+'%';
     $('progtxt').textContent=n+' de '+RUNS.length+' hechos';
+    renderNext();
+  };
+  // Resumen de la semana que viene (con lo que ella ya haya organizado)
+  const renderNext=()=>{
+    const box=$('nextwk');
+    if(!NXT||VIEWNEXT){box.hidden=true;return}
+    const s=load('ulia-w'+NXT.n+SFX,null)||{};
+    const pos=s.pos||{},cf=s.cf||{},free=s.free||{},bk=s.bike||{};
+    const runs=NXT.days.map((d,i)=>d.id?Object.assign({day:i},d):null).filter(Boolean);
+    if(!s.pos)runs.forEach(r=>pos[r.id]=r.day);
+    $('nx-lab').textContent=NXT.label.replace(/^Semana \d+ · /,'')+' · '+NXT.km;
+    $('nx-list').innerHTML=NXT.days.map((d,i)=>{
+      const r=runs.find(x=>pos[x.id]===i);
+      const v=r&&r.bike&&bk[r.id]?Object.assign({},r,r.bike):r;
+      const w=v?v.w:cf[i]==='cf'?'CrossFit':cf[i]==='rest'?'Descanso o bici suave':free[i]!=null?'Libre':d.id?'Libre':d.w;
+      return '<a class="row'+(v?'':' off')+'" href="'+url(NXT.n)+'"><span class="dn">'+DAYS[i]+'</span><span class="nm">'+esc(w)+'</span><span class="du">'+(v?esc(v.dur):'')+'</span></a>';
+    }).join('');
+    $('nx-go').href=url(NXT.n);
+    box.hidden=false;
   };
 
   $('rules').innerHTML=RULES.map((r,i)=>'<button class="rule" data-i="'+i+'" aria-expanded="false"><b>'+(i+1)+'</b><span>'+esc(r[0])+'</span></button>').join('');

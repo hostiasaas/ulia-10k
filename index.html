@@ -107,6 +107,25 @@ main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 2
 .row .tg{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
 .tg.mv{background:#fde9dc;color:var(--warm)}.tg.hy{background:var(--ink);color:#fff}.tg.ok{background:var(--okb);color:var(--okf)}
 .row .ar{color:#9aa7ad;font-size:20px;line-height:1}
+a.row{color:inherit;text-decoration:none}
+.nextwk .list{background:#e9eef0}
+.nextwk .row{border-bottom-color:#dde4e7}
+.nx-tip{margin:-2px 0 8px;font-size:13px;color:var(--mut)}
+.row.nx{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative;padding-left:6px;padding-right:2px;transition:background .15s}
+.row.nx .grip{flex:none;display:flex;padding:8px 4px 8px 10px;color:#8e9ca3;cursor:grab;touch-action:none}
+.row.nx .grip svg{width:22px;height:22px}
+.row.nx.sel,.row.nx.over,.row.nx.drag{border-radius:12px}
+.row.nx.sel{background:#ffe2cc;box-shadow:inset 0 0 0 2px var(--or)}
+.row.nx.over{background:#ffe2cc}
+.row.nx.drag{z-index:3;background:#fff;box-shadow:0 8px 20px rgba(19,35,43,.22);transition:none}
+.row.nx.no{animation:nxno .45s}
+@keyframes nxno{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.nx-msg{margin:10px 0 0;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:600}
+.nx-msg.ok{background:var(--okb);color:var(--okf)}
+.nx-msg.warn{background:#fff1d6;color:#7a4a00}
+.nx-msg.bad{background:#ffe0dc;color:#9b1c10}
+.nextbar{display:flex;flex-direction:column;gap:6px;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;font-size:14px}
+.nextbar a{color:#ffc83d;font-weight:700;text-decoration:none}
 .drop{font-size:14px;color:var(--warm);padding:10px 0 12px}
 .prog{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--mut)}
 .prog .bar{flex:1;height:8px;border-radius:4px;background:#dfe5e7;overflow:hidden}
@@ -249,6 +268,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   <div class="strip" id="strip"></div>
   <div class="wkline"><span id="wkname"></span><span id="wkkm"></span></div>
 
+  <div class="nextbar" id="nextbar" hidden></div>
   <div class="testbar" id="testbar" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
 
@@ -262,9 +282,16 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   </section>
 
   <section>
-    <div class="sh"><h2>Tu semana</h2><span id="progtxt"></span></div>
+    <div class="sh"><h2 id="wk-h">Tu semana</h2><span id="progtxt"></span></div>
     <div class="list" id="list"></div>
     <div class="prog"><div class="bar"><i id="progbar" style="width:0"></i></div></div>
+  </section>
+
+  <section class="nextwk" id="nextwk" hidden>
+    <div class="sh"><h2>La semana que viene</h2><span id="nx-lab"></span></div>
+    <p class="nx-tip">Toca un entreno para verlo. Para cambiarlo de día, mantenlo pulsado y arrástralo encima de otro día.</p>
+    <div class="list" id="nx-list"></div>
+    <p class="nx-msg" id="nx-msg" role="status" hidden></p>
   </section>
 
   <section class="accs">
@@ -302,7 +329,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     </details>
   </section>
 
-  <p class="note">Plan de Iker · actualizado el 6 de diciembre de 2026</p>
+  <p class="note">Plan de Iker · actualizado el 11 de diciembre de 2026</p>
 </main>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="d-title">
@@ -332,7 +359,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
 <script>
 {
   // ===== Datos de la semana: cada semana se cambia solo esto =====
-  const WEEK = {
+  const WEEKS = [{
     n:1, start:[2026,11,7], label:'Semana 1 · 7–13 dic', km:'~40–42 km',
     days:[
       {w:'CrossFit'},
@@ -367,7 +394,42 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
         move:'Te la propongo el fin de semana, pero si lo necesitas puedes moverla.'},
       {w:'Descanso o bici suave'}
     ]
-  };
+  },{
+    n:2, start:[2026,11,14], label:'Semana 2 · 14–20 dic', km:'~44–46 km',
+    days:[
+      {w:'CrossFit'},
+      {id:'w2-umbral', k:'q', w:'Umbral', art:'El umbral', x:"3 × 12' a 4:55", dur:"~65'",
+        km:'~12 km', time:"~65'", where:'Llano', terr:'Llano, puede ser asfalto',
+        bar:[[15,'e'],[12,'q'],[2,'e'],[12,'q'],[2,'e'],[12,'q'],[10,'e']],
+        steps:[['Calentamiento','Suave a 5:40–6:10/km',"15'",'e'],["3 series de 12'","A 4:55/km las tres · 2' trotando entre ellas","40'",'q'],['Vuelta a la calma','Suave de verdad, hasta el final',"10'",'e']],
+        eff:7, feel:'Las tres series al mismo ritmo. La primera te parecerá lenta: es lo que toca. Acaba sintiendo que podrías hacer otra.',
+        altT:'¿Muy cansada?', alt:'Cámbialo por rodaje suave o bici suave (regla 4). Desde "Hoy prefiero otro".',
+        move:'Mejor entre martes y jueves. Nunca el día antes de la tirada ni el día después de un CrossFit fuerte.'},
+      {id:'w2-rodaje', k:'e', w:'Rodaje suave', art:'El rodaje suave', x:"55–60' a 5:40–6:10", dur:"55–60'",
+        km:'~10 km', time:"55–60'", where:'Asfalto', terr:'Asfalto, sin apretar nunca',
+        bar:[[57,'e']],
+        steps:[['Todo seguido','A 5:40–6:10/km, a ritmo de poder hablar',"55–60'",'e']],
+        eff:3, feel:'Suave de verdad: si el reloj marca menos de 5:40, frena.', alt:'Puedes hacerlo en bici: 1h15 suave. Elige "Hoy prefiero otro" y luego "Bici suave".',
+        bike:{w:'Bici suave', art:'La bici suave', x:"1h15 en bici, suave", dur:'1h15', time:'1h15', km:'Bici', where:'Sin impacto', terr:'Bici, por llano o con poca cuesta',
+          bar:[[75,'e']], steps:[['Todo seguido','Pedaleo suave, a ritmo de poder hablar','1h15','e']], eff:3,
+          feel:'Suave de principio a fin, y que no se alargue mucho más de 1h15.', alt:null, ic:'b'},
+        move:'Va bien el día después del umbral, para soltar piernas.'},
+      {w:'CrossFit'},
+      {id:'w2-prog', k:'p', w:'Rodaje + progresivos', art:'El rodaje con progresivos', x:"45' + 8 × 100 m", dur:"~58'",
+        km:'~8,5 km', time:"~58'", where:'Asfalto', terr:'Asfalto; los progresivos en un tramo llano',
+        bar:[[45,'e'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w']],
+        steps:[['Rodaje','Suave a 5:40–6:10/km',"45'",'e'],['8 progresivos de 100 m','De suave a rápido pero relajada · vuelta trotando',"~10'",'q']],
+        eff:4, feel:'El rodaje, suave de verdad; los progresivos, rápidos pero sin apretar los dientes.', alt:"Mejor correr, pero si un día no puedes, 45'–1h de bici suave.",
+        move:'Cualquier día entre semana que te encaje.'},
+      {id:'w2-tirada', k:'m', w:'Tirada de monte', art:'La tirada', x:'1h30–1h40 · 600–800 m de desnivel', dur:'1h30–1h40',
+        km:'~13–14 km', time:'1h30–1h40', where:'Monte', terr:'Monte',
+        bar:[[95,'m']],
+        steps:[['Todo el recorrido','Suave, con 600–800 m de desnivel','1h30–1h40','m'],['Subidas','Como salgan, andando si hace falta','','m'],['Bajadas','Sueltas pero sin ir a tope','','m']],
+        eff:5, feel:'Suave de principio a fin. No es una carrera: en el monte manda la sensación.',
+        move:'Te la propongo el fin de semana, pero si lo necesitas puedes moverla.'},
+      {w:'Descanso o bici suave'}
+    ]
+  }];
   const LADDER=[100,108,115,88,110,118,125,112,85,55],PH=[1,1,1,1,2,2,2,2,3,4];
   const RULES=[
     ['Umbral y tirada, nunca seguidos','Son los dos entrenos más exigentes de la semana. Entre uno y otro, al menos un día de rodaje, CrossFit suave o descanso.'],
@@ -393,18 +455,27 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
   const WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
 
   // ===== Fechas =====
-  const START=new Date(WEEK.start[0],WEEK.start[1],WEEK.start[2]);
-  const qd=new URLSearchParams(location.search).get('hoy');
+  const qs=new URLSearchParams(location.search);
+  const qd=qs.get('hoy');
   const TEST=!!(qd&&/^\d{4}-\d{2}-\d{2}$/.test(qd));
   const SFX=TEST?'-prueba':'';            // en modo prueba se guarda aparte: no ensucia lo de verdad
   const now=TEST?new Date(qd+'T12:00:00'):new Date();
   const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  // La semana que toca sale sola por la fecha; la siguiente se puede ver y organizar antes de que empiece
+  const wStart=w=>new Date(w.start[0],w.start[1],w.start[2]);
+  let CI=0;WEEKS.forEach((w,i)=>{if(wStart(w)<=today)CI=i});
+  const NXT=WEEKS[CI+1]||null;
+  const VIEWNEXT=!!(NXT&&qs.get('semana')===String(NXT.n));
+  const WEEK=VIEWNEXT?NXT:WEEKS[CI];
+  const START=wStart(WEEK);
+  const url=o=>{const u=new URLSearchParams();if(TEST)u.set('hoy',qd);if(o)u.set('semana',o);const t=u.toString();return location.pathname+(t?'?'+t:'')};
   const ti=Math.round((today-START)/864e5);
   const before=ti<0, after=ti>6;
   const T=before?0:(after?7:ti);             // el "hoy" con el que se organiza la semana
   const left=Math.round((new Date(2027,1,14)-today)/864e5);
   $('left').textContent=left>0?left:(left===0?'¡Hoy!':'0');
   $('hdate').textContent=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][today.getDay()]+', '+today.getDate()+' de '+MON[today.getMonth()];
+  if(VIEWNEXT){$('nextbar').innerHTML='<a href="'+url()+'">‹ Volver a esta semana</a><span>Estás viendo <b>la semana que viene</b>. Toca un día para organizarla; lo que cambies se guarda.</span>';$('nextbar').hidden=false;$('wk-h').textContent='La semana que viene'}
   if(TEST){$('testbar').innerHTML='<b>Modo prueba:</b> la app hace como si hoy fuera '+$('hdate').textContent.toLowerCase()+'. Lo que toques aquí no cuenta. <a href="'+location.pathname+'">Salir</a>';$('testbar').hidden=false}
   $('wkname').textContent=WEEK.label;$('wkkm').textContent=WEEK.km;
   const cur=Math.floor((today-new Date(2026,11,7))/864e5/7)+1;
@@ -544,7 +615,8 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
         '<div class="big">'+esc(V(f).w)+'</div><div class="sub">Tu primer entreno de carrera, el '+DAYS[st.pos[f.id]].toLowerCase()+'</div>'+
         '<div class="chips"><span>'+esc(V(f).time)+'</span><span>'+esc(V(f).km)+'</span><span>'+esc(V(f).where)+'</span></div>'+
         '<div class="two" style="grid-template-columns:1fr"><button class="bmain" data-open="'+f.id+'">Ver el entreno</button></div>'+
-        '<p class="next">Cada día te saldrá aquí lo que toca, con el botón <b>Hoy prefiero otro</b> por si quieres cambiarlo.</p>';
+        (VIEWNEXT?'<p class="next">¿Ya sabes tus turnos? Toca cualquier día de la lista para cambiarlo: la semana se recoloca sola cumpliendo las reglas.</p>'
+                 :'<p class="next">Cada día te saldrá aquí lo que toca, con el botón <b>Hoy prefiero otro</b> por si quieres cambiarlo.</p>');
     }else if(after){
       el.innerHTML='<div class="lab">Semana terminada</div><div class="big">¡Buen trabajo!</div><div class="sub">En cuanto Iker prepare la semana que viene, aparecerá aquí.</div>';
     }else if(r&&done[r.id]){
@@ -579,7 +651,129 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     const n=RUNS.filter(r=>done[r.id]).length;
     $('progbar').style.width=(n/RUNS.length*100)+'%';
     $('progtxt').textContent=n+' de '+RUNS.length+' hechos';
+    renderNext();
   };
+  // ===== La semana que viene: arrastra o toca dos días para intercambiarlos =====
+  // slots: lo que hay cada día → id del entreno, 'cf' o 'rest'
+  const NK=NXT?'ulia-w'+NXT.n+SFX:null;
+  const NCF=NXT?NXT.days.map((d,i)=>d.w==='CrossFit'?i:-1).filter(i=>i>=0):[];
+  const nDay=id=>NXT.days.find(d=>d.id===id);
+  const nxSlots=()=>{
+    const s=load(NK,null);
+    if(!s||!s.pos)return NXT.days.map(d=>d.id||(d.w==='CrossFit'?'cf':'rest'));
+    const cf=s.cf||{},free=s.free||{};
+    return NXT.days.map((d,i)=>{
+      const id=Object.keys(s.pos).find(k=>s.pos[k]===i);
+      if(id)return id;
+      const on=cf[i]!=null?cf[i]==='cf':(NCF.indexOf(i)>=0&&free[i]==null);
+      return on?'cf':'rest';
+    });
+  };
+  // Se guarda igual que lo guarda la app, así el lunes la semana arranca tal cual la dejó
+  const nxSave=slots=>{
+    const old=load(NK,null)||{};
+    const s={pos:{},cf:{},free:{},mine:{},bike:old.bike||{}};
+    slots.forEach((x,i)=>{
+      const wasCF=NCF.indexOf(i)>=0;
+      if(x==='cf'){if(!wasCF)s.cf[i]='cf'}
+      else if(x==='rest'){if(wasCF||NXT.days[i].id)s.cf[i]='rest'}
+      else{s.pos[x]=i;if(wasCF)s.free[i]=i}
+    });
+    store(NK,s);
+  };
+  const nxCheck=slots=>{
+    const k=x=>{const d=nDay(x);return d?d.k:x};
+    const q=slots.findIndex(x=>k(x)==='q'),m=slots.findIndex(x=>k(x)==='m');
+    if(q>=0&&m>=0&&Math.abs(q-m)===1)return{bad:'Así no se puede: el umbral y la tirada quedarían en días seguidos (regla 1).'};
+    // con la semana de ahora: tirada el domingo y umbral el lunes también serían seguidos
+    const tir=RUNS.find(r=>r.k==='m');
+    if(!VIEWNEXT&&q===0&&tir&&st.pos[tir.id]===6)return{bad:'Así no se puede: el umbral del lunes quedaría pegado a la tirada de este domingo (regla 1).'};
+    if(q>0&&slots[q-1]==='cf')return{warn:'Hecho. Ojo: CrossFit el día antes del umbral. Ese CrossFit, suave (regla 2).'};
+    if(!VIEWNEXT&&q===0&&effCF(6))return{warn:'Hecho. Ojo: el domingo hay CrossFit y el lunes umbral. Ese CrossFit, suave (regla 2).'};
+    if(m>0&&slots[m-1]==='cf')return{warn:'Hecho. Si puedes, que el CrossFit de la víspera de la tirada sea suave.'};
+    return{};
+  };
+  let nxTimer=0;
+  const nxMsg=(t,c)=>{const el=$('nx-msg');el.textContent=t;el.className='nx-msg '+c;el.hidden=false;clearTimeout(nxTimer);nxTimer=setTimeout(()=>{el.hidden=true},c==='ok'?2500:6000)};
+  const nxSwap=(a,b)=>{
+    const sl=nxSlots();[sl[a],sl[b]]=[sl[b],sl[a]];
+    const c=nxCheck(sl);
+    if(c.bad){renderNext();nxMsg(c.bad,'bad');[a,b].forEach(i=>{const r=$('nx-list').children[i];if(r){r.classList.add('no');setTimeout(()=>r.classList.remove('no'),500)}});return}
+    nxSave(sl);renderNext();
+    nxMsg(c.warn||'Hecho: cambiados el '+DAYS[a].toLowerCase()+' y el '+DAYS[b].toLowerCase()+'.',c.warn?'warn':'ok');
+  };
+  const GRIP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg>';
+  const renderNext=()=>{
+    const box=$('nextwk');
+    if(!NXT||VIEWNEXT){box.hidden=true;return}
+    const bk=(load(NK,null)||{}).bike||{};
+    $('nx-lab').textContent=NXT.label.replace(/^Semana \d+ · /,'')+' · '+NXT.km;
+    $('nx-list').innerHTML=nxSlots().map((x,i)=>{
+      let d=nDay(x);if(d&&d.bike&&bk[x])d=Object.assign({},d,d.bike);
+      const w=d?d.w:x==='cf'?'CrossFit':'Descanso o bici suave';
+      return '<div class="row nx'+(d?'':' off')+'" data-i="'+i+'"><span class="dn">'+DAYS[i]+'</span><span class="nm">'+esc(w)+'</span><span class="du">'+(d?esc(d.dur):'')+'</span><span class="grip" aria-label="Arrastrar">'+GRIP+'</span></div>';
+    }).join('');
+    box.hidden=false;
+  };
+  // Detalle de un entreno de la semana que viene (solo para verlo)
+  const showNext=i=>{
+    const sl=nxSlots();let x=nDay(sl[i]);if(!x)return;
+    const bk=(load(NK,null)||{}).bike||{};if(x.bike&&bk[x.id])x=Object.assign({},x,x.bike);
+    open=null;
+    $('d-when').textContent=DAYS[i]+' de la semana que viene';
+    $('d-title').textContent=x.w;
+    $('d-chips').innerHTML='<span>'+esc(x.time)+'</span><span>'+esc(x.km)+'</span><span>'+esc(x.where)+'</span>';
+    $('d-body').innerHTML=
+      '<div><h3>Así es el entreno</h3><div class="sbar">'+x.bar.map(b=>'<i class="s-'+b[1]+'" style="flex:'+b[0]+'"></i>').join('')+'</div><div><span>0\'</span><span>'+esc(x.time)+'</span></div></div>'+
+      '<div class="stp">'+x.steps.map(t=>'<div><span class="c c-'+t[3]+'"></span><span class="tx"><b>'+esc(t[0])+'</b><br><span>'+esc(t[1])+'</span></span><span class="mn">'+esc(t[2])+'</span></div>').join('')+'</div>'+
+      '<div class="eff"><div><b>Esfuerzo</b><span class="o">'+x.eff+'/10</span></div><div class="m"><i style="width:'+(x.eff*10)+'%"></i></div><p>'+esc(x.feel)+'</p></div>'+
+      '<details class="mini"><summary>Dónde y cuándo</summary><p>'+esc(x.terr)+'. '+esc(x.move)+'</p></details>'+
+      (x.alt?'<div class="bk">'+(x.altT?ICON.e:ICON.b)+'<span><b>'+esc(x.altT||'¿Prefieres bici?')+'</b><br>'+esc(x.alt)+'</span></div>':'')+
+      '<p class="note" style="text-align:center">Para cambiarlo de día, vuelve y arrástralo en la lista.</p>';
+    $('sheet').classList.add('on');$('sheet').scrollTop=0;
+  };
+  if(NXT){
+    const L=$('nx-list');let dr=null,cand=null,lp=0,justDragged=false;
+    const startDrag=(row,y)=>{dr={row,from:+row.dataset.i,to:+row.dataset.i,y0:y};row.classList.add('drag');if(navigator.vibrate)navigator.vibrate(15)};
+    const moveDrag=y=>{
+      dr.row.style.transform='translateY('+(y-dr.y0)+'px)';
+      let to=dr.from;
+      [...L.children].forEach((r,i)=>{if(r===dr.row)return;const b=r.getBoundingClientRect();if(y>=b.top&&y<b.bottom)to=i});
+      [...L.children].forEach((r,i)=>r.classList.toggle('over',i===to&&to!==dr.from));
+      dr.to=to;
+    };
+    L.addEventListener('pointerdown',e=>{
+      const row=e.target.closest('.row');if(!row)return;
+      cand={row,x:e.clientX,y:e.clientY,id:e.pointerId,mouse:e.pointerType==='mouse'};
+      if(e.target.closest('.grip')){e.preventDefault();startDrag(row,e.clientY)}
+      else if(!cand.mouse){clearTimeout(lp);lp=setTimeout(()=>{if(cand)startDrag(cand.row,cand.y)},300)}   // en el móvil: mantener pulsado
+      try{row.setPointerCapture(e.pointerId)}catch(_){}
+    });
+    L.addEventListener('pointermove',e=>{
+      if(dr){e.preventDefault();moveDrag(e.clientY);return}
+      if(!cand)return;
+      const far=Math.abs(e.clientY-cand.y)>8||Math.abs(e.clientX-cand.x)>8;
+      if(!far)return;
+      if(cand.mouse)startDrag(cand.row,cand.y),moveDrag(e.clientY);   // con ratón, arrastrar sin esperar
+      else{clearTimeout(lp);cand=null}                                // en el móvil, si se mueve antes de tiempo es que quiere desplazar la página
+    });
+    const end=()=>{
+      clearTimeout(lp);cand=null;
+      if(!dr)return;
+      const a=dr.from,b=dr.to;dr=null;justDragged=true;setTimeout(()=>{justDragged=false},50);
+      if(a!==b)nxSwap(a,b);else renderNext();
+    };
+    L.addEventListener('pointerup',end);
+    L.addEventListener('pointercancel',()=>{clearTimeout(lp);cand=null;if(dr){dr=null;renderNext()}});
+    // mientras se arrastra, que no se mueva la página
+    L.addEventListener('touchmove',e=>{if(dr)e.preventDefault()},{passive:false});
+    L.addEventListener('contextmenu',e=>e.preventDefault());
+    L.addEventListener('click',e=>{
+      if(justDragged)return;
+      const row=e.target.closest('.row');if(!row)return;
+      showNext(+row.dataset.i);
+    });
+  }
 
   $('rules').innerHTML=RULES.map((r,i)=>'<button class="rule" data-i="'+i+'" aria-expanded="false"><b>'+(i+1)+'</b><span>'+esc(r[0])+'</span></button>').join('');
   $('rules').addEventListener('click',e=>{

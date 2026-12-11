@@ -107,7 +107,20 @@ main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 2
 a.row{color:inherit;text-decoration:none}
 .nextwk .list{background:#e9eef0}
 .nextwk .row{border-bottom-color:#dde4e7}
-.nx-go{display:block;margin-top:10px;padding:13px;border-radius:14px;background:var(--ink);color:#fff;text-align:center;font-weight:600;text-decoration:none}
+.nx-tip{margin:-2px 0 8px;font-size:13px;color:var(--mut)}
+.row.nx{cursor:pointer;touch-action:manipulation;position:relative;padding-left:6px;padding-right:2px;transition:background .15s}
+.row.nx .grip{flex:none;display:flex;padding:8px 4px 8px 10px;color:#8e9ca3;cursor:grab;touch-action:none}
+.row.nx .grip svg{width:22px;height:22px}
+.row.nx.sel,.row.nx.over,.row.nx.drag{border-radius:12px}
+.row.nx.sel{background:#ffe2cc;box-shadow:inset 0 0 0 2px var(--or)}
+.row.nx.over{background:#ffe2cc}
+.row.nx.drag{z-index:3;background:#fff;box-shadow:0 8px 20px rgba(19,35,43,.22);transition:none}
+.row.nx.no{animation:nxno .45s}
+@keyframes nxno{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.nx-msg{margin:10px 0 0;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:600}
+.nx-msg.ok{background:var(--okb);color:var(--okf)}
+.nx-msg.warn{background:#fff1d6;color:#7a4a00}
+.nx-msg.bad{background:#ffe0dc;color:#9b1c10}
 .nextbar{display:flex;flex-direction:column;gap:6px;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;font-size:14px}
 .nextbar a{color:#ffc83d;font-weight:700;text-decoration:none}
 .drop{font-size:14px;color:var(--warm);padding:10px 0 12px}
@@ -273,8 +286,9 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
 
   <section class="nextwk" id="nextwk" hidden>
     <div class="sh"><h2>La semana que viene</h2><span id="nx-lab"></span></div>
+    <p class="nx-tip">Arrastra <b>≡</b> o toca dos días para cambiarlos. La app no te deja romper las reglas de oro.</p>
     <div class="list" id="nx-list"></div>
-    <a class="nx-go" id="nx-go" href="#">Organizar la semana que viene ›</a>
+    <p class="nx-msg" id="nx-msg" role="status" hidden></p>
   </section>
 
   <section class="accs">
@@ -636,24 +650,96 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     $('progtxt').textContent=n+' de '+RUNS.length+' hechos';
     renderNext();
   };
-  // Resumen de la semana que viene (con lo que ella ya haya organizado)
+  // ===== La semana que viene: arrastra o toca dos días para intercambiarlos =====
+  // slots: lo que hay cada día → id del entreno, 'cf' o 'rest'
+  const NK=NXT?'ulia-w'+NXT.n+SFX:null;
+  const NCF=NXT?NXT.days.map((d,i)=>d.w==='CrossFit'?i:-1).filter(i=>i>=0):[];
+  const nDay=id=>NXT.days.find(d=>d.id===id);
+  const nxSlots=()=>{
+    const s=load(NK,null);
+    if(!s||!s.pos)return NXT.days.map(d=>d.id||(d.w==='CrossFit'?'cf':'rest'));
+    const cf=s.cf||{},free=s.free||{};
+    return NXT.days.map((d,i)=>{
+      const id=Object.keys(s.pos).find(k=>s.pos[k]===i);
+      if(id)return id;
+      const on=cf[i]!=null?cf[i]==='cf':(NCF.indexOf(i)>=0&&free[i]==null);
+      return on?'cf':'rest';
+    });
+  };
+  // Se guarda igual que lo guarda la app, así el lunes la semana arranca tal cual la dejó
+  const nxSave=slots=>{
+    const old=load(NK,null)||{};
+    const s={pos:{},cf:{},free:{},mine:{},bike:old.bike||{}};
+    slots.forEach((x,i)=>{
+      const wasCF=NCF.indexOf(i)>=0;
+      if(x==='cf'){if(!wasCF)s.cf[i]='cf'}
+      else if(x==='rest'){if(wasCF||NXT.days[i].id)s.cf[i]='rest'}
+      else{s.pos[x]=i;if(wasCF)s.free[i]=i}
+    });
+    store(NK,s);
+  };
+  const nxCheck=slots=>{
+    const k=x=>{const d=nDay(x);return d?d.k:x};
+    const q=slots.findIndex(x=>k(x)==='q'),m=slots.findIndex(x=>k(x)==='m');
+    if(q>=0&&m>=0&&Math.abs(q-m)===1)return{bad:'Así no se puede: el umbral y la tirada quedarían en días seguidos (regla 1).'};
+    // con la semana de ahora: tirada el domingo y umbral el lunes también serían seguidos
+    const tir=RUNS.find(r=>r.k==='m');
+    if(!VIEWNEXT&&q===0&&tir&&st.pos[tir.id]===6)return{bad:'Así no se puede: el umbral del lunes quedaría pegado a la tirada de este domingo (regla 1).'};
+    if(q>0&&slots[q-1]==='cf')return{warn:'Hecho. Ojo: CrossFit el día antes del umbral. Ese CrossFit, suave (regla 2).'};
+    if(!VIEWNEXT&&q===0&&effCF(6))return{warn:'Hecho. Ojo: el domingo hay CrossFit y el lunes umbral. Ese CrossFit, suave (regla 2).'};
+    if(m>0&&slots[m-1]==='cf')return{warn:'Hecho. Si puedes, que el CrossFit de la víspera de la tirada sea suave.'};
+    return{};
+  };
+  let nxSel=null,nxTimer=0;
+  const nxMsg=(t,c)=>{const el=$('nx-msg');el.textContent=t;el.className='nx-msg '+c;el.hidden=false;clearTimeout(nxTimer);nxTimer=setTimeout(()=>{el.hidden=true},c==='ok'?2500:6000)};
+  const nxSwap=(a,b)=>{
+    const sl=nxSlots();[sl[a],sl[b]]=[sl[b],sl[a]];
+    const c=nxCheck(sl);nxSel=null;
+    if(c.bad){renderNext();nxMsg(c.bad,'bad');[a,b].forEach(i=>{const r=$('nx-list').children[i];if(r){r.classList.add('no');setTimeout(()=>r.classList.remove('no'),500)}});return}
+    nxSave(sl);renderNext();
+    nxMsg(c.warn||'Hecho: cambiados el '+DAYS[a].toLowerCase()+' y el '+DAYS[b].toLowerCase()+'.',c.warn?'warn':'ok');
+  };
+  const GRIP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg>';
   const renderNext=()=>{
     const box=$('nextwk');
     if(!NXT||VIEWNEXT){box.hidden=true;return}
-    const s=load('ulia-w'+NXT.n+SFX,null)||{};
-    const pos=s.pos||{},cf=s.cf||{},free=s.free||{},bk=s.bike||{};
-    const runs=NXT.days.map((d,i)=>d.id?Object.assign({day:i},d):null).filter(Boolean);
-    if(!s.pos)runs.forEach(r=>pos[r.id]=r.day);
+    const bk=(load(NK,null)||{}).bike||{};
     $('nx-lab').textContent=NXT.label.replace(/^Semana \d+ · /,'')+' · '+NXT.km;
-    $('nx-list').innerHTML=NXT.days.map((d,i)=>{
-      const r=runs.find(x=>pos[x.id]===i);
-      const v=r&&r.bike&&bk[r.id]?Object.assign({},r,r.bike):r;
-      const w=v?v.w:cf[i]==='cf'?'CrossFit':cf[i]==='rest'?'Descanso o bici suave':free[i]!=null?'Libre':d.id?'Libre':d.w;
-      return '<a class="row'+(v?'':' off')+'" href="'+url(NXT.n)+'"><span class="dn">'+DAYS[i]+'</span><span class="nm">'+esc(w)+'</span><span class="du">'+(v?esc(v.dur):'')+'</span></a>';
+    $('nx-list').innerHTML=nxSlots().map((x,i)=>{
+      let d=nDay(x);if(d&&d.bike&&bk[x])d=Object.assign({},d,d.bike);
+      const w=d?d.w:x==='cf'?'CrossFit':'Descanso o bici suave';
+      return '<div class="row nx'+(d?'':' off')+(nxSel===i?' sel':'')+'" data-i="'+i+'"><span class="dn">'+DAYS[i]+'</span><span class="nm">'+esc(w)+'</span><span class="du">'+(d?esc(d.dur):'')+'</span><span class="grip" aria-label="Arrastrar">'+GRIP+'</span></div>';
     }).join('');
-    $('nx-go').href=url(NXT.n);
     box.hidden=false;
   };
+  if(NXT){
+    const L=$('nx-list');let dr=null;
+    L.addEventListener('pointerdown',e=>{
+      const g=e.target.closest('.grip');if(!g)return;
+      const row=g.closest('.row');e.preventDefault();
+      try{g.setPointerCapture(e.pointerId)}catch(_){}
+      dr={row,from:+row.dataset.i,to:+row.dataset.i,y0:e.clientY};row.classList.add('drag');
+    });
+    L.addEventListener('pointermove',e=>{
+      if(!dr)return;
+      dr.row.style.transform='translateY('+(e.clientY-dr.y0)+'px)';
+      let to=dr.from;
+      [...L.children].forEach((r,i)=>{if(r===dr.row)return;const b=r.getBoundingClientRect();if(e.clientY>=b.top&&e.clientY<b.bottom)to=i});
+      [...L.children].forEach((r,i)=>r.classList.toggle('over',i===to&&to!==dr.from));
+      dr.to=to;
+    });
+    const end=()=>{if(!dr)return;const a=dr.from,b=dr.to;dr=null;if(a!==b)nxSwap(a,b);else renderNext()};
+    L.addEventListener('pointerup',end);
+    L.addEventListener('pointercancel',()=>{dr=null;renderNext()});
+    L.addEventListener('click',e=>{
+      if(e.target.closest('.grip'))return;
+      const row=e.target.closest('.row');if(!row)return;
+      const i=+row.dataset.i;
+      if(nxSel===null){nxSel=i;renderNext();nxMsg('Ahora toca el día con el que lo quieres cambiar.','ok');return}
+      if(nxSel===i){nxSel=null;renderNext();$('nx-msg').hidden=true;return}
+      nxSwap(nxSel,i);
+    });
+  }
 
   $('rules').innerHTML=RULES.map((r,i)=>'<button class="rule" data-i="'+i+'" aria-expanded="false"><b>'+(i+1)+'</b><span>'+esc(r[0])+'</span></button>').join('');
   $('rules').addEventListener('click',e=>{

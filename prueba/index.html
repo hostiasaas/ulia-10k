@@ -393,6 +393,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     ]
   },{
     n:2, start:[2026,11,14], label:'Semana 2 · 14–20 dic', km:'~44–46 km',
+    hechos:{'w2-umbral':0,'w2-rodaje':1,'w2-prog':4},   // lo que Iker ya tiene apuntado: id del entreno → día (0 = lunes)
     days:[
       {w:'CrossFit'},
       {id:'w2-umbral', k:'q', w:'Umbral', art:'El umbral', x:"3 × 12' a 4:55", dur:"~65'",
@@ -430,10 +431,10 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     n:3, start:[2026,11,21], label:'Semana 3 · 21–27 dic', km:'~42–44 km',
     days:[
       {w:'CrossFit'},
-      {id:'w3-umbral', k:'q', w:'Series de 500', art:'Las series', x:"8 × 500 m · las 2 primeras a 4:12–4:15", dur:"~55'",
-        km:'~9,5 km', time:"~55'", where:'Llano', terr:'Llano; si puedes, el mismo sitio que en octubre',
-        bar:[[18,'e'],[2,'q'],[1.4,'w'],[2,'q'],[1.4,'w'],[2,'q'],[1.4,'w'],[2,'q'],[1.4,'w'],[2,'q'],[1.4,'w'],[2,'q'],[1.4,'w'],[2,'q'],[1.4,'w'],[2,'q'],[10,'e']],
-        steps:[['Calentamiento','3 km suaves, a unos 6:00/km',"~18'",'e'],['8 series de 500 m',"Las 2 primeras a 4:12–4:15/km (unos 2:06–2:07 cada una); después, por sensaciones · 1'25\" de recuperación, andando o trotando como en octubre","~27'",'q'],['Vuelta a la calma','Muy suave',"10'",'e']],
+      {id:'w3-umbral', k:'q', w:'Series de 500', art:'Las series', x:"8 × 500 m · las 2 primeras a 4:12–4:15", dur:"~60'",
+        km:'~9,5 km', time:"~60'", where:'Llano', terr:'Llano; si puedes, el mismo sitio que en octubre',
+        bar:[[17,'e'],[3,'q'],[2,'w'],[2,'q'],[1.4,'w'],[2,'q'],[1.4,'w'],[2,'q'],[1.4,'w'],[2,'q'],[1.4,'w'],[2,'q'],[1.4,'w'],[2,'q'],[1.4,'w'],[2,'q'],[1.4,'w'],[2,'q'],[10,'e']],
+        steps:[['Calentamiento','3 km de menos a más: los 2 primeros a unos 6:00/km y el último a unos 5:30',"~17'",'e'],['Activación',"3–4 progresivos de 100 m, hasta llegar cerca del ritmo de las series · luego 2' trotando o andando","~5'",'p'],['8 series de 500 m',"Las 2 primeras a 4:12–4:15/km (unos 2:06–2:07 cada una); después, por sensaciones · 1'25\" de recuperación, andando o trotando como en octubre","~27'",'q'],['Vuelta a la calma','Muy suave',"10'",'e']],
         eff:8, feel:'Rápidas, pero todas iguales. Las 3 primeras, «podría ir más rápido» (6/10); de la 4.ª a la 6.ª ya cuesta, pero el ritmo sale (7/10); las 2 últimas, duras pero sin perder la técnica (8/10). Lo has hecho bien si la última sale igual o algo más rápida que la primera y acabas pensando que podrías hacer una más. No es para ir al límite. Si notas la rodilla, para.',
         altT:'¿Muy cansada?', alt:'Cámbialas por rodaje suave o bici suave (regla 4) y las hacemos otro día. Desde "Hoy prefiero otro".',
         move:'Mejor martes o miércoles, y con el CrossFit del día antes suave o sin él. Nunca el día antes de la tirada.'},
@@ -600,6 +601,12 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     return t===+k?'El '+DAYS[t].toLowerCase()+' no haces CrossFit':'El CrossFit del '+DAYS[+k].toLowerCase()+(t===ti?' pasa a hoy':' pasa al '+DAYS[t].toLowerCase())});
   const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
   const joinTxt=a=>a.length<2?(a[0]||''):a[0]+(a.length>2?', ':'')+a.slice(1,-1).map(lc).join(', ')+' y '+lc(a[a.length-1]);
+
+  // Lo que Iker ya tiene apuntado como hecho (hechos en WEEKS): vale en cualquier móvil, aunque no se haya marcado en él
+  {const H=WEEK.hechos||{},ids=Object.keys(H).filter(id=>byId(id)&&!done[id]);
+   if(ids.length){const p=Object.assign({},st.pos);
+     ids.forEach(id=>{done[id]=true;RUNS.forEach(r=>{if(r.id!==id&&!done[r.id]&&p[r.id]===H[id])p[r.id]=null});p[id]=H[id]});
+     const res=solve(p,st.cf,st.free,null);st.pos=res.pos;st.cf=res.cf;st.free=res.free;saveSt()}}
 
   // Entrenos de días pasados sin marcar: se recolocan solos
   let firstMsg='';

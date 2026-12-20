@@ -976,10 +976,14 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
         '<p class="note" id="f-how" style="text-align:center;margin-top:10px"></p></div></details>';
     $('sheet').classList.add('on');$('sheet').scrollTop=0;
     const upd=()=>store('ulia-notes'+SFX,notes);
-    let pics=[];
+    // WhatsApp se queda con las fotos y tira el texto si van juntos: primero las capturas y luego el resumen
+    let pics=[],picsSent=false;
+    const canPics=()=>pics.length&&navigator.canShare&&navigator.canShare({files:pics});
     const drawPics=()=>{
       $('f-thumbs').innerHTML=pics.map((f,i)=>'<div class="th"><img alt="Captura '+(i+1)+'" src="'+URL.createObjectURL(f)+'"><button type="button" data-i="'+i+'" aria-label="Quitar captura">×</button></div>').join('');
-      $('f-how').textContent=pics.length?'Elige WhatsApp y el chat de Iker: le llega tu resumen con '+(pics.length===1?'la captura':'las '+pics.length+' capturas')+'.':'Elige WhatsApp y el chat de Iker. Si no añades capturas, mándaselas luego.';
+      const cap=pics.length===1?'la captura':'las capturas';
+      $('wabtn').lastChild.textContent=picsSent?'2. Mandar el resumen':(canPics()?'1. Mandar '+cap:'Compartir con el señor Iker');
+      $('f-how').textContent=picsSent?(pics.length===1?'Ya ha ido la captura':'Ya han ido las capturas')+'. Ahora toca el botón para mandar el resumen: elige otra vez el chat de Iker.':(canPics()?'Son dos pasos: primero '+cap+' y luego el resumen. En los dos, elige WhatsApp y el chat de Iker.':'Elige WhatsApp y el chat de Iker. Si no añades capturas, mándaselas luego.');
     };
     drawPics();
     $('f-pics').addEventListener('change',e=>{pics=pics.concat([...e.target.files]);e.target.value='';drawPics()});
@@ -1014,14 +1018,12 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     $('wabtn').addEventListener('click',async()=>{
       if(!n.sens){$('f-warn').hidden=false;$('f-sens').scrollIntoView({block:'center',behavior:'smooth'});return}
       const text=msg(s,n);
-      if(pics.length&&navigator.canShare&&navigator.canShare({files:pics})){
-        try{await navigator.clipboard.writeText(text)}catch(e){}
-        try{await navigator.share({files:pics,text});markDone()}
-        catch(e){if(e&&e.name!=='AbortError'){location.href='https://wa.me/?text='+encodeURIComponent(text);markDone()}}
-        return;
+      if(!picsSent&&canPics()){
+        try{await navigator.share({files:pics});picsSent=true;markDone();drawPics();return}
+        catch(e){if(e&&e.name==='AbortError')return}
       }
       markDone();
-      location.href='https://wa.me/?text='+encodeURIComponent(text+(pics.length?'\n\n📎 Ahora te mando las capturas del Garmin':''));
+      location.href='https://wa.me/?text='+encodeURIComponent(text+(pics.length&&!picsSent?'\n\n📎 Ahora te mando las capturas del Garmin':''));
     });
   };
   const close=()=>{$('sheet').classList.remove('on');open=null};

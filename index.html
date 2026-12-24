@@ -329,7 +329,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     </details>
   </section>
 
-  <p class="note">Plan de Iker · actualizado el 22 de diciembre de 2026</p>
+  <p class="note">Plan de Iker · actualizado el 24 de diciembre de 2026</p>
 </main>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="d-title">
@@ -432,7 +432,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
     ]
   },{
     n:3, start:[2026,11,21], label:'Semana 3 · 21–27 dic', km:'~42–44 km',
-    hechos:{'w3-prog':1},
+    hechos:{'w3-prog':1,'w3-tirada':3},
     days:[
       {w:'CrossFit'},
       {id:'w3-umbral', k:'q', w:'Series de 500', art:'Las series', x:"8 × 500 m · las 2 primeras a 4:12–4:15", dur:"~60'",
@@ -442,15 +442,7 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
         eff:8, feel:'Rápidas, pero todas iguales. Las 3 primeras, «podría ir más rápido» (6/10); de la 4.ª a la 6.ª ya cuesta, pero el ritmo sale (7/10); las 2 últimas, duras pero sin perder la técnica (8/10). Lo has hecho bien si la última sale igual o algo más rápida que la primera y acabas pensando que podrías hacer una más. No es para ir al límite. Si notas la rodilla, para.',
         altT:'¿Muy cansada?', alt:'Cámbialas por rodaje suave o bici suave (regla 4) y las hacemos otro día. Desde "Hoy prefiero otro".',
         move:'Mejor martes o miércoles, y con el CrossFit del día antes suave o sin él. Nunca el día antes de la tirada.'},
-      {id:'w3-rodaje', k:'e', w:'Rodaje suave', art:'El rodaje suave', x:"60' suave · pulso por debajo de 145", dur:"60'",
-        km:'~9,5 km', time:"60'", where:'Asfalto', terr:'Asfalto, sin apretar nunca',
-        bar:[[60,'e']],
-        steps:[['Todo seguido','Pulso por debajo de 145 (unos 6:10–6:40/km), a ritmo de poder hablar',"60'",'e']],
-        eff:3, feel:'Como en el rodaje con progresivos del día 18: manda el pulso, no el ritmo. Si pasa de 145, afloja.', alt:'Puedes hacerlo en bici: 1h15 suave. Elige "Hoy prefiero otro" y luego "Bici suave".',
-        bike:{w:'Bici suave', art:'La bici suave', x:"1h15 en bici, suave", dur:'1h15', time:'1h15', km:'Bici', where:'Sin impacto', terr:'Bici, por llano o con poca cuesta',
-          bar:[[75,'e']], steps:[['Todo seguido','Pedaleo suave, a ritmo de poder hablar','1h15','e']], eff:3,
-          feel:'Suave de principio a fin, y que no se alargue mucho más de 1h15.', alt:null, ic:'b'},
-        move:'Va bien el día después de las series, para soltar piernas.'},
+      {w:'Descanso o bici suave'},
       {w:'CrossFit'},
       {id:'w3-prog', k:'p', w:'Rodaje + progresivos', art:'El rodaje con progresivos', x:"45' + 8 × 100 m", dur:"~58'",
         km:'~8,5 km', time:"~58'", where:'Asfalto', terr:'Asfalto; los progresivos en un tramo llano y tranquilo',
@@ -464,7 +456,50 @@ details.form[open]>summary{border-radius:15px 15px 0 0}
         steps:[['Todo el recorrido','Suave, con 600–800 m de desnivel','1h40–1h50','m'],['Subidas','Andando fuerte en las rampas duras','','m'],['Bajadas','Sueltas pero sin ir a tope','','m']],
         eff:5, feel:'Suave de principio a fin. En las rampas más duras, andar fuerte: llegas igual y con el pulso más bajo.',
         move:'Te la propongo el fin de semana, pero si lo necesitas puedes moverla. Con Nochebuena y Navidad por medio, colócala donde mejor te venga.'},
-      {w:'Descanso o bici suave'}
+      {id:'w3-rodaje', k:'e', w:'Rodaje suave', art:'El rodaje suave', x:"60' suave · pulso por debajo de 145", dur:"60'",
+        km:'~9,5 km', time:"60'", where:'Asfalto', terr:'Asfalto, sin apretar nunca',
+        bar:[[60,'e']],
+        steps:[['Todo seguido','Pulso por debajo de 145 (unos 6:10–6:40/km), a ritmo de poder hablar',"60'",'e']],
+        eff:3, feel:'Como en el rodaje con progresivos del día 18: manda el pulso, no el ritmo. Si pasa de 145, afloja.', alt:'Puedes hacerlo en bici: 1h15 suave. Elige "Hoy prefiero otro" y luego "Bici suave".',
+        bike:{w:'Bici suave', art:'La bici suave', x:"1h15 en bici, suave", dur:'1h15', time:'1h15', km:'Bici', where:'Sin impacto', terr:'Bici, por llano o con poca cuesta',
+          bar:[[75,'e']], steps:[['Todo seguido','Pedaleo suave, a ritmo de poder hablar','1h15','e']], eff:3,
+          feel:'Suave de principio a fin, y que no se alargue mucho más de 1h15.', alt:null, ic:'b'},
+        move:'Va bien el día después de las series, para soltar piernas.'}
+    ]
+  },{
+    n:4, start:[2026,11,28], label:'Semana 4 · 28 dic–3 ene', km:'~34–36 km',
+    days:[
+      {w:'CrossFit'},
+      {id:'w4-umbral', k:'q', w:'Umbral corto', art:'El umbral', x:"3 × 8' a 5:00–5:05", dur:"~53'",
+        km:'~9,5 km', time:"~53'", where:'Llano', terr:'Llano, puede ser asfalto',
+        bar:[[15,'e'],[8,'q'],[2,'e'],[8,'q'],[2,'e'],[8,'q'],[10,'e']],
+        steps:[['Calentamiento','Suave, a unos 6:00–6:20/km',"15'",'e'],["3 series de 8'","A 5:00–5:05/km las tres · 2' trotando entre ellas","28'",'q'],['Vuelta a la calma','Suave de verdad, hasta el final',"10'",'e']],
+        eff:7, feel:'Más corto y un poco más lento que los anteriores, a propósito: es semana de descarga. Las tres series al mismo ritmo, y acaba sintiendo que podrías hacer otra.',
+        altT:'¿Muy cansada?', alt:'Cámbialo por rodaje suave o bici suave (regla 4). Desde "Hoy prefiero otro".',
+        move:'Mejor martes o miércoles. Si las series de 500 las hiciste el domingo, mejor el miércoles. Nunca el día antes de la tirada ni el día después de un CrossFit fuerte.'},
+      {w:'CrossFit'},
+      {id:'w4-prog', k:'p', w:'Rodaje + progresivos', art:'El rodaje con progresivos', x:"40' + 6 × 100 m", dur:"~50'",
+        km:'~7 km', time:"~50'", where:'Asfalto', terr:'Asfalto; los progresivos en un tramo llano y tranquilo',
+        bar:[[40,'e'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w'],[1,'q'],[1,'w']],
+        steps:[['Rodaje','Pulso por debajo de 145 (unos 6:10–6:40/km)',"40'",'e'],['6 progresivos de 100 m','De suave a rápido pero relajada · vuelta trotando',"~8'",'q']],
+        eff:4, feel:'En el rodaje manda el pulso, también si vas acompañada: si pasa de 145, aflojad. En los progresivos no lo mires: rápidos, pero sin apretar los dientes.', alt:"Mejor correr, pero si un día no puedes, 45' de bici suave.",
+        move:'Cualquier día que te encaje. Te lo propongo en Nochevieja porque es corto.'},
+      {w:'Descanso'},
+      {id:'w4-tirada', k:'m', w:'Tirada de monte', art:'La tirada', x:'1h15–1h30 · 500–600 m de desnivel', dur:'1h15–1h30',
+        km:'~10–11 km', time:'1h15–1h30', where:'Monte', terr:'Monte',
+        bar:[[82,'m']],
+        steps:[['Todo el recorrido','Suave, con 500–600 m de desnivel','1h15–1h30','m'],['Subidas','Andando fuerte en las rampas duras','','m'],['Bajadas','Sueltas pero sin ir a tope','','m']],
+        eff:5, feel:'Como la de Nochebuena, pero más corta: suave de principio a fin.',
+        move:'Te la propongo el fin de semana, pero si lo necesitas puedes moverla.'},
+      {id:'w4-rodaje', k:'e', w:'Rodaje suave', art:'El rodaje suave', x:"50' suave · pulso por debajo de 145", dur:"50'",
+        km:'~8 km', time:"50'", where:'Asfalto', terr:'Asfalto, sin apretar nunca',
+        bar:[[50,'e']],
+        steps:[['Todo seguido','Pulso por debajo de 145 (unos 6:10–6:40/km), a ritmo de poder hablar',"50'",'e']],
+        eff:3, feel:'Manda el pulso, no el ritmo. Si pasa de 145, afloja.', alt:'Puedes hacerlo en bici: 1h suave. Elige "Hoy prefiero otro" y luego "Bici suave".',
+        bike:{w:'Bici suave', art:'La bici suave', x:"1h en bici, suave", dur:'1h', time:'1h', km:'Bici', where:'Sin impacto', terr:'Bici, por llano o con poca cuesta',
+          bar:[[60,'e']], steps:[['Todo seguido','Pedaleo suave, a ritmo de poder hablar','1h','e']], eff:3,
+          feel:'Suave de principio a fin, y que no se alargue mucho más de 1h.', alt:null, ic:'b'},
+        move:'Va bien para soltar piernas después de la tirada o del umbral.'}
     ]
   }];
   const LADDER=[100,108,115,88,110,118,125,112,85,55],PH=[1,1,1,1,2,2,2,2,3,4];
